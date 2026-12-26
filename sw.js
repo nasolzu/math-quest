@@ -1,7 +1,8 @@
 /* 인터넷이 되면 늘 새 파일을 받고, 안 되면 저장해 둔 파일로 열어요 */
 const BOX='math-quest';
 const FILES=['./','qr.js','manifest.webmanifest','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(BOX).then(c=>Promise.all(FILES.map(f=>c.add(new Request(f,{cache:'no-cache'})).catch(()=>{})))))});
+/* 게임 화면(./)을 꼭 받아야 설치가 끝나요. 그림이나 QR은 나중에 받아도 돼요 */
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const box=await caches.open(BOX),add=f=>box.add(new Request(f,{cache:'no-cache'}));await add('./');await Promise.allSettled(FILES.slice(1).map(add));await self.skipWaiting()})())});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET')return;
  const mine=u.origin===location.origin,font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);if(!mine&&!font)return;

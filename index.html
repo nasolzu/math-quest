@@ -737,7 +737,7 @@ const planOn=()=>!!(S.plan&&S.plan.on&&!S.all);
 const dayOf=(wi,li)=>PLAN[wi].c.findIndex(x=>x[1].includes(li))+1;
 const shortDay=(wi,li)=>{if(!planOn())return false;const d=dayOf(wi,li);return d>0&&pDay(wi,d).lis.length>=3};
 /* 오늘의 코스 2단계: 그날 과제(차시가 여러 개면 모두)를 끝냈을 때만 완료 */
-function mainMark(){if(G.leg||(G.tm=='mock'&&G.pm&&G.pm.below))return false;if(!(typeof G.li=='number'||G.tm||G.boss||G.side||(G.chk&&G.chkPass)))return false;
+function mainMark(){/* 오늘 작전을 이미 끝냈거나 깼던 차시를 다시 한 판은 훈련이에요 */if(planOn()&&G.was&&!(G.pm&&!G.pm.below)&&(course().m||planNext().k=='rest'))return false;if(!planOn()&&G.was&&course().m)return false;if(G.leg||(G.tm=='mock'&&G.pm&&G.pm.below))return false;if(!(typeof G.li=='number'||G.tm||G.boss||G.side||(G.chk&&G.chkPass)))return false;
  if(!planOn()){csMark('m',G.title);return true}if(planNext().k=='rest'||(G.pm&&!G.pm.below)){csMark('m',G.pm?`${G.pm.tag}차 할 일`:G.title);return true}return false}
 const pReached=(wi,d)=>!planOn()||wi<S.plan.u||(wi==S.plan.u&&S.plan.d>=d);
 function pAllowL(wi){const all=W[wi].L.map((_,i)=>i);if(!planOn()||wi<S.plan.u)return all;if(wi>S.plan.u)return[];const a=[];PLAN[wi].c.slice(0,Math.min(S.plan.d,PLAN[wi].c.length)).forEach(x=>a.push(...x[1]));return a}
@@ -961,9 +961,9 @@ function fr2(){const n=R(2,8),c=R(1,n-1),k=R(0,5),fig=()=>R(0,1)?pie(n,c):bar(n,
  if(k==5)return nlFr();
  if(k==0)return H(mul(fig()+'<p>색칠한 부분은 전체의 몇 분의 몇일까요?</p>',[n,c],['분의',''],`전체 ${n}조각 중 ${c}조각을 색칠했어요. 분모 ${n}, 분자 ${c}`),`전체 조각 수(분모)부터 세고, 색칠한 조각 수(분자)를 세어요.`,'fr2:1');
  if(k==1)return H(mul(fig()+'<p>색칠하지 <b>않은</b> 부분은 전체의 몇 분의 몇일까요?</p>',[n,n-c],['분의',''],`전체 ${n}조각 중 색칠 안 한 조각은 ${n-c}개예요.`),`전체 ${n}조각에서 색칠한 조각을 빼면 색칠하지 않은 조각이에요.`,'fr2:2');
- if(k==2)return H(ch(`<p>${n}분의 ${jo(c,'을','를')} 분수로 바르게 나타낸 것은?</p>`,fr(c,n),[fr(n,c),fr(c,n+1),fr(c+1,n)],`분모(아래)가 ${n}, 분자(위)가 ${pp(c,'이에요','예요')}. 분모부터 읽어요.`),`분모는 아래(전체 ${n}), 분자는 위예요. '${n}분의 몇'에서 분모를 먼저 읽어요.`,'fr2:3');
+ if(k==2)return H(ch(`<p>${n}분의 ${jo(c,'을','를')} 분수로 바르게 나타낸 것은?</p>`,fr(c,n),[fr(c,n+1),c+1<n?fr(c+1,n):fr(c,n+3),c>1?fr(c-1,n):fr(c,n+2)],`분모(아래)가 ${n}, 분자(위)가 ${pp(c,'이에요','예요')}. 분모부터 읽어요.`),`분모는 아래(전체 ${n}), 분자는 위예요. '${n}분의 몇'에서 분모를 먼저 읽어요.`,'fr2:3');
  if(k==3){const top=R(0,1);return H(num(`<p class="big">${fr(c,n)}</p><p>에서 ${top?'분자':'분모'}는 얼마일까요?</p>`,top?c:n,'선 아래가 분모, 선 위가 분자예요.'),`분수 선 아래가 분모, 선 위가 분자예요.`,'fr2:4')}
- return H(ch(`<p>전체를 똑같이 ${n}칸으로 나눈 것 중의 1칸을 분수로 나타내면?</p>`,fr(1,n),[fr(n,1),fr(1,n+1),fr(2,n)],`${n}분의 1이에요. 분자가 1인 분수를 단위분수라고 해요.`),`전체 칸 수가 분모(아래), 고른 칸 수가 분자(위)예요.`,'fr2:5')}
+ return H(ch(`<p>전체를 똑같이 ${n}칸으로 나눈 것 중의 1칸을 분수로 나타내면?</p>`,fr(1,n),[fr(1,n+1),n>2?fr(2,n):fr(1,n+3),n>2?fr(n-1,n):fr(1,n+2)],`${n}분의 1이에요. 분자가 1인 분수를 단위분수라고 해요.`),`전체 칸 수가 분모(아래), 고른 칸 수가 분자(위)예요.`,'fr2:5')}
 function fr3(){const k=R(0,3);
  if(k==0){const n=R(4,9);let a,b;do{a=R(1,n-1);b=R(1,n-1)}while(a==b);return H(ch(`<p class="big">${fr(a,n)} ○ ${fr(b,n)}</p><p>○ 안에 알맞은 것은?</p>`,a>b?'>':'<',['>','<'],'분모가 같으면 분자가 클수록 큰 분수예요.',1),`분모가 ${ro(n)} 같아요. 분자 ${jo(a,'과','와')} ${b} 중 어느 쪽이 큰지 비교해요.`,'fr3:0')}
  if(k==1){let a,b;do{a=R(2,9);b=R(2,9)}while(a==b);return H(ch(`<p class="big">${fr(1,a)} ○ ${fr(1,b)}</p><p>○ 안에 알맞은 것은?</p>`,a<b?'>':'<',['>','<'],'단위분수는 분모가 작을수록 커요. 적게 나눌수록 한 조각이 크니까요.',1),`${a}조각으로 나눈 1조각과 ${b}조각으로 나눈 1조각, 어느 조각이 더 클까요? 적게 나눌수록 조각이 커요.`,'fr3:1')}
@@ -1272,7 +1272,7 @@ function u1Bal(lv,sk){const A=u1sk(sk)[0]=='a';let L,Rt,ans,meta,h2;
 function u1Err(lv,sk){let s=u1sk(sk),A=s[0]=='a',a,b,w,r,kind;
  for(let g=0;g<800;g++){if(A){a=R(101,789);b=R(101,789);if(a+b>999||carries(a,b)!=1)continue;r=a+b;w=addNoCarry(a,b);kind='c'}
   else{a=R(301,989);b=R(101,a-110);if(borrows(a,b)!=1||tD(a)==0)continue;r=a-b;kind=lv==3||Math.random()<.6?'n':'v';w=kind=='n'?subNoReduce(a,b):subAbs(a,b)}
-  if(w!==r&&w>=100&&w<=999)break}
+  if(w!==r&&w>=100&&w<=999&&[1,10,100].filter(t=>Math.floor(w/t)%10!=Math.floor(r/t)%10).length==1)break}
  const df=[0,1,2].filter(i=>Math.floor(w/10**i)%10!=Math.floor(r/10**i)%10),pi=df[0],plc=PLC[pi]+'의 자리';
  const why=A?'받아올림한 1을 빠뜨린 실수 찾기':kind=='n'?'받아내린 뒤 윗자리를 1 작게 하지 않은 실수 찾기':'작은 수에서 큰 수를 거꾸로 뺀 실수 찾기';
  const g2=u1Guide({a,b,op:A?'+':'-'});
@@ -1328,7 +1328,7 @@ function u1Verify(p){const m=p.meta,a=p.t=='steps'?p.steps.map(s=>s.t=='ch'?s.a:
  else if(m.k=='inv2'){let v=a;m.ops.forEach(([o,x])=>v=ev(v,o,x));if(v!==m.r)return E('거꾸로')}
  else if(m.k=='clue'){const s=cluSol(m.cl);if(s.length!==1||s[0]!==a)return E('단서 답 '+s.length+'개')}
  else if(m.k=='bal'){const l=ev(m.l[0],m.l[1],m.l[2]),r=m.r[0]==null?ev(a,m.r[1],m.r[2]):ev(m.r[0],m.r[1],a);if(l!==r)return E('저울');if(a<=0)return E('저울 범위')}
- else if(m.k=='err'){const r=ev(m.a,m.op,m.b);if(r!==m.r||m.w===r)return E('실수');const df=[0,1,2].filter(i=>Math.floor(m.w/10**i)%10!=Math.floor(r/10**i)%10);const plc=PLC[df[0]]+'의 자리';if(Array.isArray(a)?(a[0]!==plc||a[1]!==r):a!==plc)return E('실수 자리')}
+ else if(m.k=='err'){const r=ev(m.a,m.op,m.b);if(r!==m.r||m.w===r)return E('실수');const df=[0,1,2].filter(i=>Math.floor(m.w/10**i)%10!=Math.floor(r/10**i)%10);if(df.length!==1)return E('틀린 자리 '+df.length+'곳');const plc=PLC[df[0]]+'의 자리';if(Array.isArray(a)?(a[0]!==plc||a[1]!==r):a!==plc)return E('실수 자리')}
  else if(m.k=='errfix'){if(ev(m.a,m.op,m.b)!==a)return E('실수 고치기')}
  else if(m.k=='plan'){if(m.opts.filter(o=>o[1]===m.tg).length!==1||m.opts[0][1]!==m.tg||a!==m.opts[0][0])return E('작전 '+JSON.stringify(m.opts.map(o=>o[1]))+' '+m.tg)}
  else if(m.k=='card'){if(m.cs.reduce((v,c)=>v+c,m.s)!==a)return E('카드');let v=m.s;for(const c of m.cs){v+=c;if(v<100||v>999)return E('카드 범위')}}
@@ -1425,7 +1425,7 @@ function u1Tip(){const parts=[];
 Object.assign(QTN,{cpt:'개념 확인',turn:'돌리기',cut:'자르기',ovl:'겹쳐 보기',paint:'색칠하기',line:'수직선',draw:'모눈 그리기'});
 Object.assign(QTB,{cpt:'교과서 개념 확인 문제',turn:'도형을 돌려서 같은 모양 찾기',cut:'도형을 잘라 원하는 모양 만들기',ovl:'직각 찾기·크기 비교하기',paint:'분수·소수만큼 색칠하기',line:'수직선에 분수·소수 나타내기',draw:'모눈종이에 도형 그리기'});
 const UT={
- 1:[['cpt','clue','err','plan'],['cpt','ovl','turn','clue','err','plan','pat'],['cpt','ovl','cut','turn','draw','clue','err','pat','card'],['cpt','ovl','cut','turn','draw','clue','err','bal','pat','card','chain','plan'],['cpt','ovl','cut','turn','draw','clue','err','bal','card','chain','plan']],
+ 1:[['cpt','clue','err','plan'],['cpt','ovl','turn','clue','err','plan','pat'],['cpt','ovl','cut','turn','draw','clue','err','pat','card'],['cpt','ovl','cut','turn','draw','clue','err','bal','pat','card','chain','plan'],['cpt','ovl','cut','turn','draw','clue','err','bal','pat','card','chain','plan']],
  2:[['calc','pat','clue','bal','err','plan','chain'],['calc','pat','clue','bal','err','plan','chain','card'],['calc','pat','clue','bal','err','plan','chain','card']],
  3:[['calc','pat','clue','bal','err','plan','card','chain'],['calc','pat','clue','bal','err','plan','card','chain'],['calc','pat','clue','bal','err','plan','card','chain'],['calc','pat','clue','bal','err','plan','card','chain'],['calc','pat','clue','bal','err','plan','card','chain']],
  4:[['calc','pat','clue','bal','err','chain'],['calc','pat','clue','bal','err','chain'],['cpt','err','plan'],['calc','pat','clue','bal','err','card'],['calc','pat','clue','bal','err','plan','card','chain'],['calc','pat','clue','bal','err','plan','card','chain']],
@@ -1521,7 +1521,7 @@ const U2ERR=[
  [3,'몬스터가 ‘직사각형은 네 각이 모두 직각이야’라고 했어요.','O','직사각형은 네 각이 모두 직각인 사각형이에요.',['네 각이 모두 직각인 사각형이에요.','직각은 2개만 있어요.','변이 3개예요.'],'rect'],
  [3,'몬스터가 직각이 2개인 사각형을 보고 ‘직사각형이야’라고 했어요.','X','네 각이 모두 직각이어야 직사각형이에요.',['네 각이 모두 직각이 아니에요.','직각이 2개면 충분해요.','변이 4개면 모두 직사각형이에요.'],'rtrap'],
  [3,'몬스터가 옆으로 기울어진 사각형을 보고 ‘마주 보는 변의 길이가 같으니 직사각형이야’라고 했어요.','X','마주 보는 변의 길이가 같아도 네 각이 직각이 아니면 직사각형이 아니에요.',['네 각이 직각이 아니에요.','변의 길이만 같으면 돼요.','꼭짓점이 3개예요.'],'par'],
- [3,'몬스터가 ‘직사각형을 돌려 세워도 직사각형이야’라고 했어요.','O','놓인 방향이 바뀌어도 네 각은 모두 직각이에요.',['돌려도 네 각은 모두 직각이에요.','돌리면 직각이 2개로 줄어요.','세우면 정사각형이 돼요.'],'rect'],
+ [3,'몬스터가 ‘직사각형을 돌려 세워도 직사각형이야’라고 했어요.','O','놓인 방향이 바뀌어도 네 각은 모두 직각이에요.',['돌려도 네 각은 모두 직각이에요.','돌리면 직각이 2개로 줄어요.','세우면 삼각형이 돼요.'],'rect'],
  [4,'몬스터가 ‘정사각형은 직사각형이 아니야’라고 했어요.','X','정사각형도 네 각이 모두 직각이라서 직사각형이라고 할 수 있어요.',['정사각형도 네 각이 모두 직각이에요.','정사각형은 변이 3개예요.','직사각형은 네 변이 꼭 달라야 해요.'],'sq'],
  [4,'몬스터가 ‘정사각형은 네 변의 길이가 같고 네 각이 모두 직각이야’라고 했어요.','O','정사각형의 뜻을 바르게 말했어요.',['정사각형의 뜻이 맞아요.','정사각형은 직각이 2개예요.','네 변이 모두 달라야 해요.'],'sq'],
  [4,'몬스터가 ‘직사각형은 모두 정사각형이야’라고 했어요.','X','네 변의 길이가 모두 같은 직사각형만 정사각형이에요.',['네 변의 길이가 다를 수 있어요.','직사각형에는 직각이 없어요.','맞는 말이에요.'],'rect'],
@@ -1600,7 +1600,7 @@ function stickSvg(kind,n){const s=24,E=new Set(),add=(p,q)=>E.add([p,q].map(v=>v
  else for(let i=0;i<n;i++){const j=Math.floor(i/2),B=k=>[6+k*s,30],T=k=>[6+s/2+k*s,6];if(i%2==0){add(B(j),T(j));add(T(j),B(j+1));add(B(j),B(j+1))}else{add(T(j),B(j+1));add(T(j),T(j+1));add(B(j+1),T(j+1))}}
  const w=kind=='sq'?n*s+12:Math.ceil((n+1)/2)*s+12+s/2;return svg(w,36,[...E].map(e=>{const[p,q]=e.split(' ').map(v=>v.split(',').map(Number));return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`}).join(''))}
 const stickN=(kind,n)=>{let c=0;const s=stickSvg(kind,n);c=(s.match(/<line/g)||[]).length;return c};
-function u2Pat(lv,li){const kinds=['stick','ang'].concat(li>=2?['rep']:[],li>=3?['stair']:[]),kd=P(kinds);
+function u2Pat(lv,li){const kinds=['stick','ang'].concat(li>=2?['rep']:[],li>=4?['stair']:[]),kd=P(kinds);
  if(kd=='rep'){const nm=li==2?['직각삼각형','삼각형','사각형']:['직각삼각형','직사각형','정사각형'].slice(0,li>=4?3:2).concat(li>=4?[]:['삼각형']);const L=lv<=1?2:3,un=shuf(nm).slice(0,L);if(lv>=2&&R(0,1))un.push(un[0]);const n=lv<=1?R(6,8):lv==2?R(9,12):R(14,20),sh=[...Array(un.length*2)].map((_,i)=>un[i%un.length]),ans=un[(n-1)%un.length];
   return uMk(ch(`<p>몬스터가 도형 카드를 규칙대로 놓고 있어요.</p><div class="seq small">${sh.map(x=>`<span>${x}</span>`).join('<i>→</i>')}<i>→ …</i></div><p><b>${n}번째</b> 카드는 어떤 도형일까요?</p>`,ans,[...new Set([...un,...nm])].slice(0,3),`${un.join(', ')} 순서가 되풀이돼요. ${n}번째는 ${pp(ans,'이에요','예요')}.`),'pat',lv,li,'어디까지가 한 묶음인지 찾아요. 같은 순서가 다시 시작되는 곳을 봐요.',`${un.length}개가 한 묶음이에요. ${un.length}씩 세면서 ${n}번째에 가까운 곳까지 가 봐요.`,'되풀이되는 규칙으로 멀리 있는 것 찾기',{k:'rep',un,n,ans})}
  if(kd=='ang'){const T=li<=1?[['삼각형','각',3],['사각형','각',4]]:li==2?[['삼각형','각',3],['직각삼각형','직각',1],['사각형','꼭짓점',4]]:[['직사각형','직각',4],['삼각형','변',3],['사각형','꼭짓점',4]];const[t,w,k]=P(T.filter(x=>x[2]>1)),n=lv<=1?R(4,5):lv==2?R(6,7):R(6,9);
@@ -1608,7 +1608,7 @@ function u2Pat(lv,li){const kinds=['stick','ang'].concat(li>=2?['rep']:[],li>=3?
   return uMk(num(`<p>${t}의 수와 ${w}의 수를 적었어요.</p><div class="dpat">${[1,2,3].map(i=>`<span>${t} ${i}개 → ${w} ${k*i}개</span>`).join('')}</div><p>${t} ${n}개에는 ${pp(w,'이','가')} 모두 몇 개일까요?</p>`,k*n,`${t}이 하나 늘 때마다 ${pp(w,'이','가')} ${k}개씩 늘어요. ${k*n}개예요.`,'개'),'pat',lv,li,`${w}의 수가 얼마씩 늘어나는지 봐요.`,`${k}개씩 늘어요. ${k}씩 ${n}번 뛰어 세어 봐요.`,'도형의 수와 각의 수 규칙',{k:'angN',v:k,n})}
  if(kd=='stair'){const a=R(1,2),d=lv<=1?1:R(1,2),f=n=>{let s=0;for(let i=0;i<n;i++)s+=a+i*d;return s},n=lv<=1?4:5;
   return uMk(num(`<p>정사각형 블록을 계단 모양으로 쌓아요.</p><div class="dpat">${[1,2,3].map(i=>`<span>${i}층 → 블록 ${f(i)}개</span>`).join('')}</div><p>${n}층까지 쌓으면 블록은 모두 몇 개일까요?</p>`,f(n),`한 층 쌓을 때마다 ${[1,2,3,4].slice(0,n-1).map(i=>a+i*d).join(', ')}개씩 더 필요해요. 모두 ${f(n)}개예요.`,'개'),'pat',lv,li,'한 층 늘 때 블록이 몇 개 더 필요한지 적어 봐요. 늘어나는 수도 변해요.',`2층에서 ${a+d}개, 3층에서 ${a+2*d}개가 늘었어요. 다음에는 ${a+3*d}개가 늘어요.`,'늘어나는 수가 변하는 규칙',{k:'stair',v:a,d,n})}
- const kind=li>=3?P(['sq','tri']):'tri',per=kind=='sq'?3:2,first=kind=='sq'?4:3,cnt=n=>first+per*(n-1),nm=kind=='sq'?'정사각형':'삼각형',ask=lv<=1?R(4,5):lv==2?R(5,6):R(5,7);
+ const kind=li>=4?P(['sq','tri']):'tri',per=kind=='sq'?3:2,first=kind=='sq'?4:3,cnt=n=>first+per*(n-1),nm=kind=='sq'?'정사각형':'삼각형',ask=lv<=1?R(4,5):lv==2?R(5,6):R(5,7);
  const tb=`<p>막대로 ${pp(nm,'을','를')} 옆으로 이어 붙여요.</p><div class="dpat">${[1,2,3].map(n=>`<span>${stickSvg(kind,n)} ${nm} ${n}개 → 막대 ${cnt(n)}개</span>`).join('')}</div>`;
  if(lv==3)return uMk(num(`${tb}<p>막대 <b>${cnt(ask)}개</b>로는 ${pp(nm,'을','를')} 몇 개까지 이어 만들 수 있을까요?</p>`,ask,`첫 ${nm}에 ${first}개, 그다음부터 ${per}개씩 필요해요. ${cnt(ask)}개면 ${ask}개를 만들 수 있어요.`,'개'),'pat',lv,li,'막대가 얼마씩 늘어나는지 먼저 찾아요.',`${first}개, ${first+per}개, ${first+2*per}개… ${per}개씩 늘어요. ${cnt(ask)}개가 될 때까지 이어 봐요.`,'규칙을 거꾸로 생각하기',{k:'stickR',first,per,n:cnt(ask)});
  return uMk(num(`${tb}<p>${nm} ${ask}개를 만들려면 막대가 몇 개 필요할까요?</p>`,cnt(ask),`처음에 ${first}개, ${nm}이 하나 늘 때마다 막대가 ${per}개씩 늘어요. ${ask}개면 ${cnt(ask)}개예요.`,'개'),'pat',lv,li,'막대 수가 얼마씩 늘어나는지 먼저 찾아요.',`${first}개, ${first+per}개, ${first+2*per}개… ${per}개씩 늘어요. ${ask}개까지 이어서 세어 봐요.`,ask>4?'규칙을 이어서 멀리까지 생각하기':'늘어나는 규칙 찾기',{k:'stick',first,per,ask})}
@@ -1624,8 +1624,8 @@ function u2Bal(lv,li){const it=[['직각',{직각삼각형:1,직사각형:4,...(
   const sum=a=>a.reduce((x,[k,n])=>x+(n=='□'?0:V0[k]*n),0),u=Rn.find(x=>x[1]=='□')[0],d=sum(L)-sum(Rn);if(d<=0||d%V0[u])continue;ans=d/V0[u];if(ans>12)continue;const tx=a=>a.map(([k,n])=>`<span class="pl">${k} ${n}개</span>`).join('<span class="pl">+</span>');
   return uMk(num(`<p>양쪽 접시에 있는 <b>${w}의 수</b>가 같아지도록 □를 채워요.</p><div class="bal"><div class="pan">${tx(L)}</div><div class="eq">=</div><div class="pan">${tx(Rn)}</div></div><div class="bbar"></div>`,ans,`왼쪽 ${w}은 모두 ${sum(L)}개예요. 양쪽이 같으려면 □는 ${jo(ans,'이에요','예요')}.`),'bal',lv,li,`도형 하나에 ${pp(w,'이','가')} 몇 개 있는지부터 떠올려요.`,`${nm.map(k=>`${pp(k,'은','는')} ${V0[k]}개`).join(', ')}예요. 왼쪽의 ${w}을 모두 세어 봐요.`,`${w}의 수로 같은 값 만들기`,{k:'balR',L,Rn,w,ans})}
  return u2Bal(1,li)}
-function u2Chain(lv,li){const k=P(li==3?['ang','per','cut']:['ang','str','per','cut']);let st,ex,hs,h2s,q='<p>앞 단계의 답이 다음 단계의 열쇠예요.</p>';
- if(k=='ang'){const a=li==3?'직사각형':P(['직사각형','정사각형']),n=R(2,5),m=R(2,6);st=[num(`${a} 1개의 직각은 몇 개?`,4),num(`${a} ${n}개의 직각은 모두 몇 개?`,4*n),num(`여기에 직각삼각형 ${m}개를 더하면 직각은 모두 몇 개?`,4*n+m)];ex=`4개, ${4*n}개, ${4*n+m}개예요.`;hs=['네 각이 모두 직각인 도형이에요.','1단계 답을 여러 번 더해요.','직각삼각형은 직각이 1개씩이에요.'];h2s=['꼭짓점을 하나씩 세어 봐요.',`4를 ${n}번 더해요.`,`앞 답에 ${m}을 더해요.`]}
+function u2Chain(lv,li){const k=P(li<=3?['ang','per']:['ang','str','per','cut']);let st,ex,hs,h2s,q='<p>앞 단계의 답이 다음 단계의 열쇠예요.</p>';
+ if(k=='ang'){const a=li<=3?'직사각형':P(['직사각형','정사각형']),n=R(2,5),m=R(2,6);st=[num(`${a} 1개의 직각은 몇 개?`,4),num(`${a} ${n}개의 직각은 모두 몇 개?`,4*n),num(`여기에 직각삼각형 ${m}개를 더하면 직각은 모두 몇 개?`,4*n+m)];ex=`4개, ${4*n}개, ${4*n+m}개예요.`;hs=['네 각이 모두 직각인 도형이에요.','1단계 답을 여러 번 더해요.','직각삼각형은 직각이 1개씩이에요.'];h2s=['꼭짓점을 하나씩 세어 봐요.',`4를 ${n}번 더해요.`,`앞 답에 ${m}을 더해요.`]}
  else if(k=='str'){const a=R(3,8),b=R(1,2*a-1);st=[num(`한 변이 ${a} cm인 정사각형의 네 변의 길이의 합은 몇 cm?`,4*a,'','cm'),num(`그 길이의 끈으로 가로가 ${b} cm인 직사각형을 만들어요. 가로 2개를 만들고 남는 끈은 몇 cm?`,4*a-2*b,'','cm'),num('직사각형의 세로는 몇 cm?',2*a-b,'','cm')];ex=`끈은 ${4*a} cm, 가로 2개를 빼면 ${4*a-2*b} cm, 세로는 ${2*a-b} cm예요.`;hs=['정사각형은 네 변의 길이가 같아요.','직사각형은 가로가 2개 있어요.','남은 끈으로 세로 2개를 만들어요.'];h2s=[`${a}를 4번 더해요.`,`${4*a}에서 ${b}를 두 번 빼요.`,`${4*a-2*b}를 똑같이 둘로 나눠요.`]}
  else if(k=='per'){const a=R(3,9),b=R(2,8);st=[num(`가로 ${a} cm, 세로 ${b} cm인 직사각형이에요. 가로와 세로의 합은 몇 cm?`,a+b,'','cm'),num('네 변의 길이의 합은 몇 cm?',2*(a+b),'','cm'),num(`가로를 1 cm 늘이면 네 변의 길이의 합은 몇 cm?`,2*(a+b)+2,'','cm')];ex=`${a+b} cm, ${2*(a+b)} cm, 가로가 2개라 2 cm 늘어서 ${2*(a+b)+2} cm예요.`;hs=['가로와 세로를 한 번씩 더해요.','직사각형은 가로와 세로가 2개씩이에요.','가로는 몇 개 있나요?'];h2s=[`${a} + ${b}`,`${a+b}를 두 번 더해요.`,'가로가 2개라서 1 cm가 두 번 늘어요.']}
  else{const b=R(3,6),a=b+R(1,b-1);st=[num(`가로 ${a} cm, 세로 ${b} cm인 직사각형 종이에서 가장 큰 정사각형을 잘라요. 정사각형의 한 변은 몇 cm?`,b,'','cm'),num('남은 직사각형의 짧은 변은 몇 cm?',a-b,'','cm'),num('남은 직사각형의 네 변의 길이의 합은 몇 cm?',2*a,'','cm')];ex=`정사각형의 한 변은 ${b} cm, 남은 종이는 ${a-b} cm와 ${b} cm라서 네 변의 합은 ${2*a} cm예요.`;hs=['짧은 변에 맞춰야 정사각형을 자를 수 있어요.','긴 변에서 정사각형의 한 변만큼 빼요.','남은 직사각형의 두 변은 몇 cm와 몇 cm일까요?'];h2s=[`${a}와 ${b} 중 짧은 쪽이에요.`,`${a} − ${b}`,`${a-b} cm가 2개, ${b} cm가 2개예요.`]}
@@ -1665,13 +1665,13 @@ function u3Bal(lv,li){let L,Rt,ans;
   if(lv==2){const q=R(2,9),d=R(2,6),a=P([2,3]);if(q%a)continue;L=`${d*q} ÷ ${d}`;Rt=`${a} × □`;ans=q/a;break}
   const q=R(2,9),d1=R(2,9),d2=R(2,9);if(d1==d2||d1*q>81||d2*q>81)continue;L=`${d1*q} ÷ ${d1}`;Rt=`□ ÷ ${d2}`;ans=d2*q;break}
  return uMk(num(`<p>저울이 평평해지도록 □를 채워요.</p><div class="bal"><div class="pan">${L}</div><div class="eq">=</div><div class="pan">${Rt}</div></div><div class="bbar"></div>`,ans,`왼쪽 몫을 먼저 구하고, 오른쪽도 같은 값이 되는 수를 찾아요. □는 ${jo(ans,'이에요','예요')}.`),'bal',lv,li,'왼쪽 나눗셈의 몫부터 구해요.',`왼쪽은 ${L.replace(' ÷ ','÷')}의 몫이에요. 오른쪽 식이 그 수가 되려면 □는?`,'같은 값이 되도록 □ 구하기',{k:'balD',L,Rt,ans})}
-function u3Err(lv,li){const[n,d,q]=dvP(li);const w=q>=9?q-1:q<=2?q+1:q+P([-1,1]);const claim=`${n} ÷ ${d} = ${w}`;
+function u3Err(lv,li){let n,d,q,w;do{[n,d,q]=dvP(li);w=q>=9?q-1:q<=2?q+1:q+P([-1,1])}while(n-d==w);const claim=`${n} ÷ ${d} = ${w}`;
  if(lv<=1)return uMk(OXq(`몬스터의 답: ${claim}`,'X',`${d} × ${w} = ${d*w}이라서 ${n}이 아니에요. 바른 몫은 ${jo(q,'이에요','예요')}.`),'err',lv,li,'곱셈으로 확인해요. 나누는 수 × 몫 = 나누어지는 수가 되나요?',`${d} × ${w}를 계산해서 ${jo(n,'과','와')} 비교해요.`,'곱셈으로 나눗셈 확인하기',{k:'errD',ans:'X'});
  if(lv==2){const p=steps(`<p>몬스터의 답: <b>${claim}</b></p>`,[OXq('몬스터 답이 맞나요?','X',''),num('<p>바른 몫은?</p>',q)],`${d} × ${q} = ${n}이라서 바른 몫은 ${jo(q,'이에요','예요')}.`);p.hs=['곱셈으로 확인해요.',`${d}단 곱셈구구에서 ${nm2(n)} 찾아요.`];p.h2s=[`${d} × ${w} = ${d*w}이에요. ${n}과 같나요?`.replace(`${n}과`,jo(n,'과','와')),`${d} × □ = ${n}`];
   return uMk(p,'err',2,li,p.hs[0],p.h2s[0],'곱셈으로 나눗셈 확인하기',{k:'errD',ans:['X',q]})}
  const r=[`${d} × ${w} = ${d*w}이라서 ${n}이 되지 않아요.`.replace(`${n}이`,jo(n,'이','가')),`${n}에서 ${nm2(d)} 한 번만 뺐어요.`,`나누는 수와 몫을 바꿔 썼어요.`];
  return uMk(ch(`<p>몬스터가 ${claim}이라고 했어요. 무엇이 틀렸을까요?</p>`,r[0],r,`${d} × ${q} = ${n}이 맞는 곱셈식이에요. 몬스터 답 ${w}로는 ${n}이 되지 않아요.`),'err',3,li,'몬스터 답으로 곱셈을 해 봐요.',`${d} × ${w}를 계산해 보세요.`,'곱셈으로 나눗셈 확인하기',{k:'errD',ans:r[0]})}
-function u3Plan(lv,li){const[n,d,q]=dvP(li);
+function u3Plan(lv,li){let n,d,q;do{[n,d,q]=dvP(li)}while(n-d==q||n+d==q);
  if(lv<=2)return uMk(ch(`<p><b>${n} ÷ ${d}</b>의 몫을 구하는 좋은 작전은?</p>`,`${d}단 곱셈구구에서 ${nm2(n)} 찾아요.`,[`${d}단 곱셈구구에서 ${nm2(n)} 찾아요.`,`${n}에서 ${nm2(d)} 한 번만 빼요.`,`${jo(n,'과','와')} ${nm2(d)} 더해요.`],`${d} × ${q} = ${n}이라서 몫은 ${jo(q,'이에요','예요')}.`),'plan',lv,li,'나눗셈과 곱셈의 관계를 떠올려요.',`${d} × □ = ${n}이 되는 □를 찾으면 몫이에요.`,'곱셈구구로 몫 구하는 작전',{k:'plan2',ans:`${d}단 곱셈구구에서 ${nm2(n)} 찾아요.`});
  let d1,d2,d3,qq;do{qq=R(3,8);[d1,d2,d3]=shuf([2,3,4,5,6,7,8,9]).slice(0,3)}while(d1*qq>81||d2*qq>81||d3*(qq+1)>81);const opt=[`${d2*qq} ÷ ${d2}`,`${d3*(qq+1)} ÷ ${d3}`,`${d1*(qq-1)} ÷ ${d1}`];
  return uMk(ch(`<p><b>${d1*qq} ÷ ${d1}</b>${jo(d1,'과','와').slice(String(d1).length)} 몫이 같은 식은?</p>`,opt[0],opt,`${d1*qq} ÷ ${d1} = ${qq}, ${opt[0]} = ${qq}. 다른 두 식의 몫은 ${qq+1}, ${jo(qq-1,'이에요','예요')}.`),'plan',3,li,'식마다 곱셈구구로 몫을 구해 비교해요.',`${d1*qq} ÷ ${d1} = ${jo(qq,'이에요','예요')}. 몫이 ${qq}인 식을 찾아요.`,'몫이 같은 식 찾기',{k:'planD',opt,q:qq,ds:[d2,d3,d1],qs:[qq,qq+1,qq-1]})}
@@ -1734,9 +1734,9 @@ function u4Err(lv,li){let a,b,w,r,why,fix;
  const p=steps(q,[ch('<p>몬스터가 한 실수는?</p>',why,[why,'곱하는 수를 잘못 읽었어요','더하기를 했어요'],''),num('<p>바르게 계산하면?</p>',r)],`바른 답은 ${jo(r,'이에요','예요')}.`);p.hs=['일의 자리부터 직접 곱해서 비교해요.','틀린 곳을 고쳐 다시 계산해요.'];p.h2s=[`일의 자리 ${a%10} × ${b}부터 계산해 봐요.`,`${a} × ${b}를 몇십과 몇으로 나눠 곱해 봐요.`];
  return uMk(p,'err',lv,li,p.hs[0],p.h2s[0],li>=3?'올림한 수를 빠뜨린 곱셈 실수 찾기':'곱셈 실수 찾기',{k:'errM',ans:[why,r]})}
 function u4Plan(lv,li){const jb=(a,b,x,y)=>`<b>${a} × ${b}</b>${jo(b,x,y).slice(String(b).length)}`;
- if(lv==3){for(let g=0;g<3000;g++){const a=li==0?R(1,4)*10:R(11,45),b=P([4,6,8]),o=[[a*2,b/2],[a*2,b],[a,b/2]];if(!mOK(a,b,li)||!mOK(o[0][0],o[0][1],li))continue;const t=o.map(x=>x.join(' × '));
+ if(lv==3){for(let g=0;g<3000;g++){const a=li==0?R(1,4)*10:R(11,45),b=P([4,6,8]),o=[[a*2,b/2],[a*2,b],[a,b/2]];if(!mOK(a,b,li)||o.some(x=>!mOK(x[0],x[1],li)))continue;const t=o.map(x=>x.join(' × '));
    return uMk(ch(`<p>${jb(a,b,'과','와')} 답이 같은 식은?</p>`,t[0],t,`한 수를 2배, 다른 수를 반으로 하면 곱이 같아요. 둘 다 ${jo(a*b,'이에요','예요')}.`),'plan',3,li,'식마다 수가 어떻게 바뀌었는지 비교해요.','한 수가 2배가 되면 다른 수는 반이 되어야 곱이 같아요.','답이 같도록 두 수를 함께 바꾸기',{k:'planM',o:t,ans:t[0],tg:a*b})}}
- if(li==0){const t=R(2,9),b=R(2,9),o=[`${t} × ${nm2(b)} 구하고 뒤에 0을 하나 붙여요.`,`${t} × ${nm2(b)} 구하고 10을 더해요.`,`${t} + ${nm2(b)} 구하고 뒤에 0을 하나 붙여요.`];
+ if(li==0){let t,b;do{t=R(2,9);b=R(2,9)}while(t*b==t+b);const o=[`${t} × ${nm2(b)} 구하고 뒤에 0을 하나 붙여요.`,`${t} × ${nm2(b)} 구하고 10을 더해요.`,`${t} + ${nm2(b)} 구하고 뒤에 0을 하나 붙여요.`];
   return uMk(ch(`<p>${jb(t*10,b,'을','를')} 쉽게 계산하는 바른 작전은?</p>`,o[0],o,`${t*10}은 10이 ${t}개예요. ${t} × ${b} = ${t*b}이니까 ${t*10} × ${b} = ${t*b*10}이에요.`),'plan',lv,li,'몇십은 10이 몇 개인지로 생각해요.',`${t} × ${b} = ${t*b}. 10이 ${t*b}개면 얼마일까요?`,'(몇십)×(몇)을 곱셈구구로 바꾸기',{k:'plan2',ans:o[0]})}
  if(li>=3&&R(0,1)){const T=R(2,6)*10,d=R(1,2),a=T-d,b=R(3,6);if(mOK(a,b,li)){const o=[`${T} × ${nm2(b)} 하고 ${nm2(d*b)} 빼요.`,`${T} × ${nm2(b)} 하고 ${nm2(d)} 빼요.`,`${T} × ${nm2(b)} 하고 ${nm2(d*b)} 더해요.`];
    return uMk(ch(`<p>${jb(a,b,'을','를')} 편하게 계산하는 바른 작전은?</p>`,o[0],[...new Set(o)],`${jo(a,'은','는')} ${T}보다 ${d} 작아요. ${T} × ${b}에서 ${d} × ${b} = ${nm2(d*b)} 빼면 ${jo(a*b,'이에요','예요')}.`),'plan',lv,li,'몇십에 가까운 수로 바꿔 생각해요.',`${nm2(a)} ${T}으로 바꾸면 ${d}씩 ${b}번 더 곱한 셈이에요.`,'몇십으로 바꿔 계산한 뒤 고쳐 주기',{k:'plan2',ans:o[0]})}}
@@ -1814,7 +1814,7 @@ function u5Plan(lv,li){
  const add=li!=5;let h,m,d;do{h=R(2,10);m=add?R(9,11)*5:R(1,3)*5;d=R(3,8)*5}while(add?m+d<=60:m>=d);
  if(add){const k=60-m,o=[`${tms(h+1,0)}까지 ${k}분, 남은 ${d-k}분을 더 가요.`,`${tms(h+1,0)}까지 ${k}분, 남은 ${d+k}분을 더 가요.`,`${m+d}분이라서 ${h}시 ${m+d}분이에요.`];
   return uMk(ch(`<p><b>${tms(h,m)} + ${d}분</b>을 편하게 계산하는 바른 작전은?</p>`,o[0],o,`정각을 먼저 만들면 편해요. ${o[0]}`),'plan',lv,li,'정각(○시 0분)까지 몇 분 남았는지 먼저 생각해요.',`${m}분에서 ${k}분 더 가면 정각이에요. ${d}분에서 그만큼을 빼고 나머지를 더 가요.`,'정각을 만들어 시각 계산하기',{k:'plan2',ans:o[0]})}
- const o=[`${tms(h,0)}까지 ${m}분 거꾸로, 남은 ${d-m}분을 더 거꾸로 가요.`,`${tms(h,0)}까지 ${m}분 거꾸로, 남은 ${d+m}분을 더 거꾸로 가요.`,`분끼리 빼면 ${m-d}분이에요.`];
+ const o=[`${tms(h,0)}까지 ${m}분 거꾸로, 남은 ${d-m}분을 더 거꾸로 가요.`,`${tms(h,0)}까지 ${m}분 거꾸로, 남은 ${d+m}분을 더 거꾸로 가요.`,`분끼리 거꾸로 빼면 ${d-m}분이라서 ${h}시 ${d-m}분이에요.`];
  return uMk(ch(`<p><b>${tms(h,m)} − ${d}분</b>을 편하게 계산하는 바른 작전은?</p>`,o[0],o,`정각까지 먼저 거꾸로 가면 편해요. ${o[0]}`),'plan',lv,li,'정각(○시 0분)까지 거꾸로 몇 분인지 먼저 생각해요.',`${m}분 거꾸로 가면 ${tms(h,0)}이에요. ${d}분 중 남은 만큼 더 거꾸로!`,'정각을 만들어 시각 계산하기',{k:'plan2',ans:o[0]})}
 function u5Card(lv,li){ if(li==3){const n=lv<=1?2:lv==2?3:4;let s0,cs,v;do{s0=R(13,24)*5;cs=Array.from({length:n},()=>P([10,15,20,30,-10,-5]));v=cs.reduce((a,c)=>a+c,s0)}while(v<65||v>175||v%60==0||s0%60==0);
   const f=x=>`${Math.floor(x/60)}분 ${x%60}초`,fm=c=>(c>0?'+':'−')+Math.abs(c)+'초';const seq=[s0];cs.reduce((x,c)=>{seq.push(x+c);return x+c},s0);
@@ -1861,10 +1861,10 @@ function u6Clue(lv,li){
  if(li<=2){if(lv<=2||li<2){const n=P([5,6,7,8,9]),k=R(2,n-2);const o=[k,k-1,k+1].map(x=>fr(x,n));
    return uMk(ch(`<p>분모가 ${n}인 분수예요. ${fr(k-1,n)}보다 크고 ${fr(k+1,n)}보다 작아요. 어떤 분수일까요?</p>`,o[0],o,`분모가 같으면 분자끼리 비교해요. ${k-1}보다 크고 ${k+1}보다 작은 분자는 ${jo(k,'이에요','예요')}.`),'clue',lv,li,'분모가 같으면 분자만 비교하면 돼요.',`분자가 ${k-1}보다 크고 ${k+1}보다 작은 수를 찾아요.`,'단서로 분수 찾기',{k:'clueF',ans:o[0]})}
   const m=R(3,8);const o=[1/1,0,0].map((_,i)=>fr(1,[m,m-1,m+1][i]));return uMk(ch(`<p>단위분수예요. ${fr(1,m+1)}보다 크고 ${fr(1,m-1)}보다 작아요. 어떤 분수일까요?</p>`,o[0],o,`단위분수는 분모가 작을수록 커요. 분모가 ${m+1}보다 작고 ${m-1}보다 큰 수는 ${jo(m,'이에요','예요')}.`),'clue',3,li,'단위분수는 분모가 작을수록 커요.',`분모가 ${m-1}과 ${m+1} 사이인 수를 찾아요.`.replace(`${m-1}과`,jo(m-1,'과','와')),'단서로 단위분수 찾기',{k:'clueF',ans:o[0]})}
- for(let g=0;g<400;g++){const a=R(0,5),b=R(0,9);if(a==0&&b==0)continue;const n=a*10+b;
-  const pool=shuf([{t:'C',lo:n-1,hi:n+1},{t:'W',w:a},{t:'G',d:b-a},{t:'E',e:b%2},{t:'C',lo:n-2,hi:n+1}]);const tx=c=>c.t=='C'?`0.1이 ${c.lo}개보다 많고 ${c.hi}개보다 적어요.`:c.t=='W'?`일의 자리 숫자는 ${jo(c.w,'이에요','예요')}.`:c.t=='G'?(c.d>=0?`소수 첫째 자리 숫자가 일의 자리 숫자보다 ${c.d} 커요.`:`일의 자리 숫자가 소수 첫째 자리 숫자보다 ${-c.d} 커요.`):`소수 첫째 자리 숫자는 ${c.e?'홀수':'짝수'}예요.`;
+ for(let g=0;g<400;g++){const a=R(0,5),b=R(1,9),n=a*10+b;
+  const pool=shuf([{t:'C',lo:n-1,hi:n+1},{t:'W',w:a},{t:'G',d:b-a},{t:'E',e:b%2},...(n>2?[{t:'C',lo:n-2,hi:n+1}]:[])].filter(c=>c.t!='C'||c.lo>0));const tx=c=>c.t=='C'?`0.1이 ${c.lo}개보다 많고 ${c.hi}개보다 적어요.`:c.t=='W'?`일의 자리 숫자는 ${jo(c.w,'이에요','예요')}.`:c.t=='G'?(c.d==0?'일의 자리 숫자와 소수 첫째 자리 숫자가 같아요.':c.d>0?`소수 첫째 자리 숫자가 일의 자리 숫자보다 ${c.d} 커요.`:`일의 자리 숫자가 소수 첫째 자리 숫자보다 ${-c.d} 커요.`):`소수 첫째 자리 숫자는 ${c.e?'홀수':'짝수'}예요.`;
   const pr=(x,c)=>{const w=Math.floor(x/10),f=x%10;return c.t=='C'?x>c.lo&&x<c.hi:c.t=='W'?w==c.w:c.t=='G'?f-w==c.d:f%2==c.e};
-  const lvN=lv<=2?1:2;for(let i=0;i<pool.length;i++)for(let j=i+1;j<pool.length;j++){const cl=lvN==1?[pool[i]]:[pool[i],pool[j]];if(lvN==1&&pool[i].t!='C')continue;if(lvN==2&&cl.some(c=>c.t=='C'&&c.hi-c.lo==2))continue;const sol=[];for(let x=1;x<=59;x++)if(cl.every(c=>pr(x,c)))sol.push(x);if(sol.length==1&&sol[0]==n){const ans=a+'.'+b;
+  const lvN=lv<=2?1:2;for(let i=0;i<pool.length;i++)for(let j=i+1;j<pool.length;j++){const cl=lvN==1?[pool[i]]:[pool[i],pool[j]];if(lvN==1&&pool[i].t!='C')continue;if(lvN==2&&cl.some(c=>c.t=='C'&&c.hi-c.lo==2))continue;const sol=[];for(let x=1;x<=99;x++)if(cl.every(c=>pr(x,c)))sol.push(x);if(sol.length==1&&sol[0]==n){const ans=a+'.'+b;
    return uMk(num(`<p>몬스터가 소수 한 자리 수를 숨겼어요. 단서에 모두 맞는 수는?</p><ol class="clues">${cl.map(c=>`<li>${tx(c)}</li>`).join('')}</ol>`,ans,`단서를 모두 만족하는 수는 ${ans} 하나예요. 0.1이 ${n}개인 수예요.`),'clue',lv,li,'0.1이 몇 개인지로 바꿔 생각해요.','후보를 0.1이 몇 개인지로 써 보고, 단서에 하나씩 맞춰 봐요.','단서로 소수 찾기',{k:'clueDec',cl,ans:Number(ans)})}}}
  return u6Clue(1,1)}
 const U6ERR=[
@@ -1976,7 +1976,7 @@ function uVerify(p,wi){if(wi==0)return u1Verify(p);const m=p.meta;if(!m)return `
  if(m.k=='cardSec'){const v=m.cs.reduce((x,c)=>x+c,m.s0);if(Math.floor(v/60)!==a[0]||v%60!==a[1])return E('초 카드');return ''}
  if(m.k=='spat'){if(Math.floor(m.L/60)!==a[0]||m.L%60!==a[1])return E('초 규칙');return ''}
  if(m.k=='clueT'){const mn=Math.min(...m.v);if(m.v.filter(x=>x===mn).length!==1||m.nm[m.v.indexOf(mn)]!==p.a)return E('기록 비교');return ''}
- if(m.k=='clueDec'){const pr=(x,c)=>{const w=Math.floor(x/10),f=x%10;return c.t=='C'?x>c.lo&&x<c.hi:c.t=='W'?w==c.w:c.t=='G'?f-w==c.d:f%2==c.e};const sol=[];for(let x=1;x<=59;x++)if(m.cl.every(c=>pr(x,c)))sol.push(x);if(sol.length!==1||sol[0]/10!==one(a))return E('소수 단서 '+sol.length);return ''}
+ if(m.k=='clueDec'){const pr=(x,c)=>{const w=Math.floor(x/10),f=x%10;return c.t=='C'?x>c.lo&&x<c.hi:c.t=='W'?w==c.w:c.t=='G'?f-w==c.d:f%2==c.e};const sol=[];for(let x=1;x<=99;x++)if(m.cl.every(c=>pr(x,c)))sol.push(x);if(m.cl.some(c=>c.t=='C'&&c.lo<1))return E('소수 단서 음수');if(sol.length!==1||sol[0]/10!==one(a))return E('소수 단서 '+sol.length);return ''}
  if(m.k=='patD'){if(m.sq[4]/10!==one(a))return E('소수 규칙');return ''}
  return E('검산 규칙 없음 '+m.k)}
 
@@ -2236,20 +2236,31 @@ const MSG={hard:3,shield:2,mega:1,win:2,det:2,star3:1,rev:1};
 const KEY='mathquest31';const DEF=()=>({name:'',color:'#2a6cf6',xp:0,best:{},st:{},wrong:[],dex:[],day:'',today:0,streak:0,goal:12,reward:'',all:false,pg:{},rv:{},snd:true,bgm:true,dust:0,pz:{},paper:{},paperReq:true,log:[],
  gear:0,own:{},eq:{c1:'',c2:''},ms:null,seen:{},side:{},box:0,wlog:[],ty:{},pnote:{},pin:'',mixDay:'',wuDay:'',wuBuff:0,wu:null,cs:null,since:0,bkAt:0,ch:'volt',chs:[],cl:{},arm:0,freePick:1,lg:[],skl:{},msk:{},evo:{},theme:'',cheer:'',books:{},tagc:{},plan:{on:true,u:0,d:1,auto:false,od:'',log:{}},fr:{},dn:0,g12:1,dl:null,story:{},v:3});
 let S=DEF();
-function migrate(v){const d=DEF(),o={...d,...v};
+/* 백업 코드나 시트에서 온 글에 실행되는 코드가 섞여 있으면 그 글만 씻어요. 깨끗한 글은 한 글자도 바꾸지 않아요 */
+function safeHtml(h){h=String(h);if(!h.includes('<'))return h;const d=new DOMParser().parseFromString(h,'text/html');let bad=0;
+ d.querySelectorAll('script,iframe,object,embed,link,meta,base,form,foreignObject,animate,set,style').forEach(e=>{e.remove();bad=1});
+ d.querySelectorAll('*').forEach(e=>{for(const a of [...e.attributes])if(/^on/i.test(a.name)||a.name=='srcdoc'||/^\s*(javascript|vbscript|data\s*:\s*text)/i.test(a.value.replace(/[\u0000-\u0020]/g,''))){e.removeAttribute(a.name);bad=1}});return bad?d.body.innerHTML:h}
+const u6Txt=p=>[p.q,...(p.c||[]),...(p.steps||[]).flatMap(x=>[x.q,...(x.c||[])])].join(' ');
+function safeAll(v,n=0){if(typeof v=='string')return safeHtml(v);if(!v||typeof v!='object'||n>12)return v;if(Array.isArray(v))return v.map(x=>safeAll(x,n+1));const o={};Object.keys(v).forEach(k=>{if(!/[<>"]/.test(k))o[k]=safeAll(v[k],n+1)});return o}
+function migrate(v){v=safeAll(v);const d=DEF(),o={...d,...v};
  if(v.v!==3){o.gear=(+o.gear||0)+(v.dust||0)*5;o.dust=0;o.own={...d.own,...(v.own||{})};o.eq=v.eq||d.eq;o.v=3}
  ['wrong','dex','log','wlog','chs','lg'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});
  ['best','st','pz','paper','seen','side','ty','pnote','cl','own','eq','skl','msk','evo','books','tagc','story'].forEach(k=>{if(!o[k]||typeof o[k]!='object'||Array.isArray(o[k]))o[k]=d[k]});
  o.plan=(v.plan&&planFix(v.plan))||planInfer(o);
  o.dex.forEach(wi=>{const c=LEGC[wi];if(c&&!o.lg.includes(c))o.lg.push(c)});
- if(!CH[o.ch])o.ch='volt';{const own={};Object.keys(o.own).forEach(k=>{if(PT[k])own[k]=o.own[k]});o.own=own;const eq=o.eq||{};o.eq={c1:PT[eq.c1]?eq.c1:'',c2:PT[eq.c2]&&eq.c2!==eq.c1?eq.c2:''};Object.keys(o.msk).forEach(k=>{o.msk[k]=Array.isArray(o.msk[k])?o.msk[k].filter(c=>CD[c]):[]})}
+ if(!/^#[0-9a-f]{3,8}$/i.test(o.color))o.color=d.color;if(!CH[o.ch])o.ch='volt';{const own={};Object.keys(o.own).forEach(k=>{if(PT[k])own[k]=o.own[k]});o.own=own;const eq=o.eq||{};o.eq={c1:PT[eq.c1]?eq.c1:'',c2:PT[eq.c2]&&eq.c2!==eq.c1?eq.c2:''};Object.keys(o.msk).forEach(k=>{o.msk[k]=Array.isArray(o.msk[k])?o.msk[k].filter(c=>CD[c]):[]})}
  if(!['','light','dark'].includes(o.theme))o.theme='';o.bgm=v.bgm===undefined?v.snd!==false:v.bgm!==false;o.snd=o.snd!==false;
  if(typeof o.cheer!='string')o.cheer='';if(!o.fr||typeof o.fr!='object'||Array.isArray(o.fr))o.fr={};
  if(!v.g12){if(o.goal===20)o.goal=12;o.g12=1}
  if(typeof v.dn!='number'){const ds=new Set([...o.log,...o.wlog].map(x=>x&&x.d));Object.values((o.plan&&o.plan.log)||{}).forEach(x=>{if(x&&x.g)ds.add(x.g)});if(o.day)ds.add(o.day);ds.delete(undefined);ds.delete('');o.dn=Math.max(ds.size,+o.streak||0)}
  return o}
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v=='object'&&!Array.isArray(v))S=migrate(v)}catch(e){}
-const save=()=>{const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}cSave(j)};
+/* LSF: 기기 저장이 실패함, TOFF: 다른 창이 게임을 이어받음 */
+let LSF=0,TOFF=0;
+const putS=j=>{if(TOFF)return 0;try{localStorage.setItem(KEY,j);LSF=0;return 1}catch(e){if(!LSF)setTimeout(()=>toast('이 기기에 저장하지 못했어요. 보호자에게 알려 주세요'),60);LSF=1;return 0}};
+const save=()=>{if(TOFF)return;const j=JSON.stringify(S);putS(j);cSave(j)};
+/* 다 갖춘 기록인지: 이름·경험치·별·도감이 있어야 해요 */
+const okSave=v=>!!v&&typeof v=='object'&&!Array.isArray(v)&&typeof v.xp=='number'&&isFinite(v.xp)&&v.xp>=0&&typeof (v.name||'')=='string'&&!!v.best&&typeof v.best=='object'&&!Array.isArray(v.best)&&Array.isArray(v.dex);
 const dstr=t=>{const x=new Date(t);return `${x.getFullYear()}-${x.getMonth()+1}-${x.getDate()}`};
 const XPT=n=>100*(n-1)+25*(n-1)*(n-2);
 const lvOf=x=>{let n=1;while(XPT(n+1)<=x)n++;return n};
@@ -2531,7 +2542,7 @@ function start(wi,li,mode,pre,pd){const w=W[wi];const rev=li=='rev',boss=li=='b'
  if(mode=='race'){G.goal=8;const per=Math.max(15,(w.L[li]||w.L[0])[2]*1.5);G.T=G.goal*per;G.el=0;G.prog=0;G.paused=false;if(G.gt){G.goal=G.short?4:ex?5:6;G.T=Infinity}$('#gBan').innerHTML=G.gt?'<div class="cban">문제를 풀 때마다 바이크가 앞으로 가요. 시간 제한은 없어요!</div>':`<div class="cban">정답 8개를 모으면 잡아요! ${sideNote().startsWith('오늘')?'오늘 과제는 추격전·점령전 중 하나만 이기면 돼요.':'못 잡아도 다음 작전은 그대로 할 수 있어요.'}</div>`;
   let fin='';for(let r=0;r<12;r++)for(let c=0;c<2;c++)fin+=`<rect x="${362+c*9}" y="${50+r*9}" width="9" height="9" fill="${(r+c)%2?'#fff':'#263042'}"/>`;
   st.innerHTML=`<svg class="scene" viewBox="0 0 400 176"><rect y="40" width="400" height="136" fill="var(--gr)"/><rect x="0" y="50" width="400" height="108" fill="#4b4f57" stroke="#263042" stroke-width="2"/><line x1="0" y1="104" x2="400" y2="104" stroke="#fff" stroke-width="3" stroke-dasharray="14 12"/>${fin}<g id="car1" transform="translate(8,62)"><g transform="translate(-6,-40) scale(.56)">${robot()}</g></g><g id="car2" transform="translate(8,116)"><g transform="translate(2,-24) scale(.4)">${mon(ex?'#495057':'#b197fc','blob')}</g></g></svg><div class="hud"><div class="hp" id="rInfo"></div><div class="hp" id="rTime"></div></div>`;
-  G.last=performance.now();G.raf=requestAnimationFrame(raceLoop);updRace();nextQ()}
+  G.last=performance.now();if(!G.gt)G.raf=requestAnimationFrame(raceLoop);updRace();nextQ()}
  if(mode=='calm'){G.goal=G.leg||ex?5:G.tm=='mock'?7:G.short?4:6;G.prog=0;G.step=336/G.goal;let s='';for(let i=0;i<=G.goal;i++)s+=`<ellipse cx="${30+i*G.step}" cy="150" rx="17" ry="8" fill="${i==G.goal?'#ffc21a':'#c9b48a'}" stroke="#263042" stroke-width="2"/>`;
   st.innerHTML=`<svg class="scene" viewBox="0 0 400 180"><rect y="120" width="400" height="60" fill="var(--gr)"/>${s}<g id="calmHero" transform="translate(8,62) scale(.8)">${hero(S.color)}</g>${ex?`<g transform="translate(338,96) scale(.42)">${(()=>{const v=WILD[wi][ex.w];return mon(wildCol(wi,v.t),v.sh,1,SEL[wi],v)})()}</g>`:''}</svg><div class="hud"><div class="hp" id="cInfo"></div><div class="hp" id="wTime">시간 제한 없음 · 천천히!</div></div>`;updCalm();nextQ();
   }
@@ -2860,7 +2871,7 @@ function boom(n=60){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 function updHud(){$('#mhp').style.width=(G.hp/G.max*100)+'%'}
 function updRace(){if(G.gt){$('#rInfo').textContent=`잡기까지 ${G.goal-G.prog}문제`;$('#rTime').textContent='시간 제한 없음';$('#car1').setAttribute('transform',`translate(${8+G.prog/G.goal*286},62)`);$('#car2').setAttribute('transform',`translate(${8+(.3+.7*G.prog/G.goal)*286},116)`);return}$('#rInfo').textContent=`정답 ${G.prog}/${G.goal}`;$('#rTime').textContent=`폭주 몬스터 ${Math.round(Math.min(1,G.el/G.T)*100)}%`;$('#car1').setAttribute('transform',`translate(${8+G.prog/G.goal*286},62)`);$('#car2').setAttribute('transform',`translate(${8+Math.min(1,G.el/G.T)*286},116)`)}
 function updCalm(){$('#cInfo').textContent=G.gt?(G.tm||G.chk||G.leg?`${G.prog}/${G.goal} 해결`:`봉인 ${G.prog}/${G.goal}`):`정답 ${G.prog}/${G.goal}`;$('#calmHero').setAttribute('transform',`translate(${8+G.prog*G.step},62) scale(.8)`)}
-function raceLoop(t){if(!G||G.done||G.mode!='race')return;const dt=Math.min(.25,(t-G.last)/1000);G.last=t;if(!G.paused)G.el+=dt;updRace();if(G.el>=G.T){end(false);return}G.raf=requestAnimationFrame(raceLoop)}
+function raceLoop(t){if(!G||G.done||G.gt||G.mode!='race')return;const dt=Math.min(.25,(t-G.last)/1000);G.last=t;if(!G.paused)G.el+=dt;updRace();if(G.el>=G.T){end(false);return}G.raf=requestAnimationFrame(raceLoop)}
 const pts=o=>G.cells.reduce((s,c)=>s+(c.o==o?(c.g?2:1):0),0);
 function drawLand(){$('#land').innerHTML=G.cells.map((c,i)=>`<button class="cell ${c.o==1?'me':c.o==2?'rv':''}${G.sel===i?' sel':''}" data-c="${i}" aria-label="${i+1}번 칸${c.g?' 금색':''}">${c.g?star(true):(c.o?'':'?')}</button>`).join('');$('#lScore').textContent=G.gt?`되찾은 칸 ${G.cells.filter(c=>c.o==1).length}/${G.goal}`:`나 ${pts(1)}점 : 상대 ${pts(2)}점`}
 const aText=p=>p.t=='steps'?p.steps.map((s,i)=>`${i+1}단계 ${aText(s)}`).join(' / '):p.t=='tap'?p.at:p.t=='ch'?p.a:p.a.map((a,i)=>(p.f[i].p?p.f[i].p+' ':'')+a+usp(p.f[i].s)).join(' ');
@@ -3137,7 +3148,7 @@ const exDays=wi=>Object.keys(STORY[wi]).map(Number);
 const exOpen=(wi,d)=>S.all||(planOn()?pReached(wi,d)&&pDone(wi,d):lessonsDone(wi));
 function exNext(wi){if(!planOn())return 0;return exDays(wi).find(d=>pReached(wi,d)&&!exDone(wi,d))||0}
 const exLines=(wi,l)=>l.map(([w,t])=>w==='b'?['비트',t]:[WILD[wi][w].n,t,`${wi}-${w}`]);
-function exGo(wi,d){const e=exE(wi,d);if(!e||!exOpen(wi,d))return;sfx.tap();$('#modal').classList.remove('on');talk(exLines(wi,e.a),()=>start(wi,'ex',e.m,false,d))}
+function exGo(wi,d){const e=exE(wi,d);if(!e||!exOpen(wi,d))return;curW=wi;sfx.tap();$('#modal').classList.remove('on');talk(exLines(wi,e.a),()=>start(wi,'ex',e.m,false,d))}
 /* 처음 끝내면 코인 15개와 간식 1개, 한 단원의 이야기를 다 모으면 선물 상자 */
 function exEnd(){const k=exK(G.wi,G.pd),c=course();c.x=1;c.xt=`이야기: ${G.ex.t}`;if(!S.story)S.story={};if(S.story[k])return;S.story[k]=dstr(Date.now());S.gear+=15;G.gear+=15;S.snk=(S.snk||0)+1;G.exNew=1;if(exDays(G.wi).every(d=>exDone(G.wi,d))){S.box++;G.exAll=1}}
 function exBook(){const n=Object.keys(S.story||{}).length,tot=STORY.reduce((a,x)=>a+Object.keys(x).length,0);$('#exBook').hidden=!n;$('#exCnt').textContent=`${n}/${tot}`;
@@ -3228,7 +3239,7 @@ $('#resBox').onclick=e=>{const of=e.target.closest('[data-off]');if(of&&OFF&&OFF
  if(e.target.id=='resSnk'){sfx.tap();snkPick();return}
  if(e.target.id=='againBtn'){const[a,b,c,d]=G.again;start(a,b,c,undefined,d)}
  if(e.target.id=='toGar'){garSlot=null;show('sGarage')}
- if(e.target.id=='backBtn'){const r=G.rev||G.mix||G.warm||G.dayEnd;G=null;r?show('sMap'):rWorld(curW,1)}};
+ if(e.target.id=='backBtn'){const r=G.rev||G.mix||G.warm||G.dayEnd||curW==null||!W[curW];G=null;r?show('sMap'):rWorld(curW,1)}};
 $('#mBox').addEventListener('click',e=>{const of=e.target.closest('[data-off]');if(of&&OFF&&OFF.ctx=='box'){takeOffer(OFF.list[+of.dataset.off]);OFF=null;S.box=Math.max(0,S.box-1);save();$('#modal').classList.remove('on');if($('#sMap').classList.contains('on'))rMap()}});
 $('#sGarage').addEventListener('click',e=>{const v=e.target.closest('[data-evr]');if(v){const a=+v.dataset.evr;evoPlay(S.ch,a,a+1,true);return}const b=e.target.closest('[data-fxd]');if(b){sfx.tap();fxDemo(b.dataset.fxd)}});
 $('#garSk').onclick=e=>{const up=e.target.closest('[data-skup]'),eqb=e.target.closest('[data-skeq]');if(up&&!up.disabled){const cid=up.dataset.skup,cost=40*clv(cid);if(S.gear<cost)return;S.gear-=cost;S.skl=S.skl||{};S.skl[cid]=clv(cid)+1;save();sfx.buy();toast(`${CD[cid].n} Lv${S.skl[cid]}!`);rGarage();rTop();return}if(eqb){const cid=eqb.dataset.skeq,a=mskOf(S.ch);if(a.includes(cid)){const rest=a.filter(x=>x!==cid);if(!rest.some(x=>CD[x].dmg)){toast('공격 기술이 하나는 있어야 해요');return}S.msk[S.ch]=rest}else{if(a.length>=4){sfx.tap();swapPick(cid);return}S.msk[S.ch]=[...a,cid]}save();sfx.tap();rGarage()}};
@@ -3272,18 +3283,19 @@ $('#pGoal').onchange=e=>{S.goal=Math.max(5,Math.min(100,+e.target.value||12));sa
 $('#pReward').oninput=e=>{S.reward=e.target.value.slice(0,40);save()};
 $('#pAll').onchange=e=>{S.all=e.target.checked;save();rParent()};
 $('#bkCopy').onclick=async()=>{S.bkAt=Date.now();save();rBackup();try{await navigator.clipboard.writeText(JSON.stringify(S));toast('백업 코드를 복사했어요. 메모장이나 메신저에 붙여 넣어 보관하세요')}catch(err){$('#bkIn').value=JSON.stringify(S);$('#bkIn').select();toast('아래 칸의 코드를 직접 복사해 주세요')}};
-function loadCode(raw,done){let v;try{raw=String(raw).replace(/\u00a0/g,' ');v=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));if(!v||typeof v!='object'||!('xp' in v))throw 0}catch(err){toast('백업 코드가 올바르지 않아요. 처음부터 끝까지 복사했는지 봐 주세요');return}
- const go=()=>{C.bk='불러오기 전';S=migrate(v);save();applyTheme();if(C.on)cPush();toast('불러왔어요');done()};if(!S.name){go();return}ask(`<h3>기록을 불러올까요?</h3><p>지금 기록은 <b>${esc(v.name||'대원')} · Lv ${lvOf(+v.xp||0)}</b> 기록으로 바뀌어요.</p>`,'불러오기',go)}
+function loadCode(raw,done){let v;try{raw=String(raw).replace(/\u00a0/g,' ');v=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));if(!okSave(v)||!v.name)throw 0}catch(err){toast('백업 코드가 올바르지 않아요. 처음부터 끝까지 복사했는지 봐 주세요');return}
+ const go=()=>{cm.bk='불러오기 전';if(C.on)cMeta();S=migrate(v);save();applyTheme();if(C.on)cPush();toast('불러왔어요');done()};if(!S.name){go();return}ask(`<h3>기록을 불러올까요?</h3><p>지금 기록은 <b>${esc(v.name||'대원')} · Lv ${lvOf(+v.xp||0)}</b> 기록으로 바뀌어요.</p>`,'불러오기',go)}
 $('#bkLoad').onclick=()=>loadCode($('#bkIn').value,()=>{$('#bkIn').value='';rParent();rTop()});
 $('#stGo').onclick=()=>loadCode($('#stIn').value,()=>{$('#stIn').value='';show('sMap')});
-$('#rstBtn').onclick=()=>ask('<h3>모든 기록을 지울까요?</h3><p>레벨, 별, 도감, 오답, 코인, 몬스터가 모두 사라져요.</p>','모두 지우기',()=>{C.bk='지우기 전';S=DEF();save();if(C.on)cPush();show('sSetup')});
+$('#rstBtn').onclick=()=>ask('<h3>모든 기록을 지울까요?</h3><p>레벨, 별, 도감, 오답, 코인, 몬스터가 모두 사라져요.</p>','모두 지우기',()=>{cm.bk='지우기 전';if(C.on)cMeta();S=DEF();save();if(C.on)cPush();show('sSetup')});
 
 /* ---------- 온라인 저장: 깃허브 페이지에서 열었을 때만 켜져요. 기기에 먼저 저장하고, 몇 초 뒤 앱스스크립트(구글 시트)에 올려요 ---------- */
-const MQ=window.__MQ||null,CKEY='mathquest31c',C={on:false,busy:false,last:'',tm:0,t0:0,err:0,hold:null,bk:'',chk:0};
-let cm={u:'',k:'',rev:0,dirty:0,dev:'',at:0,fp:''};
+const MQ=window.__MQ||null,CKEY='mathquest31c',C={on:false,busy:false,last:'',tm:0,t0:0,err:0,hold:null,chk:0,gen:0,force:0};
+/* fp·fq: 마지막으로 맞춘 기록의 지문(아이 진행·보호자 체크), sent: 답을 아직 못 받은 저장, bk: 덮기 전에 사본을 남길 까닭, bad: 기기 저장이 실패했는지 */
+let cm={u:'',k:'',rev:0,dirty:0,dev:'',at:0,fp:'',fq:'',sent:[],bk:'',bad:0};
 try{const v=JSON.parse(localStorage.getItem(CKEY)||'{}');if(v&&typeof v=='object')cm={...cm,...v}}catch(e){}
 if(!cm.dev)cm.dev='d'+Math.random().toString(36).slice(2,10);
-const cMeta=()=>{try{localStorage.setItem(CKEY,JSON.stringify(cm))}catch(e){}};
+const cMeta=()=>{if(TOFF)return;try{localStorage.setItem(CKEY,JSON.stringify(cm))}catch(e){}};
 const cDev=()=>{const u=navigator.userAgent,t=navigator.maxTouchPoints>0,w=Math.min(screen.width,screen.height);return /iPad|Tablet/i.test(u)||(t&&w>=600)?'태블릿':/Mobi|Android|iPhone/i.test(u)?'휴대폰':'컴퓨터'};
 /* 저장 주소: 붙여 넣은 글에서 앱스스크립트 주소만 골라내요 */
 const cUrl=t=>{t=String(t||'').trim();const m=t.match(/https:\/\/script\.google\.com\/(?:a\/(?:macros\/)?[\w.-]+\/)?macros\/s\/[\w-]{20,}\/exec/)||t.match(/https:\/\/script\.google\.com\/a\/macros\/[\w.-]+\/s\/[\w-]{20,}\/exec/);if(m)return m[0];if(/^[\w-]{40,}$/.test(t))return `https://script.google.com/macros/s/${t}/exec`;if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/^http:\/\/(localhost|127\.0\.0\.1):\d+\/exec$/.test(t))return t;return ''};
@@ -3291,37 +3303,57 @@ const cKey=t=>{const k=String(t||'').normalize('NFC').replace(/\s+/g,'').toLower
 const cLink=()=>{const m=cm.u.match(/^https:\/\/script\.google\.com\/macros\/s\/([\w-]+)\/exec$/);return `${location.origin}${location.pathname}#s=${encodeURIComponent(m?m[1]:cm.u)}&k=${encodeURIComponent(cm.k)}`};
 async function gs(fn,...a){const body=JSON.stringify({f:fn,a}),ac=new AbortController(),h=setTimeout(()=>ac.abort(),30000);
  try{const r=await fetch(cm.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,credentials:'omit',redirect:'follow',signal:ac.signal,keepalive:document.hidden&&body.length<20000});const t=await r.text();let v;try{v=JSON.parse(t)}catch(e){const x=new Error('addr');x.addr=1;throw x}if(!v||v.e)throw new Error(v&&v.e||'server');return v.v}finally{clearTimeout(h)}}
-/* 진행이 실제로 달라졌는지 보는 짧은 지문. 화면만 열어 본 것은 겹침으로 묻지 않아요 */
-const cFp=s=>[s.name,s.ch,s.xp,s.gear,s.box,s.dex.length,Object.values(s.best).reduce((a,x)=>a+x,0),JSON.stringify(s.own).length,JSON.stringify(s.cl).length,s.plan&&s.plan.u,s.plan&&s.plan.d,Object.keys(s.paper).length].join('|');
-const cSum=()=>({n:S.name,lv:lv(),dl:S.dl||null,bk:C.bk,t:Date.now()});
+/* 진행이 실제로 달라졌는지 보는 지문. 화면을 열거나 소리를 바꾼 것은 겹침으로 묻지 않아요 */
+const cHash=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+':'+t.length};
+const cSort=o=>JSON.stringify(o,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort((a,b)=>a[0]<b[0]?-1:1)):v);
+const KIDF=['name','ch','xp','gear','box','dex','best','own','cl','skl','msk','arm','lg','chs','evo','pz','side','story','fr','snk'],PARF=['books','pnote','paper','reward','goal','paperReq','all','pg','pin'];
+const cPick=(s,ks)=>Object.fromEntries(ks.map(k=>[k,s[k]===undefined?null:s[k]]));
+const cFp=s=>{const p=s.plan||{};return cHash(cSort({...cPick(s,KIDF),w:(s.wrong||[]).length,p:[p.on,p.u,p.d,p.auto,p.log]}))},cFq=s=>cHash(cSort(cPick(s,PARF)));
+const cSync=(d,o)=>{cm.rev=d.rev;cm.at=d.at||cm.at;cm.fp=cFp(o);cm.fq=cFq(o)};
+const cSum=()=>({n:S.name,lv:lv(),dl:S.dl||null,bk:cm.bk,t:Date.now()});
 const cTime=t=>{const d=new Date(t),h=d.getHours();return `${dstr(t)==dstr(Date.now())?'오늘':`${d.getMonth()+1}월 ${d.getDate()}일`} ${h<12?'오전':'오후'} ${h%12||12}시 ${d.getMinutes()}분`};
-function cSave(j){if(!C.on||j===C.last)return;if(!cm.dirty){cm.dirty=1;cMeta();cShow()}cPlan(6000)}
+function cSave(j){C.gen++;if(!C.on)return;if(cm.bad!==LSF){cm.bad=LSF;cMeta()}if(j===C.last)return;if(!cm.dirty){cm.dirty=1;cMeta();cShow()}cPlan(6000)}
 function cPlan(ms){const n=Date.now();if(!C.t0)C.t0=n;clearTimeout(C.tm);C.tm=setTimeout(cPush,Math.max(0,Math.min(ms,C.t0+30000-n)))}
-async function cPush(){clearTimeout(C.tm);C.t0=0;if(!C.on||C.busy||C.hold||!cm.dirty)return;C.busy=true;cShow();const j=JSON.stringify(S),bk=C.bk;
- try{const r=await gs('mqPut',cm.k,cm.rev,j,cm.dev,cDev(),cSum());C.busy=false;
-  if(r&&r.ok){cm.rev=r.rev;cm.at=r.at;cm.fp=cFp(JSON.parse(j));C.last=j;C.err=0;if(C.bk===bk)C.bk='';cm.dirty=JSON.stringify(S)===j?0:1;cMeta();if(cm.dirty)cPlan(6000)}
-  else if(r&&r.conflict)cClash(r.d)
-  else{C.err=Math.max(C.err,4)+1;C.t0=0;clearTimeout(C.tm);C.tm=setTimeout(cPush,120000)}}
+async function cPush(){clearTimeout(C.tm);C.t0=0;if(!C.on||C.busy||C.hold||!cm.dirty||TOFF)return;C.busy=true;cShow();const j=JSON.stringify(S),bk=cm.bk,h=cHash(j);
+ cm.sent=[...(cm.sent||[]).filter(x=>x!==h),h].slice(-8);cMeta();
+ try{const r=await gs('mqPut',cm.k,cm.rev,j,cm.dev,cDev(),cSum());
+  /* 예전 Code.gs: 같은 기기의 다른 창이 더 새 기록을 저장했어요 */
+  if(r&&r.ok&&r.old){const g=await gs('mqGet',cm.k);C.busy=false;if(g&&g.ok&&g.d.save)cClash(g.d);else throw 0}
+  else{C.busy=false;
+   if(r&&r.ok){cSync(r,migrate(JSON.parse(j)));C.last=j;C.err=0;cm.sent=[];if(cm.bk===bk)cm.bk='';cm.dirty=JSON.stringify(S)===j?0:1;cMeta();if(cm.dirty)cPlan(6000)}
+   else if(r&&r.conflict)cClash(r.d)
+   else{C.err=Math.max(C.err,4)+1;C.t0=0;clearTimeout(C.tm);C.tm=setTimeout(cPush,120000)}}}
  catch(e){C.busy=false;C.err++;C.t0=0;clearTimeout(C.tm);C.tm=setTimeout(cPush,Math.min(120,5*2**C.err)*1000)}
  cShow()}
-/* 받은 기록으로 바꾸기 */
-function cAdopt(d){S=migrate(JSON.parse(d.save));cm.rev=d.rev;cm.at=d.at;cm.dirty=0;cm.fp=cFp(S);cMeta();$('#modal').classList.remove('on');const j=JSON.stringify(S);C.last=j;try{localStorage.setItem(KEY,j)}catch(e){}applyTheme()}
+/* 받은 기록으로 바꾸기. 기록을 먼저 쓰고, 그다음에 번호를 써요 */
+function cAdopt(d){S=migrate(JSON.parse(d.save));const j=JSON.stringify(S);C.gen++;C.last=j;cm.bad=putS(j)?0:1;cSync(d,S);cm.dirty=0;cm.sent=[];cm.bk='';cMeta();$('#modal').classList.remove('on');applyTheme()}
 function cHome(){planAuto();show(S.name?'sMap':'sSetup');cShow()}
-/* 한쪽만 진행했으면 묻지 않고 그쪽을 써요 */
-function cClash(d){let o=null;try{o=migrate(JSON.parse(d.save))}catch(e){}if(o&&cm.fp){if(cFp(o)===cm.fp){cm.rev=d.rev;cMeta();cPlan(300);return}if(cFp(S)===cm.fp&&!cPlaying()){cAdopt(d);cHome();toast('다른 기기에서 한 기록을 불러왔어요');return}}C.hold=d;cAsk()}
+/* 저장 번호가 어긋났을 때: 한쪽만 바뀌었거나 보호자 체크만 다르면 저절로 합치고, 둘 다 진행했으면 물어요 */
+function cClash(d){C.hold=d;cAsk()}
+function cMerge(d){let o;try{o=migrate(JSON.parse(d.save))}catch(e){return 1}
+ const go=()=>{cSync(d,o);cm.dirty=1;cMeta();cPlan(300);return 1},a=cFp(S),b=cFp(o),pa=cFq(S),pb=cFq(o);
+ if(a===b&&pa===pb)return go();
+ if(C.force)return 0;
+ if((cm.sent||[]).includes(cHash(d.save)))return go();
+ if(!cm.fp||!cm.fq)return 0;
+ const km=a!==cm.fp,ks=b!==cm.fp,pm=pa!==cm.fq,ps=pb!==cm.fq;if(km&&ks)return 0;if(!ks&&!ps)return go();
+ if(cPlaying())return 0;
+ if(!km&&!pm){cAdopt(d);cHome();toast('다른 기기에서 한 기록을 불러왔어요');return 1}
+ const n={...(ks?o:S)},f=pm?S:o;PARF.forEach(k=>n[k]=f[k]);if(pm&&ps){n.books={...o.books,...S.books};n.paper={...o.paper,...S.paper};n.pnote={...o.pnote,...S.pnote}}
+ S=n;C.gen++;cm.bad=putS(JSON.stringify(S))?0:1;$('#modal').classList.remove('on');go();cHome();toast('두 기기의 기록을 합쳤어요');return 1}
 const cPlaying=()=>['#sGame','#sPz','#sResult'].some(q=>$(q).classList.contains('on'))||!!$('#evoS')||!$('#talk').hidden;
 /* 두 기기에서 따로 했을 때: 고르지 않은 쪽도 백업에 남아요 */
-function cAsk(){const d=C.hold;if(!d||C.asking)return;clearTimeout(C.at);if(cPlaying()){C.at=setTimeout(cAsk,2500);return}if(cm.fp&&cFp(S)===cm.fp){C.hold=null;cAdopt(d);cHome();toast('다른 기기에서 한 기록을 불러왔어요');return}let o;try{o=migrate(JSON.parse(d.save))}catch(e){C.hold=null;return}
- C.asking=1;const row=(s,t)=>`<b>${esc(s.name||'대원')} · Lv ${lvOf(s.xp)}</b><small>도감 ${s.dex.length+Object.keys(s.best).filter(k=>/^\d-\d$/.test(k)&&s.best[k]>0).length}마리 · 코인 ${s.gear}</small><small>${t}</small>`;
+function cAsk(){const d=C.hold;if(!d||C.asking||TOFF)return;clearTimeout(C.at);if(cMerge(d)){C.hold=null;C.force=0;cShow();return}if(cPlaying()){C.at=setTimeout(cAsk,2500);return}const o=migrate(JSON.parse(d.save));
+ C.asking=1;const bn=s=>Object.values(s.books||{}).filter(Boolean).length,row=(s,t)=>`<b>${esc(s.name||'대원')} · Lv ${lvOf(s.xp)}</b><small>${s.plan.u+1}단원 ${s.plan.d}일차</small><small>도감 ${s.dex.length+Object.keys(s.best).filter(k=>/^\d-\d$/.test(k)&&s.best[k]>0).length}마리</small><small>코인 ${s.gear}</small><small>교재 체크 ${bn(s)}개</small><small>${t}</small>`;
  cGate(`<h2>어느 기록으로 이어 할까요?</h2><p>두 기기에서 따로 모험을 했어요. 더 많이 한 쪽을 골라요.</p><div class="cpick"><button class="btn" data-c="me"><span class="tag">이 기기</span>${row(S,'지금 하던 기록')}</button><button class="btn" data-c="on"><span class="tag">${esc(d.label||'다른 기기')}</span>${row(o,d.at?cTime(d.at):'')}</button></div><p class="mut">고르지 않은 기록도 백업에 남아요. 보호자 화면에서 되돌릴 수 있어요.</p>`);
  $('#cGate').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b||C.busy)return;C.busy=true;b.textContent='잠깐만요…';const mine=b.dataset.c=='me';
-  try{if(mine){C.bk='고르지 않은 기록';cm.rev=d.rev;cm.dirty=1;cMeta()}else{const r=await gs('mqPark',cm.k,JSON.stringify(S),cDev(),cSum());if(!r||!r.ok)throw 0;cAdopt(d)}
-   C.hold=null;C.asking=0;C.busy=false;cGate('');if(mine)cPush();cHome()}
+  try{if(mine){cm.bk='고르지 않은 기록';cSync(d,o);cm.dirty=1;cMeta()}else{const r=await gs('mqPark',cm.k,JSON.stringify(S),cDev(),cSum());if(!r||!r.ok)throw 0;cAdopt(d)}
+   C.hold=null;C.force=0;C.asking=0;C.busy=false;cGate('');if(mine)cPush();cHome()}
   catch(x){C.busy=false;C.asking=0;cGate('');toast('인터넷이 약해요. 조금 뒤에 다시 물어볼게요');setTimeout(cAsk,15000)}}}
 /* 다른 기기에서 하고 돌아왔는지 살피기 */
-async function cLook(){if(!C.on||C.busy||C.hold||C.looking)return;if(cm.dirty){cPush();return}if(!C.stale&&Date.now()-C.chk<45000)return;if(cPlaying()||$('#modal').classList.contains('on')){C.stale=1;clearTimeout(C.lt);C.lt=setTimeout(cLook,4000);return}C.chk=Date.now();C.looking=1;
- try{const h=await gs('mqHead',cm.k);if(h&&h.ok){C.stale=0;if(!cm.dirty)C.err=0}if(h&&h.ok&&h.rev!==cm.rev){const r=await gs('mqGet',cm.k);if(r&&r.ok&&r.d.save&&!cm.dirty&&!C.busy&&!cPlaying()&&!$('#modal').classList.contains('on')){cAdopt(r.d);cHome();toast('다른 기기에서 한 기록을 불러왔어요')}else if(r&&r.ok&&r.d.save){C.stale=1;clearTimeout(C.lt);C.lt=setTimeout(cLook,4000)}}}catch(e){C.stale=1;clearTimeout(C.lt);C.lt=setTimeout(cLook,60000)}C.looking=0;cShow()}
-function cState(){return C.err>=5?'온라인 저장이 안 되고 있어요. 화면을 닫았다가 다시 열어 주세요.':C.err?'인터넷이 약해요. 이 기기에 먼저 저장했어요.':cm.dirty||C.busy?'온라인에 저장하는 중…':cm.at?`온라인에 저장했어요. ${cTime(cm.at)}`:'온라인 저장이 켜져 있어요.'}
+async function cLook(){if(!C.on||C.busy||C.hold||C.looking||TOFF)return;if(cm.dirty){cPush();return}if(!C.stale&&Date.now()-C.chk<45000)return;if(cPlaying()||$('#modal').classList.contains('on')){C.stale=1;clearTimeout(C.lt);C.lt=setTimeout(cLook,4000);return}C.chk=Date.now();C.looking=1;const g0=C.gen,r0=cm.rev;
+ try{const h=await gs('mqHead',cm.k);if(h&&h.ok){C.stale=0;if(!cm.dirty)C.err=0}if(h&&h.ok&&h.rev!==cm.rev){const r=await gs('mqGet',cm.k);if(r&&r.ok&&r.d.save&&!cm.dirty&&!C.busy&&!C.hold&&C.gen===g0&&cm.rev===r0&&!cPlaying()&&!$('#modal').classList.contains('on')){cAdopt(r.d);cHome();toast('다른 기기에서 한 기록을 불러왔어요')}else if(r&&r.ok&&r.d.save){C.stale=1;clearTimeout(C.lt);C.lt=setTimeout(cLook,4000)}}}catch(e){C.stale=1;clearTimeout(C.lt);C.lt=setTimeout(cLook,60000)}C.looking=0;cShow()}
+function cState(){return LSF&&(C.err||cm.dirty)?'이 기기에 저장하지 못했어요. 인터넷을 켠 채로 두고, 기기의 저장 공간을 비워 주세요.':C.err>=5?'온라인 저장이 안 되고 있어요. 화면을 닫았다가 다시 열어 주세요.':C.err?'인터넷이 약해요. 이 기기에 먼저 저장했어요.':cm.dirty||C.busy?'온라인에 저장하는 중…':cm.at?`온라인에 저장했어요. ${cTime(cm.at)}`:'온라인 저장이 켜져 있어요.'}
 function cShow(){if(!MQ)return;const a=$('#cldTx'),b=$('#cldSt');if(a){a.hidden=!MQ;if(!C.on){a.textContent='이 기기에만 저장하고 있어요.';return}a.textContent=(C.err?'⚠️ ':'☁️ ')+cState();tidy(a)}if(b)b.textContent=cState()}
 function cGate(h){let g=$('#cGate');if(!h){if(g)g.remove();return}if(!g){g=document.createElement('div');g.id='cGate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');document.body.appendChild(g)}g.innerHTML=`<div class="card">${h}</div>`;tidy(g);return g}
 /* 저장 주소와 가족 코드. 기기마다 처음 한 번만 넣어요 */
@@ -3333,11 +3365,16 @@ function cCode(o={}){const u=cm.u,s=o.step||(u?'code':'addr'),first=!!o.first;
   const k=cKey(t);if(!k){m.textContent='띄어쓰기 없이 글자나 숫자 4~12자로 써 주세요.';return}b.disabled=true;m.textContent='잠깐만요…';
   try{const r=await gs(first?'mqNew':'mqGet',k);if(r&&r.ok){cGate('');cStart(r.k,r.d);return}b.disabled=false;if(r&&r.why=='made'){cCode({step:'code',msg:'이미 정한 코드가 있어요. 그 코드를 넣어 주세요.'});return}m.textContent='맞는 코드가 없어요. 다시 확인해 주세요.'}catch(e){b.disabled=false;m.textContent='인터넷이 약해요. 다시 눌러 주세요.'}};
  $('#cGo').onclick=go;$('#cIn').onkeydown=e=>{if(e.key=='Enter')go()};const sk=$('#cSkip'),bk=$('#cBack');if(sk)sk.onclick=()=>{cm.skip=1;cMeta();cGate('');cHome()};if(bk)bk.onclick=()=>cCode({step:'addr'})}
-function cStart(k,d){const same=cm.k===k,fresh=!cm.k;cm.skip=0;if(!same){cm.k=k;cm.rev=0;cm.dirty=0;cm.at=0;cm.fp='';if(!fresh)S=DEF()}
+function cStart(k,d){const same=cm.k===k,fresh=!cm.k;cm.skip=0;if(!same){cm.k=k;cm.rev=0;cm.dirty=0;cm.at=0;cm.fp='';cm.fq='';cm.sent=[];cm.bk='';cm.bad=0;if(!fresh)S=DEF()}
  C.on=true;C.err=0;C.stale=0;C.chk=Date.now();
  if(!d.save){cm.rev=d.rev;cm.dirty=S.name?1:0;cMeta();cHome();if(cm.dirty)cPush();return}
- if(S.name&&(same?cm.dirty:fresh)){if(cm.dirty&&(cm.rev===d.rev||d.dev===cm.dev)){cm.rev=d.rev;cMeta();cHome();cPush()}else{cm.dirty=1;cMeta();cHome();cClash(d)}return}
+ if(!cGood(d.save)){C.on=false;cHome();toast('온라인 기록을 읽지 못했어요. 보호자에게 알려 주세요');return}
+ if(String(cm.fp).includes('|')){cm.fp='';cm.fq=''}
+ /* 지난번에 기기 저장이 실패했으면 이 기기 기록이 옛것일 수 있어서 꼭 물어요 */
+ if(same&&cm.bad&&S.name){C.force=1;cm.dirty=1;cHome();cClash(d);return}
+ if((S.name||(same&&cm.bk))&&(same?cm.dirty:fresh)){if(cm.dirty&&cm.rev===d.rev){cMeta();cHome();cPush()}else{cm.dirty=1;cMeta();cHome();cClash(d)}return}
  cAdopt(d);cHome()}
+const cGood=t=>{try{return okSave(JSON.parse(t))}catch(e){return false}};
 /* 이 기기 기록으로 먼저 시작하고, 온라인은 조금 뒤에 다시 살펴요 */
 function cLocal(){cGate('');C.on=true;C.err=1;C.stale=1;C.last=cm.dirty?'':JSON.stringify(S);cHome();if(cm.dirty)cPlan(8000);else{clearTimeout(C.lt);C.lt=setTimeout(cLook,8000)}}
 async function cBoot(){const h=new URLSearchParams(location.hash.slice(1)),u=cUrl(h.get('s')),k=cKey(h.get('k'));
@@ -3357,10 +3394,21 @@ if(MQ){$('#cldNow').onclick=async()=>{if(!cm.dirty){toast('이미 저장돼 있�
  $('#cldLink').onclick=()=>cCode({step:'addr'});
  $('#cldShow').onclick=()=>{const q=$('#cldQr');if(q.innerHTML){q.innerHTML='';return}const draw=()=>{try{const c=qrcode(0,'M');c.addData(cLink());c.make();q.innerHTML=`<div class="cqr">${c.createSvgTag({cellSize:4,margin:16,scalable:true})}</div><p class="mut">새 기기의 카메라로 찍으면 코드를 넣지 않아도 이어져요.</p>`}catch(e){toast('QR 코드를 만들지 못했어요. 주소를 복사해 주세요')}};if(window.qrcode)draw();else{const s=document.createElement('script');s.src='qr.js';s.onload=draw;s.onerror=()=>toast('QR 코드를 만들지 못했어요. 주소를 복사해 주세요');document.head.appendChild(s)}};
  $('#cldOld').onclick=async()=>{const L=$('#cldList');L.innerHTML='<p class="mut">불러오고 있어요…</p>';try{const a=await gs('mqList',cm.k);L.innerHTML=a.length?a.map(b=>`<div class="row crow"><div><b>${esc(cTime(b.at))}</b><small>${esc(b.kind)} · ${esc(b.label)} · Lv ${esc(b.lv)}</small></div><button class="btn sm" data-cbk="${esc(b.id)}">되돌리기</button></div>`).join(''):'<p class="mut">아직 지난 기록이 없어요. 날마다 한 번씩 저절로 남아요.</p>'}catch(e){L.innerHTML='<p class="mut">불러오지 못했어요. 인터넷을 확인해 주세요.</p>'}};
- $('#cldList').onclick=e=>{const b=e.target.closest('[data-cbk]');if(!b)return;ask('<h3>이 기록으로 되돌릴까요?</h3><p>지금 기록은 백업에 남겨 두어서 다시 돌아올 수 있어요.</p>','되돌리기',async()=>{if(cm.dirty)await cPush();if(cm.dirty){toast('지금 기록을 먼저 저장하지 못했어요. 조금 뒤에 다시 해 주세요');return}try{const r=await gs('mqRestore',cm.k,b.dataset.cbk,cm.dev,cDev());if(!r||!r.ok)throw 0;cAdopt(r.d);cHome();toast('되돌렸어요')}catch(x){toast('되돌리지 못했어요. 인터넷을 확인해 주세요')}})};
+ $('#cldList').onclick=e=>{const b=e.target.closest('[data-cbk]');if(!b)return;ask('<h3>이 기록으로 되돌릴까요?</h3><p>지금 기록은 백업에 남겨 두어서 다시 돌아올 수 있어요.</p>','되돌리기',async()=>{if(cm.dirty)await cPush();if(cm.dirty){toast('지금 기록을 먼저 저장하지 못했어요. 조금 뒤에 다시 해 주세요');return}C.busy=true;const g0=C.gen;try{const r=await gs('mqRestore',cm.k,b.dataset.cbk,cm.dev,cDev(),cm.rev);C.busy=false;if(r&&r.conflict){C.stale=1;toast('다른 기기에서 방금 저장했어요. 기록을 새로 불러온 뒤에 다시 해 주세요');cLook();return}if(!r||!r.ok)throw 0;if(C.gen!==g0){cClash(r.d);return}cAdopt(r.d);cHome();toast('되돌렸어요')}catch(x){C.busy=false;toast('되돌리지 못했어요. 인터넷을 확인해 주세요')}})};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cPush();else cLook()});addEventListener('focus',cLook);addEventListener('online',()=>{C.err=0;cPush()});addEventListener('pagehide',cPush);if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+/* 한 기기에서 창 두 개를 열면 기록이 서로 덮일 수 있어서, 나중에 연 창에서만 해요 */
+const TK='mathquest31t',TID=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function tabOff(){if(TOFF)return;TOFF=1;C.on=false;[C.tm,C.lt,C.at].forEach(clearTimeout);if(G){G.done=true;cancelAnimationFrame(G.raf)}try{bgmStop()}catch(e){}
+ cGate('<h2>다른 창에서 게임을 열었어요</h2><p>기록이 섞이지 않게<br>창 하나에서만 해요.</p><p class="row"><button class="btn pri" id="tHere">여기서 이어 하기</button></p>');$('#tHere').onclick=()=>location.reload()}
+try{localStorage.setItem(TK,TID)}catch(e){}
+addEventListener('storage',e=>{if(e.key===TK&&e.newValue&&e.newValue!==TID)tabOff()});
+addEventListener('pageshow',e=>{if(e.persisted)try{const v=localStorage.getItem(TK);if(v&&v!==TID)tabOff()}catch(x){}});
 
-window.__selfTest=()=>{const bad=[];PLAN.forEach((P0,wi)=>{const n=pDays(wi);for(let d=1;d<=n;d++){const x=pDay(wi,d),one=(x.task=='L'&&x.lis.length==1)||(x.task!='L'&&x.task!='boss'),e=exE(wi,d);if(one!==!!e)bad.push(`이야기 ${wi}-${d}`);if(!e)continue;const al=[];P0.c.slice(0,d).forEach(c=>al.push(...c[1]));if([e.w,...[...e.a,...e.z].map(l=>l[0]).filter(w=>w!=='b'),...(e.m=='mech'?[e.f]:[])].some(w=>!al.includes(w)))bad.push(`이야기 몬스터 ${wi}-${d}`);if(!['mech','race','land','calm'].includes(e.m)||(x.task=='side'&&['race','land'].includes(e.m)))bad.push(`이야기 놀이 ${wi}-${d}`)}});Object.keys(CD).forEach(k=>{if(!FXS[k])bad.push('효과 없음 '+k)});const chk=(id,p)=>{if(p.t=='steps'){if(!p.steps||p.steps.length<2)bad.push(id+' steps len');p.steps.forEach(s=>chk(id+'>',s));if(/undefined|NaN/.test(p.q+p.ex))bad.push(id+' text '+p.q.slice(0,80));return}
+window.__selfTest=()=>{const bad=[];{const T=p=>JSON.stringify([p.q,p.c,p.steps&&p.steps.map(x=>[x.q,x.c])]).replace(/<[^>]+>/g,' ');
+ for(let i=0;i<60;i++){for(const lv of[1,2,3]){if(/-\d/.test(T(u5Plan(lv,5))))bad.push('시간 음수 보기');for(const f of[u2Chain,u2Pat,u2Err])if(/정사각형/.test(T(f(lv,3))))bad.push('정사각형 먼저 나옴');const c=u6Clue(lv,3);if(/-\d| 0 커요/.test(T(c))||/\.0$/.test(c.a))bad.push('소수 단서 글')}
+  const im=(String(u6Txt(fr2())).match(/class="fr"[^>]*><i>(\d+)<\/i><i>(\d+)<\/i>/g)||[]).some(x=>{const[a,b]=x.match(/>(\d+)</g).map(y=>+y.slice(1,-1));return a>=b});if(im)bad.push('가분수 보기')}
+ const h=safeHtml('<img src=x onerror=alert(1)><script>1<\/script><b>1</b>');if(/onerror|script/i.test(h)||!h.includes('<b>1</b>'))bad.push('글 씻기');if(safeHtml('3 < 5')!=='3 < 5')bad.push('글 씻기: 깨끗한 글');
+ const a=migrate(JSON.parse(JSON.stringify(S))),f=cFp(a),g=cFq(a);['snk','story','cl','xp','best'].forEach(k=>{if(cFp({...a,[k]:{z:1}})===f)bad.push('지문 '+k)});['books','pnote','reward'].forEach(k=>{if(cFq({...a,[k]:{z:1}})===g)bad.push('지문 '+k)});if(cFp({...a,snd:!a.snd,cs:null,seen:{}})!==f)bad.push('지문이 너무 예민함');if(okSave({xp:5}))bad.push('빈 백업')}PLAN.forEach((P0,wi)=>{const n=pDays(wi);for(let d=1;d<=n;d++){const x=pDay(wi,d),one=(x.task=='L'&&x.lis.length==1)||(x.task!='L'&&x.task!='boss'),e=exE(wi,d);if(one!==!!e)bad.push(`이야기 ${wi}-${d}`);if(!e)continue;const al=[];P0.c.slice(0,d).forEach(c=>al.push(...c[1]));if([e.w,...[...e.a,...e.z].map(l=>l[0]).filter(w=>w!=='b'),...(e.m=='mech'?[e.f]:[])].some(w=>!al.includes(w)))bad.push(`이야기 몬스터 ${wi}-${d}`);if(!['mech','race','land','calm'].includes(e.m)||(x.task=='side'&&['race','land'].includes(e.m)))bad.push(`이야기 놀이 ${wi}-${d}`)}});Object.keys(CD).forEach(k=>{if(!FXS[k])bad.push('효과 없음 '+k)});const chk=(id,p)=>{if(p.t=='steps'){if(!p.steps||p.steps.length<2)bad.push(id+' steps len');p.steps.forEach(s=>chk(id+'>',s));if(/undefined|NaN/.test(p.q+p.ex))bad.push(id+' text '+p.q.slice(0,80));return}
  if(p.t=='tap'){if(p.kind=='grid'&&(!p.ok.length||p.ok.some(o=>!ptIn(o))))bad.push(id+' tap grid');if(p.kind=='frac'&&!(p.want>0&&p.want<p.n))bad.push(id+' tap frac');if(p.kind=='nl'&&!(p.ans>0&&p.ans<p.n))bad.push(id+' tap nl');if(!p.at)bad.push(id+' tap at')}
  else if(p.t=='ch'){if(!p.c.includes(p.a)||new Set(p.c).size!=p.c.length||p.c.length<2)bad.push(`${id} ch ${p.a} | ${p.c}`)}
  else if(p.a.some(a=>a===''||isNaN(Number(a))||Number(a)<0)||p.a.length!=p.f.length)bad.push(`${id} num ${p.a}`);
