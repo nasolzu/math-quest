@@ -75,7 +75,7 @@ h2{font-size:28px;line-height:1.1;margin:0 0 8px}h3{font-size:22px;margin:0 0 6p
 .hud .hp{background:var(--card);border:2px solid var(--ln);border-radius:12px;padding:4px 10px;font:15px Jua,Noto Sans KR,sans-serif;min-width:120px}
 .hud .hp .meter{height:12px;margin-top:3px}.hud .hp .meter i{background:var(--red)}
 .hearts svg{width:22px;height:22px;margin-right:2px}
-.pop{position:absolute;font:34px Jua,Noto Sans KR,sans-serif;color:#fff;-webkit-text-stroke:2px #263042;pointer-events:none;animation:up .9s ease-out forwards}
+.palb{position:absolute;left:30%;top:47%;max-width:38%;z-index:3;background:#fff;color:#263042;border:2px solid #263042;border-radius:12px;padding:4px 10px;font:14px/1.3 Jua,Noto Sans KR,sans-serif;word-break:keep-all;pointer-events:none;animation:palb 3.4s ease both}.palb.low{left:50%;top:auto;bottom:6px;max-width:94%;width:max-content;margin:0 auto;translate:-50% 0;font-size:17px;background:#e7f5ff}@keyframes palb{0%{opacity:0;transform:translateY(8px)}8%,85%{opacity:1;transform:none}100%{opacity:0}}@media (prefers-reduced-motion:reduce){.palb{animation:none}}.pop{position:absolute;font:34px Jua,Noto Sans KR,sans-serif;color:#fff;-webkit-text-stroke:2px #263042;pointer-events:none;animation:up .9s ease-out forwards}
 @keyframes up{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-50px) scale(1.2)}}
 .hit{animation:shake .4s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 .gbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin-bottom:12px}
@@ -233,7 +233,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .cstep{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1.5px dashed var(--soft)}.cstep:first-child{border-top:0}
 .cstep .no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:18px Jua,Noto Sans KR,sans-serif;background:var(--soft);border:2px solid var(--ln)}
 .cstep.done .no{background:#12a150;color:#fff;border-color:#12a150}.cstep.done b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.6}
-.cstep b{font:17px Jua,Noto Sans KR,sans-serif;font-weight:400;display:block}.cstep small{display:block;color:var(--mut);font-size:14px;line-height:1.45}.cstep .btn{white-space:nowrap}
+.dayb .tez{padding-top:6px;border-top:1px dashed var(--ln);color:var(--ink)}.cmst{display:inline-block;font:13px Jua,Noto Sans KR,sans-serif;font-style:normal;background:#ff8a3d;color:#fff;border-radius:99px;padding:1px 9px;margin-bottom:3px}.cmst.op{background:var(--soft);color:var(--mut)}.cstep b{font:17px Jua,Noto Sans KR,sans-serif;font-weight:400;display:block}.cstep small{display:block;color:var(--mut);font-size:14px;line-height:1.45}.cstep .btn{white-space:nowrap}
 .cdone{text-align:center;padding:6px 0}.cdone svg{display:block;margin:0 auto 4px}.cdone b{display:block}#mBox .cdone+p.row{justify-content:center}.cdone b{font:22px Jua,Noto Sans KR,sans-serif;font-weight:400}.rwd{background:#fff4cc;color:#263042;border:2.5px dashed #ff8a3d;border-radius:14px;padding:10px;margin:10px 0;font:18px Jua,Noto Sans KR,sans-serif}
 .lockc{opacity:.55}
 /* ---- v8 연산 워밍업 ---- */
@@ -443,7 +443,7 @@ select{font:16px "Noto Sans KR",sans-serif;min-height:44px;padding:6px 10px;bord
   <div class="worlds" id="worlds"></div>
   <details class="card more" id="moreCard"><summary><h3>보너스 작전</h3><span class="tg" id="msTag"></span></summary>
     <div id="msList"></div>
-    <p class="mut" style="margin:8px 0 0">작전 하나에 코인 15개, 셋 다 받으면 선물 상자! 코스를 하다 보면 저절로 채워져요.</p>
+    <p class="mut" style="margin:8px 0 0">작전 하나에 코인 15개, 셋 다 받으면 선물 상자! 마음에 드는 것만 골라 해도 좋아요.</p>
     <div class="row mrow" id="revCard" hidden><div><h3>복습 미션</h3><span id="revTxt"></span></div><button class="btn" id="revBtn">복습하기</button></div>
     <div class="row mrow" id="mixCard" hidden><div><h3>합동 작전</h3><span id="mixTxt"></span></div><button class="btn" id="mixBtn">도전</button></div>
   </details>
@@ -532,7 +532,7 @@ select{font:16px "Noto Sans KR",sans-serif;min-height:44px;padding:6px 10px;bord
   </div>
   <div class="card">
     <h3>종이 시험 관문</h3>
-    <p class="mut">모든 차시를 깬 뒤 보스전 전에 종이 평가지를 한 번 풀게 해요. 점수와 칭찬 한마디를 적으면 아이 지도의 시험 관문에 보여요. 평가지는 에듀넷 문항을 모아 둔 블로그 자료(정답 포함)예요. 2020년 자료라 지금 교과서와 다른 문항이 조금 있을 수 있어요. 채점해서 통과시키면 그 단원 보스가 나타나요.</p>
+    <p class="mut">모든 차시를 깬 뒤 보스전 전에 종이 평가지를 한 번 풀게 해요. 칭찬 한마디를 적으면 아이 지도의 시험 관문에 보여요. 점수는 보호자 화면에만 남아요. 평가지는 에듀넷 문항을 모아 둔 블로그 자료(정답 포함)예요. 2020년 자료라 지금 교과서와 다른 문항이 조금 있을 수 있어요. 채점해서 통과시키면 그 단원 보스가 나타나요.</p>
     <label class="ck"><input type="checkbox" id="pPaperReq"> 보스전 전에 종이 시험 통과 필요</label><p class="pnote" id="pPaperNote" hidden>교재 진도 모드에서는 보스가 유형책 마지막 날에 열려요. 이 칸은 점수 기록용으로만 사용돼요.</p>
     <div id="pPaper"></div>
   </div>
@@ -772,7 +772,7 @@ function dayInfo(){if(!planOn())return null;const p=S.plan,x=pDay(p.u,p.d),ok=pD
  return{x,it,ok,last,rest:planNext().k=='rest',ex:exE(p.u,p.d)&&{ok:exDone(p.u,p.d)},nx:exNext(p.u),u:p.u,tag:dayTag(x),next:last?'모든 진도를 끝냈어요!':p.auto?'다음 진도는 내일 저절로 열려요.':'다음 진도는 보호자가 열어 줘요.'}}
 function dayBox(where){const d=dayInfo();if(!d)return'';const c=course(),todo=[S.wuDay!==dstr(Date.now())&&'워밍업',d.nx&&'이야기',!c.r&&'훈련'].filter(Boolean),left=d.it.filter(x=>!x.ok).length;
  const chips=d.it.map(x=>`<span class="dch${x.ok?' on':''}">${x.ok?'✓':'○'} ${x.n}</span>`).join('')+(d.ex?`<span class="dch${d.ex.ok?' on':''}">${d.ex.ok?'✓':'☆'} 이야기</span>`:'');
- if(d.rest)return `<div class="dayb ok"><b>✓ ${d.tag} 작전 끝!</b><div>${chips}</div><small>${todo.length&&!c.done?`오늘 꼭 할 작전은 다 했어요. ${where=='hq'?'':'본부에서 '}${todo.join(', ')}까지 하면 선물 상자를 받아요!`:`${d.nx&&exOpen(d.u,d.nx)?'새 이야기 작전이 도착했어요! ':''}오늘은 여기까지 해도 좋아요.`}<br>${d.next}</small>${where!='hq'&&d.nx&&exOpen(d.u,d.nx)?`<div class="exn"><span>\ud83d\udcd6 새 이야기 ‘${exE(d.u,d.nx).t}’</span><button class="btn sm pri" data-ex="${d.u}|${d.nx}">이야기 작전</button></div>`:''}</div>`;
+ if(d.rest)return `<div class="dayb ok"><b>✓ ${d.tag} 작전 끝!</b><div>${chips}</div><small>${todo.length&&!c.done?`여기까지 해도 좋아요. 더 하고 싶으면 ${where=='hq'?'':'본부에서 '}${todo.join(', ')}도 골라 봐요. 다 하면 선물 상자!`:`${d.nx&&exOpen(d.u,d.nx)?'새 이야기 작전이 도착했어요! ':''}오늘은 여기까지 해도 좋아요.`}<br>${d.next}</small>${!d.nx&&exTease(d.u)?`<small class="tez">다음 이야기 예고: “${exTease(d.u)}”</small>`:''}${where!='hq'&&d.nx&&exOpen(d.u,d.nx)?`<div class="exn"><span>\ud83d\udcd6 새 이야기 ‘${exE(d.u,d.nx).t}’</span><button class="btn sm pri" data-ex="${d.u}|${d.nx}">이야기 작전</button></div>`:''}</div>`;
  return `<div class="dayb"><b>${d.ok?`${d.tag} 작전은 끝! 지난 할 일이 남았어요`:d.it.length>1?`${d.tag} · 작전 ${d.it.length}개 중 ${left}개 남았어요`:`${d.tag} · 오늘 할 일 1개`}</b><div>${chips}</div></div>`}
 /* 구역 지도에 날짜 이름표 */
 function dayRow(wi,n){if(!planOn())return'';let d=0,to='';if(n.k=='L'){d=dayOf(wi,n.li);if(!d||pDay(wi,d).lis[0]!==n.li)return''}else if(n.k=='camp'){d=Math.min(...campRows(wi));to='부터'}else return'';
@@ -783,7 +783,7 @@ function planBook(){if(!planOn())return'';const p=S.plan,x=pDay(p.u,p.d);return 
 function campHTML(wi){const n=pDays(wi);const rows=[...Array(n).keys()].map(i=>i+1).filter(d=>{const t=pDay(wi,d).task;return t!='L'&&t!='boss'});const cnt=rows.filter(d=>pLog(wi,d).g).length;
  return `<p>교재 날짜마다 훈련이 하나씩 열려요. 끝내면 스탬프와 코인 15개! 모두 모으면 선물 상자!</p><div class="stamps">${rows.map(d=>`<span class="stmp${pLog(wi,d).g?' on':''}">${pLog(wi,d).g?'✓':TM[pDay(wi,d).task][3]}</span>`).join('')}</div><p class="mut" style="margin:4px 0 8px">스탬프 ${cnt}/${rows.length}</p>`+
  rows.map(d=>{const x=pDay(wi,d),op=S.all||(pReached(wi,d)&&(planOn()||lessonsDone(wi))),lg=pLog(wi,d),t=x.task;const go=t=='side'?`<button class="btn sm pri" data-go="${wi}|side|race">추격전</button> <button class="btn sm" data-go="${wi}|side|land">점령전</button>`:`<button class="btn sm${lg.g?'':' pri'}" data-go="${wi}|${t}|${TM[t][2]}|${d}">${lg.g?'다시':'시작'}</button>`;
-  return `<div class="camp${op?'':' lk'}"><div><b>${x.tag} · ${TM[t][0]}</b><small>${lg.g?`완료 ${lg.g.slice(5).replace('-','/')}${lg.s!=null?` · ${lg.s}점`:''}`:op?(lg.s!=null&&t=='mock'?`최고 ${lg.s}점 · ${MOCK_PASS}점 이상이면 완료돼요`:TM[t][1]):planOn()?'보호자가 교재 진도를 열면 시작해요':'이 구역 작전을 모두 끝내면 열려요'}</small></div>${op?`<span class="cgo">${go}</span>`:''}</div>`}).join('')}
+  return `<div class="camp${op?'':' lk'}"><div><b>${x.tag} · ${TM[t][0]}</b><small>${lg.g?`완료 ${lg.g.slice(5).replace('-','/')} · 스탬프 받음`:op?(lg.s!=null&&t=='mock'?'연습해 봤어요. 다시 도전하면 스탬프를 받을 수 있어요.':TM[t][1]):planOn()?'보호자가 교재 진도를 열면 시작해요':'이 구역 작전을 모두 끝내면 열려요'}</small></div>${op?`<span class="cgo">${go}</span>`:''}</div>`}).join('')}
 /* 보호자 화면: 교재 진도 */
 function paperSt(wi){const ld=lessonsDone(wi),ps=!!S.paper[wi];return[ps?'ok':ld?'wait':'',ps?`${planOn()?'채점 완료':'통과'}${pn(wi).sc?' · '+esc(pn(wi).sc)+'점':''}`:ld?'채점 기다림':'차시 진행 중']}
 function paperSum(wi){const sm=document.querySelector(`#pPaper [data-ppd="${wi}"] > summary small`);if(!sm)return;const[c,t]=paperSt(wi);sm.className=c;sm.innerHTML=t}
@@ -848,7 +848,7 @@ function shapeClaim(kind){const c=SC[kind],[sh,ok]=P(c.opts),fig=kind=='tri'?PG(
  return H(steps(svg(100,96,fig)+`<p>친구는 "이 도형은 ${c.name}이에요"라고 했어요.</p>`,[ch('<p>친구의 말이 맞나요?</p>',ok?'O':'X',['O','X'],'',1),ch('<p>그렇게 생각한 이유는?</p>',why,c.why,'',1)],`${c.name}의 뜻을 떠올려요. 이 도형은 ${why.replace(/요$/,'요.')}`,'오류 탐정'),[`${c.name}의 뜻을 떠올리고, 그림의 각과 변을 하나씩 확인해요.`,`친구 말이 맞거나 틀린 까닭은 각이 직각인지, 변의 길이가 같은지에서 찾아요.`],'shapeClaim:0')}
 function rectCount(){const n=R(2,4),w=240/n;let s='';for(let i=0;i<n;i++)s+=`<rect x="${10+i*w}" y="10" width="${w}" height="60" class="sf" stroke="currentColor" stroke-width="3"/>`;const t=n*(n+1)/2;
  return H(steps(svg(260,80,s),[num('<p>1칸짜리 가장 작은 직사각형은 몇 개?</p>',n,'','개'),num('<p>크고 작은 직사각형은 모두 몇 개?</p>',t,'','개')],`1칸짜리 ${n}개${n>1?`, 2칸짜리 ${n-1}개`:''}${n>2?`, 3칸짜리 ${n-2}개`:''}${n>3?', 4칸짜리 1개':''}. 모두 더하면 ${t}개예요.`,'단계 풀이'),[`가장 작은 1칸짜리 직사각형부터 세어요.`,`1칸짜리, 2칸을 붙인 것, 3칸을 붙인 것… 차례로 세서 모두 더해요.`],'rectCount:0')}
-function perimSteps(kind){if(kind=='sq'){const a=R(3,9);return H(steps(svg(220,90,`<rect x="10" y="10" width="${80}" height="${70}" class="sf" stroke="currentColor" stroke-width="3"/><rect x="90" y="10" width="80" height="70" class="sf" stroke="currentColor" stroke-width="3"/><text x="50" y="52" text-anchor="middle" class="st">${a} cm</text>`)+`<p>한 변이 ${a} cm인 정사각형 2개를 붙여 직사각형을 만들었어요.</p>`,[num('<p>직사각형의 가로는 몇 cm?</p>',2*a,'','cm'),num('<p>직사각형의 네 변의 길이의 합은?</p>',6*a,'','cm')],`가로 ${2*a} cm, 세로 ${a} cm. ${2*a}+${a}+${2*a}+${a}=${6*a}`,'단계 풀이'),[`직사각형의 가로는 정사각형 2개의 한 변을 이어 붙인 길이예요 → ${a}+${a}`,`가로 2개와 세로(${a} cm) 2개를 모두 더해요.`],'perimSteps:0')}
+function perimSteps(kind){if(kind=='sq'){const a=R(3,9);return H(steps(svg(220,90,`<rect x="40" y="10" width="70" height="70" class="sf" stroke="currentColor" stroke-width="3"/><rect x="110" y="10" width="70" height="70" class="sf" stroke="currentColor" stroke-width="3"/><text x="75" y="52" text-anchor="middle" class="st">${a} cm</text>`)+`<p>한 변이 ${a} cm인 정사각형 2개를 붙여 직사각형을 만들었어요.</p>`,[num('<p>직사각형의 가로는 몇 cm?</p>',2*a,'','cm'),num('<p>직사각형의 네 변의 길이의 합은?</p>',6*a,'','cm')],`가로 ${2*a} cm, 세로 ${a} cm. ${2*a}+${a}+${2*a}+${a}=${6*a}`,'단계 풀이'),[`직사각형의 가로는 정사각형 2개의 한 변을 이어 붙인 길이예요 → ${a}+${a}`,`가로 2개와 세로(${a} cm) 2개를 모두 더해요.`],'perimSteps:0')}
  const a=R(5,15),b=R(2,a-1);return H(steps(rectFig(a,b),[num('<p>가로 두 변의 길이의 합은?</p>',2*a,'','cm'),num('<p>네 변의 길이의 합은?</p>',2*(a+b),'','cm')],`가로 두 변 ${2*a} cm + 세로 두 변 ${2*b} cm = ${2*(a+b)} cm`,'단계 풀이'),[`가로 ${a} cm가 2개 있어요 → ${a}+${a}`,`1단계 답에 세로 ${b} cm 2개를 더해요.`],'perimSteps:1')}
 
 /* ---------- 3단원 나눗셈 ---------- */
@@ -1408,13 +1408,13 @@ function rU1P(){const el=$('#pU1');if(!el)return;const out=[];
   const lg=log.slice(0,4).map(l=>`<li>${String(l.d).slice(5).replace('-','/')} · ${QTN[l.qt]||''} (${LVN[Math.max(1,l.lv||1)]}) · ${esc(l.note||'')}</li>`).join('');
   out.push(ln.join('')+`<details class="ppd"><summary><span>유형별 기록</span><small>${rows.length}개 유형</small></summary><div class="u1t">${rows.map(t=>`<div><b>${QTN[t]}</b><span>${q[t].n}문제 · 혼자 해결 ${q[t].ft} · 힌트 ${q[t].h} · 함께 풀기 ${q[t].sol} · 지금 단계: ${LVN[lvs[t]||1]}</span></div>`).join('')}</div>${lg?`<p class="mut" style="margin:8px 0 4px">최근 막힌 곳</p><ul class="u1l">${lg}</ul>`:''}</details>`)}
  el.innerHTML=out.length?out.join(''):'<p class="mut">아직 기록이 없어요. 작전을 한 판 하면 단원별로 여기에 정리돼요.</p>'}
-function u1Title(){if(G.ex)return `${G.ex.t} 해결!`;if(G.warm)return '워밍업 끝!';if(G.rev)return '복습 완료!';if(G.mix)return '합동 작전 완료!';return G.chk||G.tm=='mock'?'실력 확인 완료!':G.mode=='mech'?(G.boss?'보스 봉인 해제!':'봉인 해제!'):G.mode=='race'?'추격 성공!':G.mode=='land'?'둥지를 되찾았어요!':'봉인을 모두 풀었어요!'}
+function u1Title(){if(G.ex)return `${G.ex.t} 해결!`;if(G.warm)return '워밍업 끝!';if(G.rev)return '복습 완료!';if(G.mix)return '합동 작전 완료!';if(G.tm=='mock'&&G.pm&&G.pm.below)return '이번 연습 끝!';return G.chk||G.tm=='mock'?'실력 확인 완료!':G.mode=='mech'?(G.boss?'보스 봉인 해제!':'봉인 해제!'):G.mode=='race'?'추격 성공!':G.mode=='land'?'둥지를 되찾았어요!':'봉인을 모두 풀었어요!'}
 function u1Tip(){const parts=[];
  if(G.leg)return (G.warm?'머리가 말랑말랑해졌어요!'+(G.wFirst?' 오늘 첫 워밍업 보상: 코인 +10, 다음 배틀 필살기 칸 2개 채우기!':''):G.rev?(S.wrong.length?`오늘 복습은 여기까지! 남은 ${S.wrong.length}문제는 다음에 또 만나요.`:'막혔던 문제를 모두 다시 풀었어요!'):'여러 단원을 섞어서 풀었어요. 어떤 단원 문제인지 먼저 알아보는 힘이 자랐어요!');
  if(G.ex&&G.exNew)parts.push(`탐험 일지에 새 이야기를 적었어요! 코인 15개와 간식 1개를 받았어요.${G.exAll?' 이 구역 이야기를 모두 모아서 선물 상자도 받았어요!':''}`);
  if(G.boss)parts.push(planOn()?`${SECT[G.wi].n} 해방! 비밀 기지가 열렸어요. 다음 구역은 보호자가 진도를 열면 열려요.`:`${SECT[G.wi].n} 해방! 다음 구역과 비밀 기지가 열렸어요.`);
  if(G.chk)parts.push(G.chkPass?'실력 확인 통과! 열린 작전에 별을 채웠어요. 훈련소와 보스로 가 봐요.':'좋은 연습이었어요. 아직 덜 익숙한 작전부터 차근차근 해 봐요.');
- else if(G.tm=='mock')parts.push(G.pm&&G.pm.below?'실력 확인을 마쳤어요. 한 번 더 연습한 뒤 다시 확인해 봐요.':'실력 확인을 마쳤어요! 보호자와 함께 기록을 확인해요.');
+ else if(G.tm=='mock')parts.push(G.pm&&G.pm.below?'끝까지 해냈어요! 스탬프는 다음 도전에 받을 수 있어요. 지금 다시 해도 좋고, 쉬었다가 해도 좋아요.':'실력 확인을 마쳤어요!');
  else if(G.pm&&!G.pm.below)parts.push(`${G.pm.tag}차 할 일 완료!${G.pm.task=='boss'?'':G.pm.task=='L'?' 코인 15개.':' 스탬프 + 코인 15개.'}${G.pm.full?' 유형 훈련소 완주! 선물 상자 1개 획득!':''}`);
  if(G.safe)parts.push('체력을 잘 지켰어요! 코인 +5.');if(G.pal)parts.push(`단짝 ${cheerV().v.n}의 응원! 코인 +3.`);
  parts.push(G.help?'막힌 곳을 다시 살펴보고 끝까지 해냈어요!':'생각하는 방법을 골라 차근차근 풀었어요!');
@@ -1634,7 +1634,7 @@ function u2Chain(lv,li){const k=P(li<=3?['ang','per']:['ang','str','per','cut'])
  else{const b=R(3,6),a=b+R(1,b-1);st=[num(`가로 ${a} cm, 세로 ${b} cm인 직사각형 종이에서 가장 큰 정사각형을 잘라요. 정사각형의 한 변은 몇 cm?`,b,'','cm'),num('남은 직사각형의 짧은 변은 몇 cm?',a-b,'','cm'),num('남은 직사각형의 네 변의 길이의 합은 몇 cm?',2*a,'','cm')];ex=`정사각형의 한 변은 ${b} cm, 남은 종이는 ${a-b} cm와 ${b} cm라서 네 변의 합은 ${2*a} cm예요.`;hs=['짧은 변에 맞춰야 정사각형을 자를 수 있어요.','긴 변에서 정사각형의 한 변만큼 빼요.','남은 직사각형의 두 변은 몇 cm와 몇 cm일까요?'];h2s=[`${a}와 ${b} 중 짧은 쪽이에요.`,`${a} − ${b}`,`${a-b} cm가 2개, ${b} cm가 2개예요.`]}
  if(lv<=1){st=st.slice(0,2);hs=hs.slice(0,2);h2s=h2s.slice(0,2)}
  const p=steps(q,st,ex);p.hs=hs;p.h2s=h2s;return uMk(p,'chain',lv,li,hs[0],h2s[0],'앞 단계 답을 열쇠로 이어 가기',{k:'chain2',kd:k,ans:st.map(s=>Number(s.a[0]))})}
-function u2Draw(lv,li){const k=li==2?'tri':li==3?'rect':'sq';const p=tapGrid(k);return uMk(p,'draw',lv,li,p.h||'직각이 되는 방향으로 곧게 가 보세요.','모눈 칸을 세며 마주 보는 변의 길이가 같은지, 직각이 되는지 확인해요.','모눈종이에 도형 완성하기',{k:'legacy'})}
+function u2Draw(lv,li){const k=li==2?'tri':li==3?'rect':'sq';const p=tapGrid(k);return uMk(p,'draw',lv,li,p.h||'직각이 되는 방향으로 곧게 가 보세요.',k=='tri'?'세 점을 이었을 때 한 곳이 ㄴ 모양의 직각이 되는지 살펴봐요.':k=='rect'?'모눈 칸을 세며 마주 보는 변의 길이가 같은지, 네 각이 모두 직각인지 확인해요.':'모눈 칸을 세며 네 변의 길이가 모두 같은지, 네 각이 모두 직각인지 확인해요.','모눈종이에 도형 완성하기',{k:'legacy'})}
 const UB2={cpt:(lv,li)=>uCpt(1,lv,li),clue:u2Clue,err:u2Err,plan:u2Plan,ovl:u2Ovl,turn:u2Turn,cut:u2Cut,pat:u2Pat,card:u2Card,bal:u2Bal,chain:u2Chain,draw:u2Draw};
 /* ---------- 3단원 나눗셈 (나머지 없음, 곱셈구구 범위) ---------- */
 const dvP=li=>{const lo=li==0?2:2,hi=li==0?5:9;const d=R(lo,hi),q=R(2,li==0?5:9);return[d*q,d,q]};
@@ -1868,7 +1868,7 @@ function u6Clue(lv,li){
   const pool=shuf([{t:'C',lo:n-1,hi:n+1},{t:'W',w:a},{t:'G',d:b-a},{t:'E',e:b%2},...(n>2?[{t:'C',lo:n-2,hi:n+1}]:[])].filter(c=>c.t!='C'||c.lo>0));const tx=c=>c.t=='C'?`0.1이 ${c.lo}개보다 많고 ${c.hi}개보다 적어요.`:c.t=='W'?`일의 자리 숫자는 ${jo(c.w,'이에요','예요')}.`:c.t=='G'?(c.d==0?'일의 자리 숫자와 소수 첫째 자리 숫자가 같아요.':c.d>0?`소수 첫째 자리 숫자가 일의 자리 숫자보다 ${c.d} 커요.`:`일의 자리 숫자가 소수 첫째 자리 숫자보다 ${-c.d} 커요.`):`소수 첫째 자리 숫자는 ${c.e?'홀수':'짝수'}예요.`;
   const pr=(x,c)=>{const w=Math.floor(x/10),f=x%10;return c.t=='C'?x>c.lo&&x<c.hi:c.t=='W'?w==c.w:c.t=='G'?f-w==c.d:f%2==c.e};
   const lvN=lv<=2?1:2;for(let i=0;i<pool.length;i++)for(let j=i+1;j<pool.length;j++){const cl=lvN==1?[pool[i]]:[pool[i],pool[j]];if(lvN==1&&pool[i].t!='C')continue;if(lvN==2&&cl.some(c=>c.t=='C'&&c.hi-c.lo==2))continue;const sol=[];for(let x=1;x<=99;x++)if(cl.every(c=>pr(x,c)))sol.push(x);if(sol.length==1&&sol[0]==n){const ans=a+'.'+b;
-   return uMk(num(`<p>몬스터가 소수 한 자리 수를 숨겼어요. 단서에 모두 맞는 수는?</p><ol class="clues">${cl.map(c=>`<li>${tx(c)}</li>`).join('')}</ol>`,ans,`단서를 모두 만족하는 수는 ${ans} 하나예요. 0.1이 ${n}개인 수예요.`),'clue',lv,li,'0.1이 몇 개인지로 바꿔 생각해요.','후보를 0.1이 몇 개인지로 써 보고, 단서에 하나씩 맞춰 봐요.','단서로 소수 찾기',{k:'clueDec',cl,ans:Number(ans)})}}}
+   return uMk(num(`<p>몬스터가 0보다 크고 10보다 작은 소수 한 자리 수를 숨겼어요. 단서에 모두 맞는 수는?</p><ol class="clues">${cl.map(c=>`<li>${tx(c)}</li>`).join('')}</ol>`,ans,`단서를 모두 만족하는 수는 ${ans} 하나예요. 0.1이 ${n}개인 수예요.`),'clue',lv,li,'0.1이 몇 개인지로 바꿔 생각해요.','후보를 0.1이 몇 개인지로 써 보고, 단서에 하나씩 맞춰 봐요.','단서로 소수 찾기',{k:'clueDec',cl,ans:Number(ans)})}}}
  return u6Clue(1,1)}
 const U6ERR=[
  [0,'몬스터: 크기가 다른 3조각으로 나눈 것도 똑같이 셋으로 나눈 거야.','X','똑같이 나누려면 조각의 크기와 모양이 같아야 해요.',['조각의 크기가 같아야 해요.','조각이 4개여야 해요.','맞는 말이에요.']],
@@ -2232,7 +2232,7 @@ const covMsg=r=>`‘${CD[r.add].n}’${hb(CD[r.add].n)?'을':'를'} 새로 넣�
 const SECT=[{n:'받아올림 공장',i:'받아올림 공장! 숫자가 10이 되거나 넘으면 윗자리로 올려야 기계가 돌아가. 폭주한 몬스터들이 공장을 막고 있어! 여기 몬스터는 속성이 없어서 어떤 기술이든 똑같이 통해.'},{n:'도형 협곡',i:'도형 협곡은 덩굴로 뒤덮였어. 여기 몬스터는 \ud83c\udf3f숲 속성! \ud83d\udd25불꽃·☠️독 기술이 잘 통해. 트라이곤이 협곡을 지키고 있대!'},{n:'나눗셈 정글',i:'나눗셈 정글이야. 끈적한 ☠️독 속성 몬스터가 가득해! \ud83d\udd25불꽃·⛰️땅 기술이 효과 굉장. 슬라임을 조심해!'},{n:'곱셈 요새',i:'곱셈 요새는 \ud83d\udd25불꽃 속성 몬스터의 소굴! \ud83d\udca7물·⛰️땅 기술로 맞서자. 꼭대기에 드래곤이 산대.'},{n:'시간 사막',i:'시간 사막에 왔어. ⛰️땅 속성 몬스터들이 모래 폭풍을 일으키고 있어! \ud83d\udca7물·\ud83c\udf3f숲 기술이 잘 통해.'},{n:'분수 해저기지',i:'마지막 구역, 분수 해저기지! \ud83d\udca7물 속성 몬스터가 지키고 있어. \ud83c\udf3f숲·⚡번개 기술로 공격하자. 피자왕이 기다려!'}];
 const BOSSL=[['크하하! 받아올림은 내가 전부 막아 주마!','화났다! 받아내림 펀치를 받아라!','으윽… 받아올림이 이렇게 강하다니!'],['세 변, 세 각! 내 모양을 맞혀 봐라!','각을 날카롭게 세운다!','각이… 흔들린다…!'],['똑같이 나누는 건 불가능하다! 끈적끈적~','둘로 셋으로 쪼개져 주마!','나뉘어 버렸다…!'],['내 불꽃은 곱하기로 커진다! 크아앙!','두 배로 뜨거워진다!','올림 두 번이라니… 대단하군!'],['똑딱똑딱, 시간을 거꾸로 돌려 주마!','초침이 빨라진다!','시계가… 다시 움직인다…!'],['피자는 전부 내 거다! 한 조각도 못 줘!','치즈 폭탄이다!','똑같이 나눠 먹을게… 미안해…']];
 const RANK=['새내기 대원','탐험대원','숙련 대원','베테랑 대원','에이스 대원','마스터 대원','전설의 탐험대원'];
-const MSN={rev:'복습 미션에서 {g}문제 고치기',cor:'정답 {g}개 맞히기',hard:'어려운 기술 {g}번 성공',shield:'방패로 공격 {g}번 막기',mega:'필살기 {g}번 쓰기',win:'작전 {g}번 승리',det:'몬스터 실수 {g}번 찾아내기',star3:'몬스터 배틀 {g}번 이기기'};
+const MSN={fin:'어떤 작전이든 {g}판 끝내기',rev:'복습 미션에서 {g}문제 고치기',cor:'정답 {g}개 맞히기',hard:'어려운 기술 {g}번 성공',shield:'방패로 공격 {g}번 막기',mega:'필살기 {g}번 쓰기',win:'작전 {g}번 승리',det:'몬스터 실수 {g}번 찾아내기',star3:'몬스터 배틀 {g}번 이기기'};
 const MSG={hard:3,shield:2,mega:1,win:2,det:2,star3:1,rev:1};
 
 /* ---------- 저장 ---------- */
@@ -2245,10 +2245,18 @@ function safeHtml(h){h=String(h);if(!h.includes('<'))return h;const d=new DOMPar
  d.querySelectorAll('*').forEach(e=>{for(const a of [...e.attributes])if(/^on/i.test(a.name)||a.name=='srcdoc'||/^\s*(javascript|vbscript|data\s*:\s*text)/i.test(a.value.replace(/[\u0000-\u0020]/g,''))){e.removeAttribute(a.name);bad=1}});return bad?d.body.innerHTML:h}
 const u6Txt=p=>[p.q,...(p.c||[]),...(p.steps||[]).flatMap(x=>[x.q,...(x.c||[])])].join(' ');
 function safeAll(v,n=0){if(typeof v=='string')return safeHtml(v);if(!v||typeof v!='object'||n>12)return v;if(Array.isArray(v))return v.map(x=>safeAll(x,n+1));const o={};Object.keys(v).forEach(k=>{if(!/[<>"]/.test(k))o[k]=safeAll(v[k],n+1)});return o}
+/* 다시 풀 수 있는 문제인지: 물음, 답, 보기, 입력칸이 다 있어야 해요 */
+function rvOk(p,sub){const ob=x=>!!x&&typeof x=='object'&&!Array.isArray(x),A=Array.isArray;if(!ob(p)||typeof p.q!='string')return false;
+ if(p.t=='steps')return !sub&&A(p.steps)&&p.steps.length>0&&p.steps.every(x=>rvOk(x,1));
+ if(p.t=='ch')return A(p.c)&&p.c.length>1&&p.c.includes(p.a);
+ if(p.t=='num')return A(p.a)&&A(p.f)&&p.a.length>0&&p.a.length===p.f.length&&p.f.every(ob)&&p.a.every(x=>x!==''&&x!=null&&isFinite(+x));
+ if(p.t!='tap')return false;const k=p.kind;
+ if(k=='grid')return ob(p.g)&&A(p.g.given)&&A(p.ok)&&p.ok.length>0&&p.ok.every(A);if(k=='frac')return p.n>0&&(A(p.rng)||p.want>=0);if(k=='ang')return A(p.a)&&typeof p.a[0]=='string';if(k=='rot')return p.target>=0;
+ if(k=='pick')return A(p.a)&&A(p.opts)&&!!p.opts[+p.a[0]]&&p.opts.every(o=>ob(o)&&typeof o.svg=='string');return p.ans!=null&&p.n>0}
 function migrate(v){v=safeAll(v);const d=DEF(),o={...d,...v};
  if(v.v!==3){o.gear=(+o.gear||0)+(v.dust||0)*5;o.dust=0;o.own={...d.own,...(v.own||{})};o.eq=v.eq||d.eq;o.v=3}
  {const ob=x=>!!x&&typeof x=='object'&&!Array.isArray(x),ln=['wrong','log','wlog'];ln.forEach(k=>{if(Array.isArray(o[k]))o[k]=o[k].filter(ob)});
-  if(Array.isArray(o.wrong))o.wrong=o.wrong.filter(p=>typeof p.q=='string'&&['num','ch','steps','tap'].includes(p.t)&&(p.t!='steps'||(Array.isArray(p.steps)&&p.steps.every(ob)))&&(p.t!='ch'||Array.isArray(p.c))&&(p.t!='num'||(Array.isArray(p.a)&&Array.isArray(p.f))));
+  if(Array.isArray(o.wrong)){o.wrong=o.wrong.filter(p=>rvOk(p));o.wrong.forEach(p=>{if(p.meta&&p.meta.k=='clueDec')p.q=p.q.replace('<p>몬스터가 소수 한 자리 수를','<p>몬스터가 0보다 크고 10보다 작은 소수 한 자리 수를')})}
   if(Array.isArray(o.wlog))o.wlog.forEach(w=>{if(w.id&&w.id!='gugu'&&!(/^\d-\d$/.test(w.id)&&W[+w.id[0]]&&W[+w.id[0]].L[+w.id[2]]))w.id=''});
   if(Array.isArray(o.dex))o.dex=o.dex.filter(i=>!!W[i]);if(Array.isArray(o.chs))o.chs=o.chs.filter(c=>!!CH[c]);if(Array.isArray(o.lg))o.lg=o.lg.filter(c=>!!CD[c]);
   if(o.ms&&(!ob(o.ms)||!Array.isArray(o.ms.list)||o.ms.list.some(x=>!ob(x)||!MSN[x.id])))o.ms=null;
@@ -2431,7 +2439,10 @@ function rSetup(){$('#nmIn').value=S.name;pick=S.color;pickCh=S.ch;rChPick();$('
 function lighten(h){const n=parseInt(h.slice(1),16),f=v=>Math.min(255,Math.round(v+(255-v)*.35));return '#'+[f(n>>16),f(n>>8&255),f(n&255)].map(v=>v.toString(16).padStart(2,'0')).join('')}
 
 /* ---------- 오늘의 작전 ---------- */
-function daily(){const t=dstr(Date.now());if(!S.ms||S.ms.day!==t){const ids=['cor',...shuf(Object.keys(MSG).filter(k=>k!='rev'||S.wrong.length)).slice(0,2)];S.ms={day:t,list:ids.map(id=>({id,g:id=='cor'?S.goal:MSG[id],n:0,done:0,cl:0})),all:0};save()}S.ms.list.forEach(x=>{if(x.done&&x.cl==null)x.cl=1});return S.ms}
+function daily(){const t=dstr(Date.now());if(!S.ms||S.ms.day!==t){let bt=true;try{const ns=nextStep();bt=ns.k=='L'?misPair(ns.wi,ns.li).includes('mech'):ns.k=='tm'?ns.t!='side'&&TM[ns.t][2]=='mech':true}catch(e){}
+  /* 살펴보기만 하고 기록은 바꾸지 않아요 */const keep=[S.msk,S.cl];S.msk=JSON.parse(JSON.stringify(S.msk||{}));S.cl=JSON.parse(JSON.stringify(S.cl||{}));let dk=[];try{dk=deck()}catch(e){}[S.msk,S.cl]=keep;
+  const can={rev:S.wrong.length>0,win:false,star3:bt,mega:bt,shield:bt&&dk.some(c=>CD[c]&&CD[c].block),hard:bt&&dk.some(c=>CD[c]&&CD[c].h)};
+  const ids=['cor','fin',P(Object.keys(MSG).filter(k=>can[k]!==false))];S.ms={day:t,list:ids.map(id=>({id,g:id=='cor'?S.goal:id=='fin'?1:MSG[id],n:0,done:0,cl:0})),all:0};save()}S.ms.list.forEach(x=>{if(x.done&&x.cl==null)x.cl=1});return S.ms}
 function mission(id,n=1){const m=daily(),it=m.list.find(x=>x.id==id);if(!it||it.done)return;it.n+=n;if(it.n>=it.g){it.done=1;it.cl=0;setTimeout(()=>toast(`작전 완료: ${MSN[id].replace('{g}',it.g)}! 본부에서 보상을 받아요`),400)}save()}
 function claim(i){const m=daily(),it=m.list[i];if(!it||!it.done||it.cl)return;it.cl=1;S.gear+=15;sfx.coin();boom(40);toast('코인 +15');if(m.list.every(x=>x.cl)&&!m.all){m.all=1;S.box++;setTimeout(()=>{toast('오늘의 작전 모두 완료! 선물 상자 획득');boom(80)},900)}save();rMap();rTop()}
 
@@ -2469,7 +2480,7 @@ function rWorld(wi,keep){curW=wi;if(!keep)selNode=null;const w=W[wi];const sec=d
   else if(n.k=='land'){cls='side';ic='점령';t='점령전: 폭주 몬스터 둥지';sub=op?(S.side[`${wi}-land`]?'완료 · 다시 도전 가능':'처음 이기면 보상!'):`${wi+1}-${n.need+1} 작전에서 별을 따면 열려요`}
   else if(n.k=='st'){const ds=exDays(wi),dn=ds.filter(d=>exDone(wi,d)).length,nw=ds.some(d=>exOpen(wi,d)&&!exDone(wi,d));cls='side';ic='<span style="font-size:24px">\ud83d\udcd6</span>';t='이야기 작전';sub=op?`이야기 ${dn}/${ds.length}${nw?' · 새 이야기가 있어요!':''}`:'할 일이 하나인 날에 새 이야기가 열려요'}
   else if(n.k=='camp'){const rw=campRows(wi),cn=rw.filter(d=>pLog(wi,d).g).length;cls='side';ic='훈련';t='유형 훈련소';sub=op?`스탬프 ${cn}/${rw.length}${cn==rw.length?' · 완주!':''}`:(planOn()?'교재 진도에 맞춰 날마다 열려요':'모든 작전에서 별을 따면 열려요')}
-  else if(n.k=='gate'){cls='gate';ic='시험';t='보호자 관문: 종이 시험';sub=S.paper[wi]?'통과 완료'+(pn(wi).sc?` · ${pn(wi).sc}점`:''):op?'보호자에게 평가지를 받아 풀어요':'모든 작전에서 별을 따면 열려요'}
+  else if(n.k=='gate'){cls='gate';ic='시험';t='보호자 관문: 종이 시험';sub=S.paper[wi]?'통과 완료':op?'보호자에게 평가지를 받아 풀어요':'모든 작전에서 별을 따면 열려요'}
   else if(n.k=='boss'){cls='boss';ic=`<svg viewBox="-8 -16 136 136" style="width:44px;height:44px"${op?'':' class="gray"'}>${bossImg(wi)}</svg>`;t=`보스: ${w.b}`;sub=S.dex.includes(wi)?'격파 완료 · 다시 도전 가능':op?'보스가 기다리고 있어요!':planOn()?'유형책 마지막 날(단원평가 2회)에 나타나요':'관문을 지나면 나타나요'}
   else{cls='pz';ic='비밀';t=`비밀 기지: ${PZN[wi][0]}`;sub=op?`승리 ${S.pz[wi]||0}번`:'보스를 물리치면 열려요'}
   let det='';if(sel&&op){if(n.k=='L'){const e=mkEnemy(wi,n.li),id=`${wi}-${n.li}`;const ft=firstTry(id)&&e.armor>0;if(ft)e.armor=0;det=`${pgTxt(id)?`<p class="pnote">먼저 풀기: ${esc(pgTxt(id))}</p>`:''}${elHint(e.el)}<p>적: <b>${e.n}</b> ${elTag(e.el)}</p>${e.armor?`<p class="mut" style="margin:4px 0">갑옷이 있어서 기본 기술의 힘이 ${e.armor}씩 줄어요.</p>`:''}${ft?'<p class="pnote">첫 도전 보너스! 별을 따기 전까지는 갑옷이 없어요.</p>':''}<p style="margin:8px 0"><button class="btn sm" data-kc="${id}">개념 먼저 보기</button> ${vlink(id)}</p>${swapBtn(e.el,`${wi}|${n.li}|mech`)}${GT(wi)?u1Missions(wi,n.li):`<div class="acts" style="margin-top:8px"><button class="btn${recSwap(e.el)?'':' pri'}" data-go="${wi}|${n.li}|mech">${recSwap(e.el)?'그대로 배틀':'배틀!'}</button><button class="btn" data-go="${wi}|${n.li}|calm">천천히 훈련</button></div>`}${bkChecks(id)}`}
@@ -2544,8 +2555,9 @@ function start(wi,li,mode,pre,pd){const w=W[wi];const rev=li=='rev',boss=li=='b'
  else{G.gen=lessonGen(wi,li,mode);G.title=`${wi+1}-${li+1} ${w.L[li][0]}`;G.sec=w.L[li][2];if(side)G.key=null}
  G.hist=[];G.used={};G.skip={};G.np=0;G.ft=0;if(!G.leg){G.u1c=u1Ctx();G.genB=()=>u1Next(0);G.genH=()=>u1Next(1);G.gen=G.genB;if(mode=='calm'&&typeof li=='number'&&!G.chip)G.chip='봉인 풀기'}
  $('#gTitle').textContent=G.title;$('#gMode').textContent=G.chip||(side?(mode=='race'?'추격전':'점령전'):rev?'복습':MODEN[mode]);$('#gMode').hidden=warm;const st=$('#gStage');st.style.setProperty('--pc',S.color);st.style.setProperty('--rc',rvColor());$('#gPlay').style.setProperty('--c',w.c);
- if(mode=='mech'){G.e=mkEnemy(wi,ex?ex.f:tm?w.L.length-1:li,boss);if(ex)G.e.n='가짜 '+G.e.n;if(tm){G.e.hp+=G.gt?0:tm=='yx'?5:3;G.e.max=G.e.hp;G.e.n=(tm=='yx'?'실력 ':'특훈 ')+G.e.n}G.lk=`${wi}-${L0}`;{const ls=S.lose&&S.lose[G.lk]||0;if(ls){const cut=Math.max(2,Math.round(G.e.hp*Math.min(.3,.15*ls)));G.e.hp-=cut;G.e.max=G.e.hp;setTimeout(()=>toast(`다시 도전 보너스! 지난 전투에서 상대가 지쳐서 체력이 ${cut} 줄었어요`),400)}}if(!boss&&G.key&&firstTry(G.key)&&G.e.armor){G.e.armor=0;setTimeout(()=>toast('첫 도전 보너스! 적이 갑옷을 안 입었어요'),400)}const cu=cheerU();G.max=maxHp()+(cu==2?4:0);G.hp=G.max;G.shield=(hasChip('armor')?6:0)+(cu==0?3:0);G.keepSh=G.shield;G.gauge=cu==1?1:0;if(S.wuBuff){S.wuBuff=0;G.gauge=Math.min(gaugeMax(),Math.max(G.gauge,2)+(cu==1?1:0));save();setTimeout(()=>toast('워밍업 효과! 필살기 칸이 2개 찼어요'),500)}foeTune(G.e);nextIntent(G.e);
+ if(mode=='mech'){G.e=mkEnemy(wi,ex?ex.f:tm?w.L.length-1:li,boss);if(ex)G.e.n='가짜 '+G.e.n;if(tm){G.e.hp+=G.gt?0:tm=='yx'?5:3;G.e.max=G.e.hp;G.e.n=(tm=='yx'?'실력 ':'특훈 ')+G.e.n}G.lk=`${wi}-${L0}`;{const ls=S.lose&&S.lose[G.lk]||0;if(ls){const cut=Math.max(2,Math.round(G.e.hp*Math.min(.3,.15*ls)));G.e.hp-=cut;G.e.max=G.e.hp;setTimeout(()=>toast(`다시 도전 보너스! 지난 전투에서 상대가 지쳐서 체력이 ${cut} 줄었어요`),400)}}if(!boss&&G.key&&firstTry(G.key)&&G.e.armor){G.e.armor=0;setTimeout(()=>toast('첫 도전 보너스! 적이 갑옷을 안 입었어요'),400)}const cu=cheerU();G.max=maxHp()+(cu==2?4:0);G.hp=G.max;G.shield=(hasChip('armor')?6:0)+(cu==0?3:0);G.sp=0;G.sc=cu==0?3:0;G.keepSh=G.shield;G.gauge=cu==1?1:0;if(S.wuBuff){S.wuBuff=0;G.gauge=Math.min(gaugeMax(),Math.max(G.gauge,2)+(cu==1?1:0));save();setTimeout(()=>toast('워밍업 효과! 필살기 칸이 2개 찼어요'),500)}foeTune(G.e);nextIntent(G.e);
   st.innerHTML=`<svg class="scene" viewBox="0 44 400 170"><ellipse cx="200" cy="230" rx="290" ry="62" fill="var(--gr)" stroke="#263042" stroke-width="2.5"/><circle id="shBub" cx="84" cy="138" r="72" fill="#4cc9ff" stroke="#2a6cf6" stroke-width="3" opacity="0"/><g transform="translate(8,72) scale(1.05)"><g id="hero">${robot(S.eq,S.color)}</g></g>${(()=>{const cv=cheerV();return cv?`<g class="cheerm" transform="translate(134,150) scale(.42)"><g class="chbob">${mon(wildCol(cv.wi,cv.v.t),cv.v.sh,1,SEL[cv.wi],cv.v)}</g></g>`:''})()}<g transform="translate(${boss?238:252},${boss?56:74}) scale(${boss?1.2:1.05})"><g id="monG"${ex?' class="fake"':''}>${G.e.boss?bossImg(G.wi):mon(G.e.c,G.e.sh,1,G.e.el,G.e.v)}</g></g></svg>`;st.insertAdjacentHTML('afterbegin',`<div class="hud mh"><div class="hp"><span>${mname()}</span><div class="meter me"><i id="rhp"></i></div><span class="sm" id="rtxt"></span><div class="gauge-l">필살<div class="gauge" id="gauge"></div></div></div><div class="hp"><span>${EL[G.e.el].i} ${G.e.n}${G.e.armor?`<em class="tg">갑옷 ${G.e.armor}</em>`:''}</span><div class="meter"><i id="ehp"></i></div><span class="sm" id="etxt"></span><div class="intent" id="intent"></div></div></div>`);
+  {const cv=cheerV();if(cv){const n=S.fr[S.cheer]||0,t=n>=3?'우리는 단짝! 끝까지 함께야.':n?'지난번 간식 고마워! 내가 도울게.':P(['같이 가자! 내가 응원할게.','나도 힘을 보탤게!']);later(()=>sayAt(t,'',3400),350)}}
   if(S.ch=='spark'){const fd=Math.min(trv(),Math.ceil(G.e.max/[8,6,5][cl().t-1]));G.e.hp=Math.max(1,G.e.hp-fd);setTimeout(()=>{if(G&&!G.done){shake($('#monG'));popAt(`선제 화염 -${fd}`,'60%','26%');sfx.atk('fire')}},400)}
   updMech();show('sGame');$('#gPlay').hidden=true;{const cv=cheerV();if(cv){const d=document.createElement('div');d.className='cheerchip';d.textContent=`${cv.v.n} 응원 중 · ${CHEER[cv.wi]}`;$('#gStage').appendChild(d);setTimeout(()=>d.remove(),4200)}}
   if(boss)talk([[w.b,BOSSL[wi][0],wi]],dealHand);else dealHand();return}
@@ -2569,6 +2581,9 @@ function dealHand(){if(!G||G.done)return;const d=deck();let h=shuf(d).slice(0,3)
  $('#gHand').innerHTML=`<p class="handtip">${G.twin?'다음 문제는 <b>쌍둥이 문제</b>예요. 방금 틀린 유형을 다시 잡아 봐요!':G.np+1>=maxQ()?'<b>마지막 문제!</b> 풀면 총공격으로 이겨요.':'기술을 골라요! 문제를 풀면 기술이 나가요.'}</p><div class="hand${h.length>=4?' k4':''}" style="--k:${h.length}">${h.map(c=>{const cd=CD[c];return `<button class="kcard${cd.h?' hard':''}${cd.mega?' mega':''}${(v=>v.eff>1?' eup':v.eff<1?' edn':'')(cval(c,1))}" data-card="${c}">${cd.el&&cd.el!='none'?`<span class="kel" style="background:${EL[cd.el].c}">${EL[cd.el].i}</span>`:''}<span class="ki">${cicon(c)}</span><span class="kt">${cd.n}</span><span class="kv">${cdesc(c,cval(c,1))}</span><span class="kd${cd.h?' h':''}">${cd.h?'어려운 문제':'기본 문제'}</span></button>`}).join('')}</div>`;
  $('#gHand').hidden=false;$('#gPlay').hidden=true;G.lock=false}
 function pickCard(c){if(!G||G.mode!='mech'||$('#gHand').hidden)return;G.card=c;sfx.sel();const cd=CD[c];G.gen=cd.h?G.genH:G.genB;$('#gBan').innerHTML=`<div class="cban${cd.h?' h':''}">${cicon(c)} ${cd.n} 준비! 문제를 풀면 나가요</div>`;$('#gHand').hidden=true;$('#gPlay').hidden=false;nextQ();$('#gPlay').scrollIntoView({behavior:'smooth',block:'nearest'})}
+/* 그 판이 아직 진행 중일 때만 실행해요. 나갔거나 새 판을 시작했으면 버려요 */
+function sayAt(t,c,ms){const st=$('#gStage'),b=document.createElement('div');st.querySelectorAll('.palb').forEach(x=>x.remove());b.className='palb '+c;b.style.animationDuration=ms+'ms';b.textContent=t;st.appendChild(b);setTimeout(()=>b.remove(),ms)}
+function later(f,ms){const g=G;return setTimeout(()=>{if(G&&G===g&&!g.done&&!TOFF)f()},ms)}
 function shake(el){el.classList.remove('hit');void el.getBBox();el.classList.add('hit')}
 /* 한 판 길이: 보통 5~7문제, 차시가 3개인 날은 4문제, 보스전은 6~7문제. 마지막 문제는 총공격으로 끝나요.
    적 체력은 지금 기술로 줄 수 있는 피해를 미리 셈해서 정해요(강해진 만큼 적도 버텨요). 적 공격은 방패가 쓸모 있을 만큼만. */
@@ -2744,7 +2759,7 @@ function fxDemo(cid,nw){const cd=CD[cid],sc=FXS[cid];if(!sc)return;$('#mBox').in
 function actDo(ok){if(!G||G.done)return;const c=G.card,cd=CD[c],v=cval(c,1),T=ok?fxPlay($('#gStage'),FXS[c],{boss:G.e.boss,eff:v.eff,mega:cd.mega}):{h:0,d:0},at=(f,d=0)=>setTimeout(()=>{if(G&&!G.done)f()},T.h+d);
  if(ok){if(cd.mega){G.gauge=0;mission('mega')}
   if(v.dmg){let d=v.dmg;if(G.charge){d*=2;G.charge=false}if(G.e.armor&&!cd.pierce&&!cd.h)d=Math.max(1,d-G.e.armor);if(cd.breakS)G.e.def=0;const ab=Math.min(G.e.def,d);G.e.def-=ab;d-=ab;G.e.hp=Math.max(0,G.e.hp-d);eClamp();if(S.ch=='spark'&&G.e.held&&G.e.hp<=0&&!G.fin){G.fin=1;addXP(10);setTimeout(()=>{popAt('화끈한 마무리! +10 XP','30%','10%');rTop();sfx.finish()},450)}at(()=>shake($('#monG')));if(v.eff)at(()=>{popAt(v.eff>1?'효과 굉장!':'효과 약함…','58%','46%');v.eff>1?sfx.eff():sfx.weak()},200);at(()=>popAt(cd.mega?`${cd.n}! -${d}`:ab?`-${d} (막힘 ${ab})`:`-${d}`,'64%','26%'));at(()=>sfx.atk(cd.el||(cd.sp?CH[cd.sp].el:'none'),cd.mega),-140)}
-  if(v.block){G.shield+=v.block;at(()=>popAt(`방패 +${v.block}`,'8%','34%'));if(!v.dmg)sfx.guard()}
+  if(v.block){G.shield+=v.block;G.sp=(G.sp||0)+v.block;at(()=>popAt(`방패 +${v.block}`,'8%','34%'));if(!v.dmg)sfx.guard()}
   if(v.heal){const b=G.hp;G.hp=Math.min(G.max,G.hp+v.heal);at(()=>{popAt(`회복 +${G.hp-b}`,'8%','22%');sfx.heal()},v.dmg?300:0)}
   if(!v.dmg&&!v.block&&!v.heal)at(()=>{popAt(cd.gauge?`필살기 칸 +${cd.gauge}`:cd.charge?'다음 공격 2배!':cd.dodge?'숨었다!':cd.stop?'꼼짝 마!':'!',cd.stop?'60%':'8%','26%');sfx.ready()});
   if(cd.dodge)G.dodge=true;if(cd.stop||v.stop)G.stop=true;if(cd.charge)G.charge=true;if(cd.weak)G.weak=true;if(cd.gauge)G.gauge=Math.min(gaugeMax(),G.gauge+cd.gauge)}
@@ -2752,20 +2767,20 @@ function actDo(ok){if(!G||G.done)return;const c=G.card,cd=CD[c],v=cval(c,1),T=ok
  if(!ok){if(hasChip('spark')){G.e.hp=Math.max(0,G.e.hp-1);eClamp();popAt('불꽃 -1','64%','26%');setTimeout(()=>sfx.counter(),450)}else popAt('발동 실패!','56%','26%')}
  at(updMech);$('#gPlay').hidden=true;$('#gBan').innerHTML='';
  if(G.e.boss&&!G.e.ph2&&G.e.hp>0&&G.e.hp<=G.e.max/2){G.e.ph2=1;G.e.atk+=1;sfx.bossPh2();setTimeout(()=>bgm('boss2'),900);{const it=G.e.it;if(it&&(it.k=='atk'||it.k=='big'))it.v+=Math.max(1,Math.round((it.k=='big'?2:1)*(it.m||1)))}setTimeout(()=>talk([[G.e.n,BOSSL[G.wi][1],G.wi],['비트','보스가 화났어! 공격이 세졌으니 방패를 잘 써!']],enemyTurn),Math.max(500,T.d-100));return}
- setTimeout(enemyTurn,Math.max(700,T.d-120))}
-function enemyTurn(){if(!G||G.done)return;if(G.e.hp<=0){setTimeout(()=>end(true),300);return}
+ later(enemyTurn,Math.max(700,T.d-120))}
+function enemyTurn(){if(!G||G.done)return;if(G.e.hp<=0){later(()=>end(true),300);return}
  const it=G.e.it,stopped=G.stop||!!G.e.held;
  if(G.e.held){popAt('비틀비틀…','58%','28%');sfx.wobble()}
  else if(G.stop){G.stop=false;toast('꼼짝 못 해요! 적이 이번 차례를 쉬어요');sfx.freeze()}
  else if(it.k=='guard'){G.e.def+=it.v;popAt(`방어 +${it.v}`,'64%','26%');sfx.eguard()}
  else if(G.dodge){G.dodge=false;fxPlay($('#gStage'),FXS.wa4,{boss:G.e.boss});popAt('쏙 피했다!','10%','30%');sfx.dodge();toast('쏙 피했어요! 적의 공격이 빗나갔어요')}
- else if(!G.eAnim){G.eAnim=1;const T=fxPlay($('#gStage'),fxFoe(G.e.el,it.k=='big'),{boss:G.e.boss});setTimeout(enemyTurn,T.h);return}
- else{G.eAnim=0;let d=Math.max(0,it.v-(G.weak?2:0));if(d>0&&chs().def)d=Math.max(1,d-chs().def);G.weak=false;const ab=Math.min(G.shield,d);if(ab>0)mission('shield');G.shield-=ab;d-=ab;G.hp=Math.max(G.gt?1:0,G.hp-d);shake($('#hero'));if(d>0)sfx.hurt();if(ab>0)sfx.clang();if(it.m>1)setTimeout(()=>popAt('아야! 효과 굉장','6%','46%'),250);popAt(ab?`-${d} (방패 ${ab})`:`-${d}`,'10%','30%');
+ else if(!G.eAnim){G.eAnim=1;const T=fxPlay($('#gStage'),fxFoe(G.e.el,it.k=='big'),{boss:G.e.boss});later(enemyTurn,T.h);return}
+ else{G.eAnim=0;let d=Math.max(0,it.v-(G.weak?2:0));if(d>0&&chs().def)d=Math.max(1,d-chs().def);G.weak=false;const ab=Math.min(G.shield,d);if(ab>0)mission('shield');if(it.k=='big'&&ab>0&&ab===d){const me=G.sp||0,fr=G.sc||0,m=me>=ab?'네가 고른 방패로 다 막았어!':me&&fr&&me+fr>=ab?'친구와 힘을 합쳐 다 막았어!':!me&&fr>=ab?'친구가 지켜 줬어!':'방패로 다 막았어!';later(()=>sayAt(m,'low',2400),450)}G.shield-=ab;d-=ab;G.hp=Math.max(G.gt?1:0,G.hp-d);shake($('#hero'));if(d>0)sfx.hurt();if(ab>0)sfx.clang();if(it.m>1)setTimeout(()=>popAt('아야! 효과 굉장','6%','46%'),250);popAt(ab?`-${d} (방패 ${ab})`:`-${d}`,'10%','30%');
   if(S.ch=='titan'&&G.hp>0&&(ab>0||d>0)){const t=ab>0?trv():1;G.e.hp=Math.max(0,G.e.hp-t);eClamp();setTimeout(()=>{if(G&&!G.done){shake($('#monG'));popAt(`반격 -${t}`,'64%','26%');sfx.counter()}},350)}}
- {const hit=!stopped&&it.k!='guard';G.shield=hit?0:Math.min(G.shield,G.keepSh||0);if(hit)G.keepSh=0}nextIntent(G.e);updMech();
- if(G.hp<=0){setTimeout(()=>end(false),700);return}
- if(G.e.hp<=0){setTimeout(()=>end(true),800);return}
- setTimeout(dealHand,650)}
+ {const hit=!stopped&&it.k!='guard';G.shield=hit?0:Math.min(G.shield,G.keepSh||0);G.sp=0;if(hit)G.sc=0;if(hit)G.keepSh=0}nextIntent(G.e);updMech();
+ if(G.hp<=0){later(()=>end(false),700);return}
+ if(G.e.hp<=0){later(()=>end(true),800);return}
+ later(dealHand,650)}
 /* 속성 안내 */
 function elHint(e){if(e=='none')return '';const my=chs().el,hit=deck().filter(c=>CD[c].dmg&&emult(CD[c].el,e)>1),have=learned(S.ch).filter(c=>CD[c].dmg&&emult(CD[c].el,e)>1&&!deck().includes(c)),bad=emult(e,my)>1;
  const t=hit.length?`효과 굉장 기술: ${hit.map(c=>CD[c].n).join(', ')}`:have.length?`‘${CD[have[0]].n}’${hb(CD[have[0]].n)?'을':'를'} 넣으면 효과 굉장! 아래 버튼으로 바로 넣을 수 있어요`:bad?'이 적은 내 몬스터에게 강해요. 방어 자세를 잘 써요!':'';return t?`<p class="pnote">${EL[e].i} ${EL[e].n} 속성 적 · ${t}</p>`:''}
@@ -2798,10 +2813,10 @@ function rCourse(){const c=course(),t=dstr(Date.now()),wd=S.wuDay===t,ns=nextSte
  const steps=[{d:wd,b:'연산 워밍업',s:`5문제 · ${n?'곱셈구구와 배운 계산':'곱셈구구'}`,go:'warm',lab:'시작'},{d:c.m||ns.k=='rest',rest:!c.m&&ns.k=='rest',...st2},{d:c.r,...st3}];
  {const u=S.plan.u,n=exNext(u),e=n&&exE(u,n);if(c.x)steps.splice(2,0,{d:1,b:c.xt,go:'',lab:'',nob:1});else if(e){const op=exOpen(u,n);steps.splice(2,0,{d:0,b:`이야기 작전: ${op?e.t:'???'}`,s:op?`${pp(WILD[u][e.w].n,'이','가')} 기다려요. 5문제! 처음 끝내면 간식 1개.`:'오늘 작전을 끝내면 새 이야기가 열려요.',go:`ex|${u}|${n}`,lab:'시작',lock:!op})}}
  const all=steps.every(x=>x.d);
- $('#csTag').textContent=all?'오늘 완료!':`${steps.length}개 중 ${steps.filter(x=>x.d).length}개 완료`;$('#csTag').style.background=all?'#12a150':'#ff8a3d';
- $('#csList').innerHTML=steps.map((x,i)=>`<div class="cstep${x.d?' done':''}${x.alt&&!x.d?' dual':''}"><span class="no">${x.d?'✓':i+1}</span><div><b>${x.b}</b><small>${x.d?(x.rest?`열린 작전을 모두 끝냈어요. ${(dayInfo()||{}).next||''}`:i==0?'완료! 머리가 말랑말랑해졌어요.':'완료! 잘했어요.'):x.s}</small></div>${x.alt&&!x.d?`<span class="two"><button class="btn sm pri" data-cs="${x.alt.go}">${x.alt.lab}</button><button class="btn sm" data-cs="${x.go}">${x.lab}</button></span>`:x.nob||x.lock?`<span class="mut">${x.lock?'\ud83d\udd12':''}</span>`:`<button class="btn sm${x.d?'':' pri'}" data-cs="${x.go}">${x.d?'한 번 더':x.lab}</button>`}</div>`).join('');
- $('#csFoot').textContent=all?'오늘 임무 끝! 이제 쉬어도 좋아요. 더 하고 싶으면 아래 탐험 지역에서 해 봐요.':c.done?'오늘 선물 상자는 이미 받았어요. 남은 건 하고 싶을 때 해요.':`${steps.length>3?'네':'세'} 단계를 끝내면 오늘 임무 완료! 선물 상자와 보호자 보상이 기다려요.`;
- if(all&&!c.done){c.done=1;S.box++;save();setTimeout(()=>{boom(120);sfx.win();ask(`<div class="cdone"><svg viewBox="${mbox()}" style="width:150px">${robot(S.eq,S.color)}</svg><b>오늘 임무 완료!</b><p>오늘 ${S.day==t?S.today:0}문제를 풀었어. 정말 수고했어, ${esc(S.name)} 대원!</p>${S.reward?`<div class="rwd">보호자 보상: ${esc(S.reward)}<br><small style="font:14px 'Noto Sans KR'">보호자에게 이 화면을 보여 주세요</small></div>`:''}<p>선물 상자 1개를 받았어요.<br>오늘은 여기까지 해도 좋아요. 내일 또 만나!</p>${dayInfo()?`<p class="mut">${dayInfo().next}</p>`:''}</div>`,'좋아요!',()=>rMap());const no=$('#mNo');if(no)no.remove()},400)}}
+ const mdn=c.m||ns.k=='rest';$('#csTag').textContent=all?'오늘 완료!':mdn?'오늘 작전 끝!':`${steps.length}개 중 ${steps.filter(x=>x.d).length}개 완료`;$('#csTag').style.background=all||mdn?'#12a150':'#ff8a3d';
+ $('#csList').innerHTML=steps.map((x,i)=>`<div class="cstep${x.d?' done':''}${x.alt&&!x.d?' dual':''}"><span class="no">${x.d?'✓':i+1}</span><div>${x.d?'':i==1?'<em class="cmst">오늘 꼭</em>':'<em class="cmst op">골라서</em>'}<b>${x.b}</b><small>${x.d?(x.rest?`열린 작전을 모두 끝냈어요. ${(dayInfo()||{}).next||''}`:i==0?'완료! 머리가 말랑말랑해졌어요.':'완료! 잘했어요.'):x.s}</small></div>${x.alt&&!x.d?`<span class="two"><button class="btn sm pri" data-cs="${x.alt.go}">${x.alt.lab}</button><button class="btn sm" data-cs="${x.go}">${x.lab}</button></span>`:x.nob||x.lock?`<span class="mut">${x.lock?'\ud83d\udd12':''}</span>`:`<button class="btn sm${x.d?'':' pri'}" data-cs="${x.go}">${x.d?'한 번 더':x.lab}</button>`}</div>`).join('');
+ $('#csFoot').textContent=all?'오늘 임무 끝! 이제 쉬어도 좋아요. 더 하고 싶으면 아래 탐험 지역에서 해 봐요.':c.done?'오늘 선물 상자는 이미 받았어요. 남은 건 하고 싶을 때 해요.':`${mdn?'오늘 꼭 할 작전은 끝났어요! 나머지는 하고 싶을 때 해요. ':''}${steps.length>3?'네':'세'} 가지를 다 하면 탐험 선물이 도착해요.`;
+ if(all&&!c.done){c.done=1;S.box++;save();setTimeout(()=>{boom(120);sfx.win();ask(`<div class="cdone"><svg viewBox="${mbox()}" style="width:150px">${robot(S.eq,S.color)}</svg><b>탐험 선물 도착!</b><p>오늘 ${S.day==t?S.today:0}문제를 풀었어. 정말 수고했어, ${esc(S.name)} 대원!</p>${S.reward?`<div class="rwd">보호자 보상: ${esc(S.reward)}<br><small style="font:14px 'Noto Sans KR'">보호자에게 이 화면을 보여 주세요</small></div>`:''}<p>선물 상자 1개를 받았어요.<br>오늘은 여기까지 해도 좋아요. 내일 또 만나!</p>${dayInfo()?`<p class="mut">${dayInfo().next}</p>`:''}</div>`,'좋아요!',()=>rMap());const no=$('#mNo');if(no)no.remove()},400)}}
 function csGo(v){curW=null;if(v.startsWith('ex|')){const[,a,b]=v.split('|');return exGo(+a,+b)}if(v=='warm')return start(0,'warm','calm');if(v=='rev')return start(0,'rev','battle');if(v=='mix'){const pool=mixPool();return start(Math.max(...pool.map(id=>+id.split('-')[0])),'mix','calm')}const[a,b,m,f]=v.split('|');curW=+a;start(+a,b=='b'||TM[b]?b:+b,m,f=='pre')}
 /* 백업 알림 */
 function rBackup(){if(!S.since){S.since=Date.now();save()}const last=S.bkAt||S.since,days=Math.floor((Date.now()-last)/864e5),solved=Object.values(S.st).reduce((a,x)=>a+x[0],0);const need=!C.on&&days>=7&&solved>=30;$('#bkCard').hidden=!need;if(need)$('#bkTxt').textContent=S.bkAt?`마지막 백업 ${days}일 전 · 보호자 화면에서 백업 코드를 저장해 주세요.`:'기록은 이 기기에만 저장돼요. 보호자 화면에서 백업 코드를 저장해 주세요.';const pb=$('#bkInfo');if(pb)pb.textContent=S.bkAt?`마지막 백업: ${days}일 전`:'아직 백업한 적이 없어요.'}
@@ -2867,13 +2882,18 @@ function hint2(p,ans){const st=t=>String(t==null?'':t).replace(/<[^>]+>/g,'').tr
 function hint1(p){if(p.h)return p.h;if(p.tag=='오류 탐정')return '친구의 풀이를 한 자리씩 직접 다시 계산해 보며, 어디서 달라지는지 찾아요.';if(p.tag=='단계 풀이')return '1단계 답을 먼저 구하고, 그 답을 이용해 2단계를 풀어요. 연습장에 적어 두면 편해요.';if(/class="chain"/.test(p.q))return '화살표 순서대로 하나씩! ㉠의 답이 다음 계산의 시작 수예요.';return H1[p.id]||'문제를 천천히 다시 읽고, 무엇을 구하는지 먼저 찾아요.'}
 /* 필기 연습장 */
 let padDraw=false;
-function padSize(){const c=$('#padC'),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;const pw=Math.round(r.width*d),ph=Math.round(r.height*d);if(!pw||!ph||(pw==c.width&&ph==c.height))return;let tmp=null;if(c.width&&c.height){tmp=document.createElement('canvas');tmp.width=c.width;tmp.height=c.height;tmp.getContext('2d').drawImage(c,0,0)}c.width=pw;c.height=ph;const x=c.getContext('2d');if(tmp){const k=Math.min(1,pw/tmp.width,ph/tmp.height);x.drawImage(tmp,0,0,tmp.width*k,tmp.height*k)}x.setTransform(d,0,0,d,0,0);x.lineCap='round';x.lineJoin='round';x.lineWidth=3.2}
-function padClear(){const c=$('#padC');if(c&&c.width)c.getContext('2d').clearRect(0,0,c.width,c.height)}
-{const c=$('#padC'),pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- c.addEventListener('pointerdown',e=>{if(!c.width)padSize();padDraw=true;c.setPointerCapture(e.pointerId);const x=c.getContext('2d'),[a,b]=pos(e);x.strokeStyle=getComputedStyle(document.body).color;x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke()});
- c.addEventListener('pointermove',e=>{if(!padDraw)return;const x=c.getContext('2d'),[a,b]=pos(e);x.lineTo(a,b);x.stroke()});
+let PAD={s:[],k:1,x:0,y:0};
+const padInk=x=>{x.lineCap='round';x.lineJoin='round';x.lineWidth=3.2;x.strokeStyle=getComputedStyle(document.body).color};
+function padSize(){const c=$('#padC'),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,pw=Math.round(r.width*d),ph=Math.round(r.height*d);if(!pw||!ph||(pw==c.width&&ph==c.height))return;c.width=pw;c.height=ph;
+ /* 쓴 글씨가 화면보다 넓으면 줄이고, 다시 넓어지면 처음 크기로 돌아와요 */
+ PAD.k=Math.min(1,r.width/(PAD.x+4),r.height/(PAD.y+4));const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);padInk(x);
+ PAD.s.forEach(a=>{x.beginPath();a.forEach(([u,v],i)=>i?x.lineTo(u*PAD.k,v*PAD.k):x.moveTo(u*PAD.k,v*PAD.k));x.stroke()})}
+function padClear(){PAD={s:[],k:1,x:0,y:0};const c=$('#padC');if(c&&c.width)c.getContext('2d').clearRect(0,0,c.width,c.height)}
+{const c=$('#padC'),pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},put=(a,b)=>{const u=a/PAD.k,v=b/PAD.k;PAD.s[PAD.s.length-1].push([u,v]);PAD.x=Math.max(PAD.x,u);PAD.y=Math.max(PAD.y,v)};
+ c.addEventListener('pointerdown',e=>{padSize();padDraw=true;try{c.setPointerCapture(e.pointerId)}catch(x){}const x=c.getContext('2d'),[a,b]=pos(e);padInk(x);PAD.s.push([]);put(a,b);put(a+.1,b+.1);x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke()});
+ c.addEventListener('pointermove',e=>{if(!padDraw||!PAD.s.length)return;const x=c.getContext('2d'),[a,b]=pos(e);put(a,b);x.lineTo(a,b);x.stroke()});
  ['pointerup','pointercancel','pointerleave'].forEach(t=>c.addEventListener(t,()=>{padDraw=false}));
- window.addEventListener('resize',()=>{if(!$('#pad').hidden)padSize()})}
+ window.addEventListener('resize',()=>{if(!$('#pad').hidden){padDraw=false;padSize()}})}
 /* 축하 효과 */
 function boom(n=60){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('#confetti');c.hidden=false;const d=window.devicePixelRatio||1,W2=innerWidth,H2=innerHeight;c.width=W2*d;c.height=H2*d;const x=c.getContext('2d');x.scale(d,d);const col=['#ffc21a','#ff4d4d','#2a6cf6','#12a150','#8b5cf6','#ff8a3d'];
  const ps=Array.from({length:n},()=>({x:W2/2+(Math.random()-.5)*W2*.4,y:H2*.35,vx:(Math.random()-.5)*9,vy:-Math.random()*9-4,r:Math.random()*6+4,c:P(col),a:Math.random()*6}));let t0=performance.now();
@@ -2887,7 +2907,8 @@ const pts=o=>G.cells.reduce((s,c)=>s+(c.o==o?(c.g?2:1):0),0);
 function drawLand(){$('#land').innerHTML=G.cells.map((c,i)=>`<button class="cell ${c.o==1?'me':c.o==2?'rv':''}${G.sel===i?' sel':''}" data-c="${i}" aria-label="${i+1}번 칸${c.g?' 금색':''}">${c.g?star(true):(c.o?'':'?')}</button>`).join('');$('#lScore').textContent=G.gt?`되찾은 칸 ${G.cells.filter(c=>c.o==1).length}/${G.goal}`:`나 ${pts(1)}점 : 상대 ${pts(2)}점`}
 const aText=p=>p.t=='steps'?p.steps.map((s,i)=>`${i+1}단계 ${aText(s)}`).join(' / '):p.t=='tap'?p.at:p.t=='ch'?p.a:p.a.map((a,i)=>(p.f[i].p?p.f[i].p+' ':'')+a+usp(p.f[i].s)).join(' ');
 const usp=u=>u?(/^[가-힣]/.test(u)?'':' ')+u:'';
-const pKey=p=>p.q+'|'+JSON.stringify(p.t=='steps'?p.steps.map(s=>s.a):p.a);
+const pKey=p=>{const tp=x=>x.t!='tap'?0:[x.kind,x.g,x.n,x.want,x.rng,x.target,x.ans,Array.isArray(x.opts)?x.opts.map(o=>(o.ok?1:0)+String(o.svg||o.cap)).sort():0].map(v=>v===undefined?null:v);
+ return p.q+'|'+JSON.stringify(p.t=='steps'?p.steps.map(s=>[s.q,s.a,tp(s)]):p.t=='tap'?[p.kind=='pick'?0:p.a,tp(p)]:p.a)};
 /* 쌍둥이 문제: 방금 틀린 문제와 같은 생성기·같은 유형으로 한 번 더 */
 const pSig=p=>p.q+'|'+JSON.stringify(p.a)+'|'+(p.steps?p.steps.map(s=>s.q+aText(s)).join('|'):aText(p))+'|'+(p.c||[]).join(',');
 function mkTwin(){const t=G.twin;G.twin=null;if(!t||!t.gf)return null;let p=null,any=null;for(let i=0;i<200;i++){let c;try{c=t.gf()}catch(e){break}if(pSig(c)===t.sig)continue;if(!any)any=c;if(!t.k||c.k===t.k){p=c;break}}p=p||any;if(!p)return null;p.gf=t.gf;p.id=t.id;if(t.adv)p.adv=1;p.isTwin=1;return p}
@@ -2928,7 +2949,7 @@ function check(ci){if(G.lock)return;G.lock=true;const p=G.p,sub=G.cur;let ok;
  else if(sub.t=='ch'){ok=sub.c[ci]===sub.a;if(G.gt&&!ok){const b=document.querySelectorAll('#gA [data-ch]')[ci];if(b){b.classList.add('elim');b.disabled=true}}else document.querySelectorAll('#gA [data-ch]').forEach((b,i)=>{if(sub.c[i]===sub.a)b.classList.add('right');else if(i==ci)b.classList.add('bad')})}
  else ok=sub.a.every((a,i)=>G.inp[i]!==''&&Math.abs(Number(G.inp[i])-Number(a))<1e-9);
  G.my=(p.t=='steps'?`${G.si+1}단계에서 `:'')+(sub.t=='tap'?tapMy(sub,G.tap):sub.t=='ch'?sub.c[ci]:G.inp.map((v,i)=>(sub.f[i].p?sub.f[i].p+' ':'')+(v||'(빈칸)')+(v?usp(sub.f[i].s):(sub.f[i].s?' '+sub.f[i].s:''))).join(' '));
- if(ok&&p.t=='steps'&&G.si<p.steps.length-1){sfx.step();G.tier=0;setTimeout(()=>{G.si++;renderQ()},sub.t=='ch'?450:150);return}
+ if(ok&&p.t=='steps'&&G.si<p.steps.length-1){sfx.step();G.tier=0;later(()=>{G.si++;renderQ()},sub.t=='ch'?450:150);return}
  if(!G.gt||(!G.pwr&&!p.isEz)){const sid=p.id||'rev',s=S.st[sid]||[0,0];s[0]++;if(ok)s[1]++;S.st[sid]=s;
  const ty=ptype(p);S.ty=S.ty||{};const y=S.ty[ty]||[0,0];y[0]++;if(ok)y[1]++;S.ty[ty]=y}
  if(G.gt&&!ok){gWrong();return}$('#gHint').hidden=true;ok?right():wrong()}
@@ -2938,15 +2959,15 @@ function dayLog(){const d=dstr(Date.now()),n=Date.now();if(!S.dl||S.dl.d!==d)S.d
 function dayAct(t){const a=dayLog().a;t=String(t||'').slice(0,40);if(t&&a.length<30)a.push(t)}
 function tick(){const t=dstr(Date.now());if(S.day!==t){S.dn=(S.dn||0)+1;S.streak=S.day===dstr(Date.now()-864e5)?S.streak+1:1;S.day=t;S.today=0}S.today++;mission('cor')}
 function popAt(txt,x,y){const d=document.createElement('div');d.className='pop';d.textContent=txt;d.style.left=x;d.style.top=y;$('#gStage').appendChild(d);setTimeout(()=>d.remove(),900)}
-function right(){G.cor++;G.combo++;const gain=(G.hinted&&cheerU()!=4&&!G.gt?5:10)+(G.p.t=='steps'?5:0)+Math.min(G.combo-1,5)*2;addXP(G.ex?Math.ceil(gain/2):gain);tick();{const l=dayLog();l.n++;if(!G.pwr&&!G.hinted&&!G.ptier&&!G.p.isEz)l.c++}sfx.ok(G.combo);if(G.p.tag=='오류 탐정'||G.p.qt=='err')mission('det');if(G.gt)u1Right();save();
- const fb=$('#gFb');fb.className='fb on ok';fb.innerHTML=G.gt?`<b>봉인 해제!</b> ${u1Praise(G.p)} <span class="mut">+${gain} XP</span>`:`<b>정답!</b> +${gain} XP${G.combo>=3?` · ${G.combo}연속!`:''}${G.p.isTwin?' · 유형 다시 잡았어요!':''}`;rTop();
- if(G.mode=='mech'){if(!G.hinted||G.gt)G.gauge=Math.min(gaugeMax(),G.gauge+1);if(S.ch=='leaf'&&G.hp<G.max){const b=G.hp;G.hp=Math.min(G.max,G.hp+trv());popAt(`재생 +${G.hp-b}`,'8%','18%');updMech();setTimeout(()=>sfx.heal(1),250)}if(CD[G.card].h)mission('hard');setTimeout(()=>act(true),600)}
+function right(){G.cor++;G.combo++;const gain=(G.hinted&&cheerU()!=4&&!G.gt?5:10)+(G.p.t=='steps'?5:0)+Math.min(G.combo-1,5)*2;const earned=G.ex?Math.ceil(gain/2):gain;addXP(earned);tick();{const l=dayLog();l.n++;if(!G.pwr&&!G.hinted&&!G.ptier&&!G.p.isEz)l.c++}sfx.ok(G.combo);if(G.p.tag=='오류 탐정'||G.p.qt=='err')mission('det');if(G.gt)u1Right();save();
+ const fb=$('#gFb');fb.className='fb on ok';fb.innerHTML=G.gt?`<b>봉인 해제!</b> ${u1Praise(G.p)} <span class="mut">+${earned} XP</span>`:`<b>정답!</b> +${earned} XP${G.combo>=3?` · ${G.combo}연속!`:''}${G.p.isTwin?' · 유형 다시 잡았어요!':''}`;rTop();
+ if(G.mode=='mech'){if(cheerU()==4&&!G.hintSh&&(G.hinted||G.ptier)&&!G.p.isEz){G.hintSh=1;G.shield+=3;G.sc=(G.sc||0)+3;popAt('응원 방패 +3','8%','34%');updMech()}if(!G.hinted||G.gt)G.gauge=Math.min(gaugeMax(),G.gauge+1);if(S.ch=='leaf'&&G.hp<G.max){const b=G.hp;G.hp=Math.min(G.max,G.hp+trv());popAt(`재생 +${G.hp-b}`,'8%','18%');updMech();setTimeout(()=>sfx.heal(1),250)}if(CD[G.card].h)mission('hard');later(()=>act(true),600)}
  if(G.mode=='battle'){G.hp=Math.max(0,G.hp-1);shake($('#monG'));popAt('-1','66%','30%');setTimeout(()=>sfx.counter(),200);updHud();
   const w0=G.pool.shift(),k=pKey(w0);if(G.p.isEz&&!w0.rv){S.wrong=S.wrong.filter(x=>pKey(x)!==k);w0.rv=1;S.wrong.push(w0)}else S.wrong=S.wrong.filter(x=>pKey(x)!==k);S.gear+=3;G.gear+=3;mission('rev');save();rTop();
-  setTimeout(()=>G.hp<=0||!G.pool.length?end(true):nextQ(),850)}
- if(G.mode=='race'){G.prog++;updRace();if(G.prog>=G.goal){end(true);return}setTimeout(nextQ,600)}
- if(G.mode=='calm'){G.prog++;updCalm();if(G.prog>=G.goal){setTimeout(()=>end(true),600);return}setTimeout(nextQ,700)}
- if(G.mode=='land'){G.cells[G.sel].o=1;setTimeout(landAfter,700)}}
+  later(()=>G.hp<=0||!G.pool.length?end(true):nextQ(),850)}
+ if(G.mode=='race'){G.prog++;updRace();if(G.prog>=G.goal){end(true);return}later(nextQ,600)}
+ if(G.mode=='calm'){G.prog++;updCalm();if(G.prog>=G.goal){later(()=>end(true),600);return}later(nextQ,700)}
+ if(G.mode=='land'){G.cells[G.sel].o=1;if(G.gt&&G.cells[G.sel].g){G.gold=(G.gold||0)+1;const w=WILD[G.wi]&&WILD[G.wi][typeof G.li=='number'?G.li:0];toast(G.gold==1||!w?'반짝! 작은 발자국을 발견했어!':`${w.n}의 흔적이야! 가까이에 있나 봐.`);sfx.star(G.gold-1)}later(landAfter,G.gt&&G.cells[G.sel].g?1100:700)}}
 /* 오답 원인 태그: 문항 키(p.k)와 차시(p.id)로 자동 분류 */
 const ETAGS=['받아올림 누락·자릿값','받아내림·0에서 빌리기','문장제 식 세우기','선분·반직선 읽기 순서','직각·도형 성질 구분','곱셈구구·나눗셈 몫','곱셈 올림·자릿값','길이 단위·60진법 시간 계산','분수·소수 크기·수직선'];
 function errTag(p){const k=String(p&&p.k||'').split(':')[0],id=String(p&&p.id||''),u=id.split('-')[0];
@@ -2975,7 +2996,7 @@ function cont(){if(G.mode=='mech'){act(false);return}
  if(G.mode=='race'){G.paused=false;G.last=performance.now();nextQ()}
  if(G.mode=='calm')nextQ();
  if(G.mode=='land')landAfter()}
-function landAfter(){G.sel=null;const em=G.cells.map((c,i)=>c.o?-1:i).filter(i=>i>=0);if(!G.gt&&em.length&&Math.random()<.25){const gold=em.filter(i=>G.cells[i].g),t=gold.length&&Math.random()<.5?P(gold):P(em);G.cells[t].o=2;setTimeout(()=>toast('상대가 칸 하나를 가져갔어요!'),100)}drawLand();$('#gPlay').hidden=true;if(G.gt&&G.cells.filter(c=>c.o==1).length>=G.goal){setTimeout(()=>end(true),600);return}if(G.cells.every(c=>c.o)){G.draw=pts(1)===pts(2);setTimeout(()=>end(pts(1)>=pts(2)),600)}}
+function landAfter(){G.sel=null;const em=G.cells.map((c,i)=>c.o?-1:i).filter(i=>i>=0);if(!G.gt&&em.length&&Math.random()<.25){const gold=em.filter(i=>G.cells[i].g),t=gold.length&&Math.random()<.5?P(gold):P(em);G.cells[t].o=2;setTimeout(()=>toast('상대가 칸 하나를 가져갔어요!'),100)}drawLand();$('#gPlay').hidden=true;if(G.gt&&G.cells.filter(c=>c.o==1).length>=G.goal){later(()=>end(true),600);return}if(G.cells.every(c=>c.o)){G.draw=pts(1)===pts(2);later(()=>end(pts(1)>=pts(2)),600)}}
 function quit(){if(G){G.done=true;cancelAnimationFrame(G.raf);clearInterval(G.ti)}G=null;save();if(curW!=null&&W[curW])rWorld(curW,1);else show('sMap')}
 function end(win){if(G.done)return;G.done=true;cancelAnimationFrame(G.raf);dayAct((G.title||'')+(win?'':' (다시 도전)'));let st=0,offers=null,legend=null,cap=null;const w=W[G.wi],mag=(hasChip('magnet')?1.5:1)*(cheerU()==5?1.2:1);
  const accP=G.gt?(G.np?Math.round(G.ft/G.np*100):100):G.cor+G.wr?Math.round(G.cor/(G.cor+G.wr)*100):100;
@@ -2989,6 +3010,7 @@ function end(win){if(G.done)return;G.done=true;cancelAnimationFrame(G.raf);dayAc
  if(G.gt&&win){if(G.mode!='mech'&&G.key&&typeof G.li=='number'&&!G.tm){const prev=S.best[G.key]||0;st=3;S.best[G.key]=3;if(!prev){offers=makeOffers();const e=mkEnemy(G.wi,G.li);if(e.v){cap=e;if(!cheerKey()){S.cheer=G.key;G.cheerNew=1}}}}
   if(G.chk){G.chkPass=G.ft>=5;if(G.chkPass){uS(G.wi).chk=1;G.caps=[];(planOn()?pAllowL(G.wi).filter(li=>!(G.u1c&&G.u1c.lis)||G.u1c.lis.includes(li)):W[G.wi].L.map((_,i)=>i)).forEach(li=>{const k=`${G.wi}-${li}`;if(!((S.best[k]||0)>=1)){const e=mkEnemy(G.wi,li);if(e.v){G.caps.push(e);if(!cheerKey())S.cheer=k}}S.best[k]=Math.max(S.best[k]||0,3)});if(G.caps.length)offers=makeOffers()}}
   if(!G.leg)G.dayN=++u1Day().n}
+ if(win)mission('fin');
  if(win){G.pm=planMark(G,accP);if(!mainMark()&&(G.rev||G.mix||G.was))csMark('r',G.title);else if(G.rev||G.mix)csMark('r',G.title)}
  if(G.warm&&win){const today=dstr(Date.now());G.wFirst=S.wuDay!==today;if(G.wFirst){S.wuDay=today;S.wuBuff=1;S.gear+=10;G.gear+=10}S.wu={...(S.wu||{}),n:((S.wu||{}).n||0)+1}}
  if(G.mode=='calm'&&win){S.gear+=5;G.gear+=5;if(G.mix&&S.mixDay!==dstr(Date.now())){S.mixDay=dstr(Date.now());S.gear+=20;G.gear+=20}}
@@ -2996,17 +3018,17 @@ function end(win){if(G.done)return;G.done=true;cancelAnimationFrame(G.raf);dayAc
  if(win)addXP(G.ex||G.mode=='calm'?10:G.mode=='battle'?10:20+st*10);
  save();if(win){sfx.win();boom(G.boss?140:70);const sn=G.gt?0:(G.mode=='mech'&&!G.boss&&!G.tm)||G.mode=='land'?st:0;for(let i=0;i<sn;i++)setTimeout(()=>sfx.star(i),950+i*240);const tc=950+sn*240+120;setTimeout(()=>sfx.coin(),tc);if(cap||legend||(G.caps&&G.caps.length))setTimeout(()=>sfx.capture(),tc+380)}else sfx.lose();
  const wtip='';
- const tip=G.gt&&win?u1Tip():(win&&G.pm&&G.pm.below?`${G.pm.tag} 도전 기록: ${accP}점. ${MOCK_PASS}점 이상이면 과제가 완료돼요! 오답을 복습하고 다시 도전해 보세요. `:win&&G.pm?`${G.pm.tag} 과제 완료! ${G.pm.task=='boss'?'':'스탬프 + 코인 15개. '}${G.pm.full?'유형 훈련소 완주! 선물 상자 1개 획득! ':''}`:'')+(G.tm&&win?(G.tm=='mock'?(G.pm&&G.pm.below?'':`정답률 ${accP}%예요. 틀린 문제는 복습 미션에서 다시 풀어요.`):'훈련 완료! 교재 유형 문제도 이렇게 차근차근 풀어 봐요.'):G.warm?wtip:G.rev?(win?'틀렸던 문제를 모두 고쳤어요!':'남은 문제는 다음에 다시 풀어요.'):G.mix?'여러 단원을 섞어서 풀었어요! 헷갈린 문제는 복습 미션에서 다시 고쳐요.':G.mode=='calm'?'훈련 완료! 자신이 생기면 배틀에 도전해 보세요.':win?(G.boss?(G.wi===W.length-1?`${SECT[G.wi].n} 해방! 6개 구역을 모두 되찾았어요! 비밀 기지도 열렸어요.`:planOn()?`${SECT[G.wi].n} 해방! 비밀 기지가 열렸어요. 다음 구역은 보호자가 진도를 열면 열려요.`:`${SECT[G.wi].n} 해방! 다음 구역과 비밀 기지가 열렸어요.`):(planOn()?'잘했어요! 오늘 교재 분량을 다 했는지 확인해요.':'이제 ‘유형이 편해지는 생각수학’에서 같은 차시를 풀어 보세요.')):G.mode=='race'?`${G.prog>=G.goal-2?`거의 잡았어요! 정답 ${G.prog}/${G.goal}. `:`정답 ${G.prog}/${G.goal}까지 쫓아갔어요. `}틀리면 3초가 줄어드니 서두르기보다 정확하게 풀어요. ${sideNote()} 틀린 문제는 복습 미션에 모였어요.`:G.mode=='land'?`상대가 땅을 더 많이 차지했어요. 틀린 칸은 상대에게 넘어가니 정확하게 풀어 보세요! ${sideNote()} 틀린 문제는 복습 미션에 모였어요.`:'파트너가 쓰러졌어요. 방어 자세를 쓰거나 캠프에서 상대에게 강한 속성 기술로 바꿔 다시 도전! 틀린 문제는 복습 미션에 모였어요.');
+ const tip=G.gt&&win?u1Tip():(win&&G.pm&&G.pm.below?'이번 연습 끝! 스탬프는 다음 도전에 받을 수 있어요. ':win&&G.pm?`${G.pm.tag} 과제 완료! ${G.pm.task=='boss'?'':'스탬프 + 코인 15개. '}${G.pm.full?'유형 훈련소 완주! 선물 상자 1개 획득! ':''}`:'')+(G.tm&&win?(G.tm=='mock'?(G.pm&&G.pm.below?'':'틀린 문제는 복습 미션에서 다시 풀어요.'):'훈련 완료! 교재 유형 문제도 이렇게 차근차근 풀어 봐요.'):G.warm?wtip:G.rev?(win?'틀렸던 문제를 모두 고쳤어요!':'남은 문제는 다음에 다시 풀어요.'):G.mix?'여러 단원을 섞어서 풀었어요! 헷갈린 문제는 복습 미션에서 다시 고쳐요.':G.mode=='calm'?'훈련 완료! 자신이 생기면 배틀에 도전해 보세요.':win?(G.boss?(G.wi===W.length-1?`${SECT[G.wi].n} 해방! 6개 구역을 모두 되찾았어요! 비밀 기지도 열렸어요.`:planOn()?`${SECT[G.wi].n} 해방! 비밀 기지가 열렸어요. 다음 구역은 보호자가 진도를 열면 열려요.`:`${SECT[G.wi].n} 해방! 다음 구역과 비밀 기지가 열렸어요.`):(planOn()?'잘했어요! 오늘 교재 분량을 다 했는지 확인해요.':'이제 ‘유형이 편해지는 생각수학’에서 같은 차시를 풀어 보세요.')):G.mode=='race'?`${G.prog>=G.goal-2?`거의 잡았어요! 정답 ${G.prog}/${G.goal}. `:`정답 ${G.prog}/${G.goal}까지 쫓아갔어요. `}틀리면 3초가 줄어드니 서두르기보다 정확하게 풀어요. ${sideNote()} 틀린 문제는 복습 미션에 모였어요.`:G.mode=='land'?`상대가 땅을 더 많이 차지했어요. 틀린 칸은 상대에게 넘어가니 정확하게 풀어 보세요! ${sideNote()} 틀린 문제는 복습 미션에 모였어요.`:'파트너가 쓰러졌어요. 방어 자세를 쓰거나 캠프에서 상대에게 강한 속성 기술로 바꿔 다시 도전! 틀린 문제는 복습 미션에 모였어요.');
  const vids=Object.keys(G.errs).sort((a,b)=>G.errs[b]-G.errs[a]).slice(0,2).map(id=>vlink(id)).join('');
  const di=win&&!G.leg&&G.pm!==undefined?dayInfo():null,dayW=di&&G.wi==S.plan.u&&(typeof G.li=='number'||G.tm||G.side||G.boss||G.chk||G.ex);G.dayEnd=!!(dayW&&di.rest);
  G.reflected=false;G.explained=false;OFF=offers?{list:offers,ctx:'res'}:null;
- $('#resBox').innerHTML=`<h1>${G.gt&&win?u1Title():win?(G.tm=='mock'?`모의 평가 ${accP}점!`:G.tm=='ux'?'개념 복습 끝!':G.warm?'워밍업 끝!':G.mix?'합동 작전 완료!':G.mode=='calm'?'훈련 끝!':G.mode=='battle'?'복습 완료!':G.mode=='race'?'추격 성공!':G.mode=='land'?(G.draw?'무승부!':'점령 성공!'):'배틀 승리!'):(G.mode=='race'?'추격 실패':G.mode=='land'?'점령 실패':G.rev?'복습 끝':'배틀 패배')}</h1>${!G.gt&&(G.mode=='mech'&&!G.boss&&!G.tm||G.mode=='land')?stars(st):''}${!G.gt&&G.tm&&G.mode=='mech'?`<p class="mut accl">이번 ${TM[G.tm][0]} · 정답률 <b>${accP}%</b> (차시 별과는 따로 기록돼요)</p>`:''}${!G.gt&&G.mode=='mech'&&!G.boss&&!G.tm&&win?`<p class="mut accl">정답률 <b>${accP}%</b> · 90% 이상 ★★★, 70% 이상 ★★</p>`:''}
+ $('#resBox').innerHTML=`<h1>${G.gt&&win?u1Title():win?(G.tm=='mock'?'실력 확인 완료!':G.tm=='ux'?'개념 복습 끝!':G.warm?'워밍업 끝!':G.mix?'합동 작전 완료!':G.mode=='calm'?'훈련 끝!':G.mode=='battle'?'복습 완료!':G.mode=='race'?'추격 성공!':G.mode=='land'?(G.draw?'무승부!':'점령 성공!'):'배틀 승리!'):(G.mode=='race'?'추격 실패':G.mode=='land'?'점령 실패':G.rev?'복습 끝':'배틀 패배')}</h1>${!G.gt&&(G.mode=='mech'&&!G.boss&&!G.tm||G.mode=='land')?stars(st):''}${!G.gt&&G.tm&&G.mode=='mech'?`<p class="mut accl">이번 ${TM[G.tm][0]} · 정답률 <b>${accP}%</b> (차시 별과는 따로 기록돼요)</p>`:''}${!G.gt&&G.mode=='mech'&&!G.boss&&!G.tm&&win?`<p class="mut accl">정답률 <b>${accP}%</b> · 90% 이상 ★★★, 70% 이상 ★★</p>`:''}
  ${G.caps&&G.caps.length?`<div class="capm2">${G.caps.map(e=>`<div><svg viewBox="-8 -16 136 136">${mon(e.c,e.sh,1,e.el,e.v)}</svg><small>${e.n}</small></div>`).join('')}</div><p class="capt"><b class="j">몬스터 ${G.caps.length}마리를 한꺼번에 포획!</b><br><span class="mut">도감 ${dexCnt()}/35</span></p>`:''}
  ${cap?`<div class="capw"><div class="capm"><svg viewBox="-8 -16 136 136">${mon(cap.c,cap.sh,1,cap.el,cap.v)}</svg></div><svg class="cube" viewBox="0 0 80 84">${CUBE}</svg><i class="capfx"></i></div><p class="capt"><b class="j">‘${cap.n}’ 포획 성공!</b><br><span class="mut">몬스터 도감에 등록됐어요 · 도감 ${dexCnt()}/35</span>${G.cheerNew?`<br><span class="cheernew">첫 응원 몬스터가 되었어요! 다음 배틀부터 함께 나와요 (${CHEER[G.wi]})</span>`:''}</p>`:''}
  ${legend?`<svg viewBox="${mbox()}" style="width:170px;display:block;margin:6px auto">${robot()}</svg><h3>전설 기술 ‘${CD[legend].n}’ 획득!</h3><p class="mut">${CD[legend].el&&CD[legend].el!='none'?EL[CD[legend].el].i+' ':''}${cdesc(legend)}${CD[legend].h?' · 어려운 문제':''} · 모든 몬스터가 쓸 수 있어요</p>`:''}
  ${dayW?dayBox('res'):''}<div class="rchips">${G.gt?'':`<span class="ok">정답 ${G.cor}</span><span class="no">오답 ${G.wr}</span>`}<span>+${G.gx} XP · 코인 +${G.gear}</span></div><p>${tip}</p>${!win&&vids?`<div style="text-align:left;margin:8px 0">${vids}</div>`:''}
  ${offers?`<div class="card" style="box-shadow:none"><h3>보상을 하나 골라요!</h3><div class="offers">${offers.map(offerHTML).join('')}</div></div>`:''}
- <p class="row" id="resNav" style="justify-content:center" ${offers?'hidden':''}>${G.rev&&!S.wrong.length?'':`<button class="btn${win?'':' pri'}" id="againBtn">${win?'다시 하기':'다시 도전'}</button>`}${!win&&G.mode=='mech'?'<button class="btn" id="toGar">몬스터 캠프</button>':''}<button class="btn${win?' pri':''}" id="backBtn">${G.rev||G.mix||G.warm||G.dayEnd?'본부로':'구역 지도로'}</button><button class="btn" id="resSnk" hidden></button></p>
+ <p class="row" id="resNav" style="justify-content:center" ${offers?'hidden':''}>${G.rev&&!S.wrong.length?'':`<button class="btn${win?'':' pri'}" id="againBtn">${win?'다시 하기':'다시 도전'}</button>`}${!win&&G.mode=='mech'?'<button class="btn" id="toGar">몬스터 캠프</button>':''}<button class="btn${win?' pri':''}" id="backBtn">${G.rev||G.mix||G.warm||G.dayEnd?'본부로':'구역 지도로'}</button>${cap?'<button class="btn" id="resDex">도감에서 만나기</button>':''}<button class="btn" id="resSnk" hidden></button></p>
  ${(()=>{const bkOn=win&&G.mode=='mech'&&!G.boss&&!G.rev&&!G.mix&&!G.warm&&G.key&&!(bk(G.key).c&&bk(G.key).t),stOn=!(G.rev||G.mix||G.warm),vOn=win&&vids;if(!bkOn&&!stOn&&!vOn)return '';
   return `<details class="rfold"><summary><span>풀이 돌아보기${bkOn?' · 교재 체크':''}${stOn?'<small>풀이 방법을 고르면 XP를 받아요</small>':''}</span></summary><div class="rfb">${bkOn?`<div class="bkbox"><b class="j">교재로 이어 풀기</b>${bkChecks(G.key)}</div>`:''}${stOn?`<h3>오늘은 어떤 방법으로 풀었나요?</h3><div class="strat">${STRAT[G.wi].map((s,i)=>`<button class="btn sm" data-st="${i}">${s}</button>`).join('')}</div><button class="btn sm" id="explBtn">보호자에게 풀이를 설명했어요<small>+15 XP · 코인 10</small></button>`:''}${vOn?`<div style="text-align:left;margin:8px 0">${vids}</div>`:''}</div></details>`})()}`;
  snkBtn($('#resSnk'));show('sResult');if(G.ex&&win)setTimeout(()=>{if(G&&G.ex)talk(exLines(G.wi,G.ex.z))},700);if(legend)setTimeout(()=>talk([[w.b,BOSSL[G.wi][2],G.wi],['비트',`${SECT[G.wi].n} 해방! 보스에게서 전설 기술 ${pp(`‘${CD[legend].n}’`,'을','를')} 배웠어. 캠프에서 기술을 바꿔 봐!`]]),500)}
@@ -3052,7 +3074,7 @@ function bingoRoll(){PZ.a=R(1,6)*10;PZ.b=R(1,6);drawBingo();pzMsg(`<p class="cal
 function drawBingo(){$('#pzStage').innerHTML=`<div class="pzb"><div class="bg" style="grid-template-columns:repeat(5,minmax(0,1fr))">${PZ.cells.map((c,i)=>`<button class="c ${c.o==1?'me':c.o==2?'rv':''}" data-bc="${i}">${c.v}</button>`).join('')}</div></div>`;$('#pzCtl').innerHTML=`<p class="row" style="justify-content:center"><button class="btn" data-pzc="none">판에 없어요</button></p>`}
 function line4(own,n,who){const g=(r,c)=>own[r*n+c]==who;for(let r=0;r<n;r++)for(let c=0;c<n;c++)for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){let k=0;while(k<4){const rr=r+dr*k,cc=c+dc*k;if(rr<0||rr>=n||cc<0||cc>=n||!g(rr,cc))break;k++}if(k==4)return true}return false}
 function bingoAfter(msg){const own=PZ.cells.map(c=>c.o);if(line4(own,5,1)){drawBingo();endPz(true,msg+' 한 줄 4칸 완성!');return}
- const a=R(1,6)*10,b=R(1,6),p=a*b,fi=Math.random()<.8?PZ.cells.findIndex(c=>!c.o&&c.v==p):-1;let m2=`라이벌: ${a}×${b}=${p} `;if(fi>=0){PZ.cells[fi].o=2;m2+='칸을 차지했어요.'}else m2+='칸이 판에 없었어요.';
+ const a=R(1,6)*10,b=R(1,6),p=a*b,f0=PZ.cells.findIndex(c=>!c.o&&c.v==p),fi=Math.random()<.8?f0:-1;let m2=`라이벌: ${a}×${b}=${p} `;if(fi>=0){PZ.cells[fi].o=2;m2+='칸을 차지했어요.'}else m2+=f0>=0?'칸을 놓쳤어요!':'남은 칸이 없었어요.';
  PZ.turn++;const own2=PZ.cells.map(c=>c.o);if(line4(own2,5,2)){drawBingo();endPz(false,m2+' 라이벌이 먼저 한 줄을 만들었어요.');return}
  if(PZ.turn>=15||PZ.cells.every(c=>c.o)){const me=own2.filter(x=>x==1).length,rv=own2.filter(x=>x==2).length;drawBingo();endPz(me>rv,`${m2} 결과: 나 ${me}칸, 라이벌 ${rv}칸.`);return}
  bingoRoll();pzMsg(`<p>${msg} ${m2}</p><p class="call">${PZ.a} × ${PZ.b} = ?</p>`)}
@@ -3083,7 +3105,7 @@ function fracAfter(msg){if(line4(PZ.me.map(c=>c.m?1:0),4,1)){drawFrac();endPz(tr
 
 /* ---------- 적 도감·보호자 ---------- */
 /* 응원 몬스터: 포획한 야생 몬스터 1마리가 배틀에 함께 나와 구역별 효과를 줘요 */
-const CHEER=['배틀 시작 방패 +3','필살 게이지 1칸 채우고 시작','최대 체력 +4','어려운 기술 피해 +1','힌트를 써도 XP가 줄지 않아요','승리 코인 20% 더'];
+const CHEER=['배틀 시작 방패 +3','필살 게이지 1칸 채우고 시작','최대 체력 +4','어려운 기술 피해 +1','힌트를 보고 처음 맞히면 방패 +3','승리 코인 20% 더'];
 const cheerKey=()=>{const k=S.cheer;if(!k||!((S.best[k]||0)>=1))return null;const[wi,li]=k.split('-').map(Number);return WILD[wi]&&WILD[wi][li]?k:null};
 const cheerU=()=>{const k=cheerKey();return k?+k.split('-')[0]:-1};
 const cheerV=()=>{const k=cheerKey();if(!k)return null;const[wi,li]=k.split('-').map(Number);return {wi,li,v:WILD[wi][li]}};
@@ -3158,6 +3180,9 @@ const exDays=wi=>Object.keys(STORY[wi]).map(Number);
 /* 그날 꼭 할 작전을 끝내야 이야기가 열려요 */
 const exOpen=(wi,d)=>S.all||(planOn()?pReached(wi,d)&&pDone(wi,d):lessonsDone(wi));
 function exNext(wi){if(!planOn())return 0;return exDays(wi).find(d=>pReached(wi,d)&&!exDone(wi,d))||0}
+/* 오늘 작전을 끝냈을 때 다음 이야기의 실마리 한 줄. 첫 이야기 전에는 구역마다 정한 말, 그 뒤에는 마지막에 본 이야기의 끝말 */
+const TEZ=['공장 쪽에서 이상한 소리가 들려. 무슨 일일까?','협곡 쪽에서 우르르 소리가 났어. 다리는 괜찮을까?','정글에서 친구들이 다투는 소리가 들려.','요새 쪽이 갑자기 깜깜해졌어. 무슨 일일까?','사막의 하루가 끝나지 않는대. 왜 그럴까?','바다에서 찢어진 종이가 떠내려왔어. 무슨 종이일까?'];
+function exTease(wi){const ds=exDays(wi),dn=ds.filter(d=>exDone(wi,d));if(dn.length<ds.length){if(!dn.length)return TEZ[wi];const z=exE(wi,dn[dn.length-1]).z;return z[z.length-1][1]}return wi+1<STORY.length&&!exDays(wi+1).some(d=>exDone(wi+1,d))?TEZ[wi+1]:''}
 const exLines=(wi,l)=>l.map(([w,t])=>w==='b'?['비트',t]:[WILD[wi][w].n,t,`${wi}-${w}`]);
 function exGo(wi,d){const e=exE(wi,d);if(!e||!exOpen(wi,d))return;curW=wi;sfx.tap();$('#modal').classList.remove('on');talk(exLines(wi,e.a),()=>start(wi,'ex',e.m,false,d))}
 /* 처음 끝내면 코인 15개와 간식 1개, 한 단원의 이야기를 다 모으면 선물 상자 */
@@ -3244,7 +3269,7 @@ $('#gHint').onclick=()=>{if(G.lock)return;G.hinted=true;sfx.hint();const fb=$('#
 $('#gPadBtn').onclick=()=>{const pd=$('#pad');pd.hidden=!pd.hidden;$('#gPadBtn').textContent=pd.hidden?'연습장':'연습장 닫기';if(!pd.hidden)padSize()};
 $('#padClr').onclick=padClear;
 $('#gStage').onclick=e=>{const c=e.target.closest('[data-c]');if(!c||!G||G.mode!='land'||G.done||G.sel!==null)return;const i=+c.dataset.c;if(G.cells[i].o)return;sfx.tap();G.sel=i;drawLand();$('#gPlay').hidden=false;nextQ();$('#gPlay').scrollIntoView({behavior:'smooth',block:'start'})};
-$('#resBox').onclick=e=>{const of=e.target.closest('[data-off]');if(of&&OFF&&OFF.ctx=='res'){takeOffer(OFF.list[+of.dataset.off]);OFF=null;of.closest('.card').innerHTML='<h3>보상을 받았어요!</h3>';$('#resNav').hidden=false;snkBtn($('#resSnk'));return}
+$('#resBox').onclick=e=>{if(e.target.id=='resDex'){G=null;sfx.tap();show('sDex');return}const of=e.target.closest('[data-off]');if(of&&OFF&&OFF.ctx=='res'){takeOffer(OFF.list[+of.dataset.off]);OFF=null;of.closest('.card').innerHTML='<h3>보상을 받았어요!</h3>';$('#resNav').hidden=false;snkBtn($('#resSnk'));return}
  const sb=e.target.closest('[data-st]');if(sb&&!G.reflected){G.reflected=true;sb.classList.add('on');S.log.push({d:dstr(Date.now()),l:G.title,s:sb.textContent});if(S.log.length>40)S.log.shift();addXP(5);save();rTop();toast('좋아요! +5 XP');return}
  {const eb=e.target.closest('#explBtn');if(eb&&!eb.disabled&&!G.explained){ask('<h3>보호자 확인</h3><p>아이가 이번 작전에서 푼 방법을 말로 설명했나요?</p>','네, 설명했어요',()=>{G.explained=true;addXP(15);S.gear+=10;save();rTop();eb.disabled=true;toast('설명 완료! +15 XP, 코인 10')});return}}
  if(e.target.id=='resSnk'){sfx.tap();snkPick();return}
@@ -3301,7 +3326,7 @@ $('#stGo').onclick=()=>loadCode($('#stIn').value,()=>{$('#stIn').value='';show('
 $('#rstBtn').onclick=()=>ask('<h3>모든 기록을 지울까요?</h3><p>레벨, 별, 도감, 오답, 코인, 몬스터가 모두 사라져요.</p>','모두 지우기',()=>{cm.bk='지우기 전';if(C.on)cMeta();S=DEF();save();if(C.on)cPush();show('sSetup')});
 
 /* ---------- 온라인 저장: 깃허브 페이지에서 열었을 때만 켜져요. 기기에 먼저 저장하고, 몇 초 뒤 앱스스크립트(구글 시트)에 올려요 ---------- */
-const MQ=window.__MQ||null,CKEY='mathquest31c',C={on:false,busy:false,last:'',tm:0,t0:0,err:0,hold:null,chk:0,gen:0,force:0,fix:0,rec:0};
+const MQ=window.__MQ||null,CKEY='mathquest31c',C={on:false,busy:false,last:'',tm:0,t0:0,err:0,hold:null,chk:0,gen:0,force:0,fix:0,fx:'',tf:0,rec:0};
 /* fp·fq: 마지막으로 맞춘 기록의 지문(아이 진행·보호자 체크), sent: 답을 아직 못 받은 저장, bk: 덮기 전에 사본을 남길 까닭, bad: 기기 저장이 실패했는지,
    st: 기기에 쓴 기록의 표시(번호와 기록이 한 쌍인지 봐요), pb: 마지막으로 맞춘 보호자 체크, su: 이 번호들이 쓰이는 저장 주소, fv: 지문 방식 */
 let cm={u:'',k:'',rev:0,dirty:0,dev:'',at:0,fp:'',fq:'',sent:[],bk:'',bad:0,st:'',pb:null,su:'',fv:0};
@@ -3316,11 +3341,11 @@ const cUrl=t=>{t=String(t||'').trim();const m=t.match(/https:\/\/script\.google\
 const cKey=t=>{const k=String(t||'').normalize('NFC').replace(/\s+/g,'').toLowerCase();return /^[0-9a-z가-힣]{4,12}$/.test(k)?k:''};
 const cLink=()=>{const m=cm.u.match(/^https:\/\/script\.google\.com\/macros\/s\/([\w-]+)\/exec$/);return `${location.origin}${location.pathname}#s=${encodeURIComponent(m?m[1]:cm.u)}&k=${encodeURIComponent(cm.k)}`};
 async function gs(fn,...a){const body=JSON.stringify({f:fn,a}),ac=new AbortController(),h=setTimeout(()=>ac.abort(),30000);
- try{const r=await fetch(cm.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,credentials:'omit',redirect:'follow',signal:ac.signal,keepalive:document.hidden&&body.length<20000});const t=await r.text();let v;try{v=JSON.parse(t)}catch(e){const x=new Error('addr');x.addr=1;throw x}if(!v||v.e)throw new Error(v&&v.e||'server');return v.v}finally{clearTimeout(h);if(TOFF)await new Promise(()=>{})}}
+ try{const r=await fetch(cm.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,credentials:'omit',redirect:'follow',signal:ac.signal,keepalive:document.hidden&&body.length<20000});const t=await r.text();let v;try{v=JSON.parse(t)}catch(e){const x=new Error('addr');x.addr=1;throw x}if(!v||v.e)throw new Error(v&&v.e||'server');const q=v.v&&v.v.d;if(q!==undefined&&(!q||typeof q!='object'||typeof q.save!='string'||!Number.isSafeInteger(q.rev)||q.rev<0))throw new Error('bad');return v.v}finally{clearTimeout(h);if(TOFF)await new Promise(()=>{})}}
 /* 진행이 실제로 달라졌는지 보는 지문. 화면을 열거나 소리를 바꾼 것은 겹침으로 묻지 않아요 */
 const cHash=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+':'+t.length};
 const cSort=o=>JSON.stringify(o,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort((a,b)=>a[0]<b[0]?-1:1)):v);
-const KIDF=['name','ch','xp','gear','box','dex','best','own','cl','skl','msk','arm','lg','chs','evo','pz','side','story','fr','snk'],PARF=['books','pnote','paper','reward','goal','paperReq','all','pg','pin'],SOFT=['eq','cheer','color'],MIXF=[...PARF,...SOFT],FV=2;
+const KIDF=['name','ch','xp','gear','box','dex','best','own','cl','skl','msk','arm','lg','chs','evo','pz','side','story','fr','snk'],PARF=['books','pnote','paper','reward','goal','paperReq','all','pg','pin'],SOFT=['eq','cheer','color'],MIXF=[...PARF,...SOFT],FV=3;
 const cPick=(s,ks)=>Object.fromEntries(ks.map(k=>[k,s[k]===undefined?null:s[k]]));
 const cFp=s=>{const p=s.plan||{};return cHash(cSort({...cPick(s,KIDF),w:(s.wrong||[]).map(x=>[pKey(x),x.rv||0]),p:[p.on,p.u,p.d,p.auto,p.log]}))},cFq=s=>cHash(cSort(cPick(s,MIXF)));
 const cSync=(d,o)=>{cm.rev=d.rev;cm.at=d.at||cm.at;cm.fp=cFp(o);cm.fq=cFq(o);cm.pb=JSON.parse(JSON.stringify(cPick(o,MIXF)));cm.fv=FV;cm.su=cm.u};
@@ -3335,7 +3360,7 @@ const cSum=()=>({n:S.name,lv:lv(),dl:S.dl||null,bk:cm.bk,t:Date.now()});
 const cTime=t=>{const d=new Date(t),h=d.getHours();return `${dstr(t)==dstr(Date.now())?'오늘':`${d.getMonth()+1}월 ${d.getDate()}일`} ${h<12?'오전':'오후'} ${h%12||12}시 ${d.getMinutes()}분`};
 function cSave(j){C.gen++;if(!MQ||!cm.k)return;const ch=j!==C.last;if(!LSF)cm.st=cHash(j);cm.bad=C.rec||LSF?1:0;if(ch&&!cm.dirty){cm.dirty=1;cMeta();cShow()}else cMeta();if(ch&&C.on)cPlan(6000)}
 function cPlan(ms){const n=Date.now();if(!C.t0)C.t0=n;clearTimeout(C.tm);C.tm=setTimeout(cPush,Math.max(0,Math.min(ms,C.t0+30000-n)))}
-async function cPush(){clearTimeout(C.tm);C.t0=0;if(C.rec){cRec();return}if(!C.on||C.busy||C.hold||!cm.dirty||TOFF||(cm.su&&cm.su!==cm.u))return;C.busy=true;cShow();const j=JSON.stringify(S),bk=cm.bk,h=cHash(j);
+async function cPush(){clearTimeout(C.tm);C.t0=0;if(C.rec){cRec();return}if(!C.on||C.busy||C.hold||C.fix||!cm.dirty||TOFF||(cm.su&&cm.su!==cm.u))return;C.busy=true;cShow();const j=JSON.stringify(S),bk=cm.bk,h=cHash(j);
  cm.sent=[...(cm.sent||[]).filter(x=>x!==h),h].slice(-8);cMeta();
  try{const r=await gs('mqPut',cm.k,cm.rev,j,cm.dev,cDev(),cSum());
   /* 예전 Code.gs: 같은 기기의 다른 창이 더 새 기록을 저장했어요 */
@@ -3350,10 +3375,12 @@ async function cPush(){clearTimeout(C.tm);C.t0=0;if(C.rec){cRec();return}if(!C.o
 function cAdopt(d){S=migrate(JSON.parse(d.save));const j=JSON.stringify(S);C.gen++;C.last=j;cBody(j);cSync(d,S);cm.dirty=0;cm.sent=[];cm.bk='';cMeta();$('#modal').classList.remove('on');applyTheme()}
 function cHome(){planAuto();show(S.name?'sMap':'sSetup');cShow()}
 /* 저장 번호가 어긋났을 때: 한쪽만 바뀌었거나 보호자 체크만 다르면 저절로 합치고, 둘 다 진행했으면 물어요 */
-function cClash(d){if(cGood(d.save)){C.fix=0;C.hold=d;cAsk();return}
- /* 시트의 기록을 읽을 수 없으면 한 번 더 받아 보고, 그래도 깨져 있으면 백업에 옮겨 두고 이 기기 기록으로 고쳐요 */
- if(!C.fix){C.fix=1;C.tm=setTimeout(async()=>{C.busy=true;let g=null;try{g=await gs('mqGet',cm.k)}catch(e){}C.busy=false;if(g&&g.ok&&g.d.save)cClash(g.d);else{C.fix=0;C.err++;cPlan(60000);cShow()}},1500);return}
- C.fix=0;cRecEnd();cm.rev=d.rev;cm.bk='읽지 못한 기록';cm.dirty=1;cm.fp='';cMeta();cPush();toast('온라인 기록이 깨져 있어서 이 기기의 기록으로 고쳤어요')}
+function cClash(d){if(cGood(d.save)){C.fix=0;C.fx='';C.hold=d;cAsk();return}
+ /* 시트의 기록을 읽을 수 없으면 저장을 멈추고 다시 받아 봐요. 똑같이 깨진 기록이 두 번 오면 백업에 옮겨 두고 이 기기 기록으로 고쳐요 */
+ const id=d.rev+':'+cHash(String(d.save));clearTimeout(C.tf);
+ if(C.fx!==id){C.fx=id;C.fix=1;C.tf=setTimeout(cFix,1500);return}
+ C.fix=0;C.fx='';cRecEnd();cm.rev=d.rev;cm.bk='읽지 못한 기록';cm.dirty=1;cm.fp='';cMeta();cPush().then(()=>{if(!cm.dirty)toast('온라인 기록이 깨져 있어서 이 기기의 기록으로 고쳤어요')})}
+async function cFix(){if(TOFF||!C.fix)return;let g=null;try{g=await gs('mqGet',cm.k)}catch(e){}if(!C.fix)return;if(g&&g.ok&&g.d.save){cClash(g.d);return}C.err++;cShow();clearTimeout(C.tf);C.tf=setTimeout(cFix,60000)}
 function cMerge(d){const o=migrate(JSON.parse(d.save));
  const go=()=>{cSync(d,o);cm.dirty=1;cMeta();cPlan(300);return 1},a=cFp(S),b=cFp(o),pa=cFq(S),pb=cFq(o);
  if(a===b&&pa===pb)return go();
@@ -3362,11 +3389,11 @@ function cMerge(d){const o=migrate(JSON.parse(d.save));
  if(!cm.fp||!cm.fq||!cm.pb||cm.fv!==FV)return 0;
  const km=a!==cm.fp,ks=b!==cm.fp,pm=pa!==cm.fq,ps=pb!==cm.fq;if(km&&ks)return 0;const c={n:0},x={};MIXF.forEach(k=>x[k]=cMix(cm.pb[k],S[k],o[k],SOFT.includes(k)?{n:0}:c));if(c.n)return 0;if(!ks&&!ps)return go();
  if(cPlaying())return 0;
- if(!km&&!pm){cAdopt(d);cHome();toast('다른 기기에서 한 기록을 불러왔어요');return 1}
- S=migrate({...(ks?o:S),...x});['c1','c2'].forEach(k=>{if(S.eq[k]&&!S.own[S.eq[k]])S.eq[k]=''});C.gen++;$('#modal').classList.remove('on');cBody(JSON.stringify(S));go();cHome();toast('두 기기의 기록을 합쳤어요');return 1}
+ if(!km&&!pm){cAdopt(d);return '다른 기기에서 한 기록을 불러왔어요'}
+ S=migrate({...(ks?o:S),...x});['c1','c2'].forEach(k=>{if(S.eq[k]&&!S.own[S.eq[k]])S.eq[k]=''});C.gen++;$('#modal').classList.remove('on');cBody(JSON.stringify(S));go();return '두 기기의 기록을 합쳤어요'}
 const cPlaying=()=>['#sGame','#sPz','#sResult'].some(q=>$(q).classList.contains('on'))||!!$('#evoS')||!$('#talk').hidden;
 /* 두 기기에서 따로 했을 때: 고르지 않은 쪽도 백업에 남아요 */
-function cAsk(){const d=C.hold;if(!d||C.asking||TOFF)return;clearTimeout(C.at);if(cMerge(d)){C.hold=null;C.force=0;cRecEnd();cShow();return}if(cPlaying()){C.at=setTimeout(cAsk,2500);return}const o=migrate(JSON.parse(d.save));
+function cAsk(){const d=C.hold;if(!d||C.asking||TOFF)return;clearTimeout(C.at);const mg=cMerge(d);if(mg){C.hold=null;C.force=0;cRecEnd();if(mg!==1){cHome();toast(mg)}cShow();return}if(cPlaying()){C.at=setTimeout(cAsk,2500);return}const o=migrate(JSON.parse(d.save));
  C.asking=1;const bn=s=>Object.values(s.books||{}).reduce((n,b)=>n+(b&&b.c?1:0)+(b&&b.t?1:0),0),row=(s,t)=>`<b>${esc(s.name||'대원')} · Lv ${lvOf(s.xp)}</b><small>${s.plan.u+1}단원 ${s.plan.d}일차</small><small>도감 ${s.dex.length+Object.keys(s.best).filter(k=>/^\d-\d$/.test(k)&&s.best[k]>0).length}마리</small><small>코인 ${s.gear}</small><small>교재 체크 ${bn(s)}개</small><small>${t}</small>`;
  cGate(`<h2>어느 기록으로 이어 할까요?</h2><p>두 기기에서 따로 모험을 했어요. 더 많이 한 쪽을 골라요.</p><div class="cpick"><button class="btn" data-c="me"><span class="tag">이 기기</span>${row(S,'지금 하던 기록')}</button><button class="btn" data-c="on"><span class="tag">${esc(d.label||'다른 기기')}</span>${row(o,d.at?cTime(d.at):'')}</button></div><p class="mut">고르지 않은 기록도 백업에 남아요. 보호자 화면에서 되돌릴 수 있어요.</p>`);
  $('#cGate').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b||C.busy)return;C.busy=true;b.textContent='잠깐만요…';const mine=b.dataset.c=='me';
@@ -3379,22 +3406,23 @@ async function cRec(){clearTimeout(C.lt);if(!C.rec||C.busy||C.hold||C.asking||TO
  if(!r.d.save){cm.rev=r.d.rev;cRecEnd();cm.dirty=1;cMeta();cPush();return}C.force=1;cClash(r.d)}
 function cRecEnd(){if(!C.rec)return;C.rec=0;cm.bad=LSF?1:0;if(!LSF)cm.st=cHash(JSON.stringify(S));save();cMeta()}
 async function cLook(){if(!C.on||C.busy||C.hold||C.looking||TOFF)return;if(C.rec){cRec();return}if(cm.dirty){cPush();return}if(!C.stale&&Date.now()-C.chk<45000)return;if(cPlaying()||$('#modal').classList.contains('on')){C.stale=1;clearTimeout(C.lt);C.lt=setTimeout(cLook,4000);return}C.chk=Date.now();C.looking=1;const g0=C.gen,r0=cm.rev;
- try{const h=await gs('mqHead',cm.k);if(h&&h.ok){C.stale=0;if(!cm.dirty)C.err=0}if(h&&h.ok&&h.rev!==cm.rev){const r=await gs('mqGet',cm.k);if(r&&r.ok&&r.d.save&&!cm.dirty&&!C.busy&&!C.hold&&C.gen===g0&&cm.rev===r0&&!cPlaying()&&!$('#modal').classList.contains('on')){cAdopt(r.d);cHome();toast('다른 기기에서 한 기록을 불러왔어요')}else if(r&&r.ok&&r.d.save){C.stale=1;clearTimeout(C.lt);C.lt=setTimeout(cLook,4000)}}}catch(e){C.stale=1;clearTimeout(C.lt);C.lt=setTimeout(cLook,60000)}C.looking=0;cShow()}
+ try{const h=await gs('mqHead',cm.k);if(h&&h.ok){C.stale=0;if(!cm.dirty)C.err=0}if(h&&h.ok&&h.rev!==cm.rev){const r=await gs('mqGet',cm.k);if(r&&r.ok&&r.d.save&&!cm.dirty&&!C.busy&&!C.hold&&C.gen===g0&&cm.rev===r0&&!cPlaying()&&!$('#modal').classList.contains('on')){if(!cGood(r.d.save)){C.looking=0;cClash(r.d);return}cAdopt(r.d);cHome();toast('다른 기기에서 한 기록을 불러왔어요')}else if(r&&r.ok&&r.d.save){C.stale=1;clearTimeout(C.lt);C.lt=setTimeout(cLook,4000)}}}catch(e){C.stale=1;clearTimeout(C.lt);C.lt=setTimeout(cLook,60000)}C.looking=0;cShow()}
 function cState(){return C.rec?'지난번에 이 기기에 저장이 안 됐어요. 인터넷이 되면 어느 기록으로 할지 물어볼게요.':LSF&&(C.err||cm.dirty)?'이 기기에 저장하지 못했어요. 인터넷을 켠 채로 두고, 기기의 저장 공간을 비워 주세요.':C.err>=5?'온라인 저장이 안 되고 있어요. 화면을 닫았다가 다시 열어 주세요.':C.err?'인터넷이 약해요. 이 기기에 먼저 저장했어요.':cm.dirty||C.busy?'온라인에 저장하는 중…':cm.at?`온라인에 저장했어요. ${cTime(cm.at)}`:'온라인 저장이 켜져 있어요.'}
 function cShow(){if(!MQ)return;const a=$('#cldTx'),b=$('#cldSt');if(a){a.hidden=!MQ;if(!C.on){a.textContent='이 기기에만 저장하고 있어요.';return}a.textContent=(C.err||C.rec||LSF?'⚠️ ':'☁️ ')+cState();tidy(a)}if(b)b.textContent=cState()}
 function cGate(h,f){if(TOFF&&!f)return null;let g=$('#cGate');if(!h){if(g)g.remove();return}if(!g){g=document.createElement('div');g.id='cGate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');document.body.appendChild(g)}g.innerHTML=`<div class="card">${h}</div>`;tidy(g);return g}
 /* 저장 주소와 가족 코드. 기기마다 처음 한 번만 넣어요 */
-async function cFlush(){if(!cm.dirty||!S.name||!cm.k||!cm.su)return true;const u=cm.u,j=JSON.stringify(S);cm.u=cm.su;try{const r=await gs('mqPut',cm.k,cm.rev,j,cm.dev,cDev(),cSum());let ok=!!(r&&r.ok&&!r.old);if(!ok){const q=await gs('mqPark',cm.k,j,cDev(),cSum());ok=!!(q&&q.ok)}if(ok){cm.dirty=0;cMeta()}return ok}catch(e){return false}finally{cm.u=u}}
+async function cFlush(){if(TOFF||C.rec||cm.bad||LSF||C.hold||C.asking||C.fix||C.busy)return false;if(!cm.dirty||!S.name||!cm.k||!cm.su)return true;const u=cm.u,j=JSON.stringify(S);cm.u=cm.su;try{const r=await gs('mqPut',cm.k,cm.rev,j,cm.dev,cDev(),cSum());let ok=!!(r&&r.ok&&!r.old);if(!ok){const q=await gs('mqPark',cm.k,j,cDev(),cSum());ok=!!(q&&q.ok)}if(ok){cm.dirty=0;cMeta()}return ok}catch(e){return false}finally{cm.u=u}}
 function cCode(o={}){if(TOFF)return;const u=cm.u,s=o.step||(u?'code':'addr'),first=!!o.first;
  cGate(`<h1>수학 몬스터 탐험대</h1>${s=='addr'?`<h2>온라인 저장 연결하기</h2><p>보호자가 처음 한 번만 해요. 앱스스크립트를 배포하고 받은 웹 앱 주소를 붙여 넣어요.</p><input type="text" inputmode="url" id="cIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="저장 주소" placeholder="https://script.google.com/…/exec">`
   :`<h2>${first?'가족 코드를 정해요':'가족 코드를 넣어요'}</h2><p>${first?'이 코드로 기록을 저장해요. 다른 기기에서도 같은 코드를 넣으면 이어서 할 수 있어요.':'처음 정한 코드를 넣으면 하던 모험을 이어서 할 수 있어요.'}</p><input type="text" id="cIn" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="가족 코드" placeholder="글자나 숫자 4~12자">`}<p class="cmsg" id="cMsg" role="status">${o.msg||''}</p><p class="row"><button class="btn pri" id="cGo">${s=='addr'?'다음':first?'이 코드로 시작하기':'이어서 하기'}</button>${s=='addr'?'<button class="btn" id="cSkip">나중에 연결하기</button>':'<button class="btn" id="cBack">저장 주소 바꾸기</button>'}</p>${s=='addr'?'<p class="mut">쓰던 기기가 있으면 그 기기의 보호자 화면에서 QR 코드를 열고, 이 기기 카메라로 찍어도 돼요.</p>':first?'':'<p class="mut">코드를 잊었으면 보호자의 구글 시트 ‘저장’ 탭에서 볼 수 있어요.</p>'}`);
  const go=async()=>{const m=$('#cMsg'),b=$('#cGo'),t=$('#cIn').value;
   if(s=='addr'){const x=cUrl(t);if(!x){m.textContent='주소가 맞지 않아요. ‘/exec’로 끝나는 웹 앱 주소를 넣어 주세요.';return}b.disabled=true;m.textContent='연결하고 있어요…';const old=cm.u;cm.u=x;try{const r=await gs('mqPing');if(!r||!r.ok)throw 0;cMeta();cCode({first:r.first})}catch(e){cm.u=old;b.disabled=false;m.textContent=e.addr?'주소는 열리지만 저장할 수 없어요. 배포할 때 액세스 권한을 ‘모든 사용자’로 했는지 봐 주세요.':'연결하지 못했어요. 주소와 인터넷을 확인해 주세요.'}return}
   const k=cKey(t);if(!k){m.textContent='띄어쓰기 없이 글자나 숫자 4~12자로 써 주세요.';return}b.disabled=true;m.textContent='잠깐만요…';
+  if(cm.k&&C.rec){m.textContent='지금 기록을 먼저 확인해야 해요. 게임을 닫았다가 다시 열어 주세요.';b.disabled=false;return}
   if(cm.k&&k!==cm.k&&!await cFlush()){b.disabled=false;m.textContent='지금 하던 기록을 아직 온라인에 저장하지 못했어요. 인터넷을 확인하고 다시 해 주세요.';return}
   try{const r=await gs(first?'mqNew':'mqGet',k);if(r&&r.ok){cGate('');cStart(r.k,r.d);return}b.disabled=false;if(r&&r.why=='made'){cCode({step:'code',msg:'이미 정한 코드가 있어요. 그 코드를 넣어 주세요.'});return}m.textContent='맞는 코드가 없어요. 다시 확인해 주세요.'}catch(e){b.disabled=false;m.textContent='인터넷이 약해요. 다시 눌러 주세요.'}};
  $('#cGo').onclick=go;$('#cIn').onkeydown=e=>{if(e.key=='Enter')go()};const sk=$('#cSkip'),bk=$('#cBack');if(sk)sk.onclick=()=>{if(cm.k&&cm.su)cm.u=cm.su;cm.skip=1;cMeta();cGate('');cHome()};if(bk)bk.onclick=()=>cCode({step:'addr'})}
-function cStart(k,d){if(TOFF)return;const code=cm.k===k,same=code&&(!cm.su||cm.su===cm.u),fresh=!cm.k||(code&&!same);cm.skip=0;if(cm.fv!==FV){cm.fp='';cm.fq='';cm.pb=null}if(!same){C.rec=0;cm.pb=null;cm.st='';cm.k=k;cm.rev=0;cm.dirty=0;cm.at=0;cm.fp='';cm.fq='';cm.sent=[];cm.bk='';cm.bad=0;if(!fresh)S=DEF()}
+function cStart(k,d){if(TOFF)return;const code=cm.k===k,same=code&&(!cm.su||cm.su===cm.u),fresh=!cm.k||(code&&!same);cm.skip=0;if(cm.fv!==FV){cm.fp='';cm.fq='';cm.pb=null}const oS=S,oM=JSON.stringify(cm);if(!same){C.rec=0;C.fix=0;C.fx='';C.hold=null;cm.pb=null;cm.st='';cm.k=k;cm.rev=0;cm.dirty=0;cm.at=0;cm.fp='';cm.fq='';cm.sent=[];cm.bk='';cm.bad=0;if(!fresh){S=DEF();cm.su=cm.u;if(!d.save){C.last=JSON.stringify(S);if(!cBody(C.last)||(cm.rev=d.rev,!cMeta())){S=oS;cm=JSON.parse(oM);cm.u=cm.su||cm.u;putS(JSON.stringify(S));cMeta();cLocal();toast('기기에 저장할 자리가 모자라서 바꾸지 못했어요');return}}}}
  C.on=true;C.err=0;C.stale=0;C.chk=Date.now();
  if(!d.save){cm.su=cm.u;cRecEnd();cm.rev=d.rev;cm.dirty=S.name?1:0;cMeta();cHome();if(cm.dirty)cPush();return}
  cm.su=cm.u;
@@ -3410,7 +3438,7 @@ function cLocal(){if(TOFF)return;cGate('');C.on=true;C.err=1;C.stale=1;C.last=cm
 async function cBoot(){const h=new URLSearchParams(location.hash.slice(1)),u=cUrl(h.get('s')),k=cKey(h.get('k'));
  if(u||k)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  if(u&&k&&(u!==cm.u||k!==cm.k)){const go=()=>{const o=cm.u;cm.u=u;cGet(k,()=>{cm.u=o;cMeta();cBoot()})};
-  if(cm.k&&S.name){cGate(`<h2>${k!==cm.k?'다른 가족 코드의 주소예요':'저장하는 곳이 다른 주소예요'}</h2><p>${k!==cm.k?`이 기기는 지금 <b>${esc(cm.k)}</b> 코드로 쓰고 있어요. <b>${esc(k)}</b> 코드로 바꿀까요?`:'가족 코드는 같지만 기록이 저장되는 곳이 달라요. 새 주소로 바꿀까요?'}</p><p class="cmsg" id="cMsg" role="status"></p><p class="row"><button class="btn pri" id="cYes">바꾸기</button><button class="btn" id="cNo">그대로 하기</button></p>`);$('#cYes').onclick=async()=>{if(k!==cm.k){$('#cMsg').textContent='지금 기록을 먼저 저장하고 있어요…';if(!await cFlush()){$('#cMsg').textContent='지금 기록을 아직 저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';return}}go()};$('#cNo').onclick=()=>{cGate('');cBoot()};return}go();return}
+  if(cm.k&&S.name){cGate(`<h2>${k!==cm.k?'다른 가족 코드의 주소예요':'저장하는 곳이 다른 주소예요'}</h2><p>${k!==cm.k?`이 기기는 지금 <b>${esc(cm.k)}</b> 코드로 쓰고 있어요. <b>${esc(k)}</b> 코드로 바꿀까요?`:'가족 코드는 같지만 기록이 저장되는 곳이 달라요. 새 주소로 바꿀까요?'}</p><p class="cmsg" id="cMsg" role="status"></p><p class="row"><button class="btn pri" id="cYes">바꾸기</button><button class="btn" id="cNo">그대로 하기</button></p>`);$('#cYes').onclick=async()=>{if(C.rec){cGate('');await cBoot();toast('지금 기록부터 확인할게요. 끝나면 주소를 다시 열어 주세요');return}if(k!==cm.k){$('#cMsg').textContent='지금 기록을 먼저 저장하고 있어요…';if(!await cFlush()){$('#cMsg').textContent='지금 기록을 아직 저장하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';return}}go()};$('#cNo').onclick=()=>{cGate('');cBoot()};return}go();return}
  if(!cm.u||!cm.k){if(cm.skip&&!cm.u){cHome();return}if(!cm.u){cCode();return}cGate('<h2>연결하고 있어요…</h2>');try{const r=await gs('mqPing');cCode({first:!!(r&&r.first)})}catch(e){cCode({msg:'인터넷이 약해요.'})}return}
  cGet(cm.k)}
 async function cGet(k,back){cGate('<h1>수학 몬스터 탐험대</h1><p>기록을 불러오고 있어요…</p>');const local=cm.k===k&&(!cm.su||cm.su===cm.u)&&S.name;let late=0,h=0;
@@ -3424,18 +3452,21 @@ if(MQ){$('#cldNow').onclick=async()=>{if(!cm.dirty){toast('이미 저장돼 있�
  $('#cldLink').onclick=()=>cCode({step:'addr'});
  $('#cldShow').onclick=()=>{const q=$('#cldQr');if(q.innerHTML){q.innerHTML='';return}const draw=()=>{try{const c=qrcode(0,'M');c.addData(cLink());c.make();q.innerHTML=`<div class="cqr">${c.createSvgTag({cellSize:4,margin:16,scalable:true})}</div><p class="mut">새 기기의 카메라로 찍으면 코드를 넣지 않아도 이어져요.</p>`}catch(e){toast('QR 코드를 만들지 못했어요. 주소를 복사해 주세요')}};if(window.qrcode)draw();else{const s=document.createElement('script');s.src='qr.js';s.onload=draw;s.onerror=()=>toast('QR 코드를 만들지 못했어요. 주소를 복사해 주세요');document.head.appendChild(s)}};
  $('#cldOld').onclick=async()=>{const L=$('#cldList');L.innerHTML='<p class="mut">불러오고 있어요…</p>';try{const a=await gs('mqList',cm.k);L.innerHTML=a.length?a.map(b=>`<div class="row crow"><div><b>${esc(cTime(b.at))}</b><small>${esc(b.kind)} · ${esc(b.label)} · Lv ${esc(b.lv)}</small></div><button class="btn sm" data-cbk="${esc(b.id)}">되돌리기</button></div>`).join(''):'<p class="mut">아직 지난 기록이 없어요. 날마다 한 번씩 저절로 남아요.</p>'}catch(e){L.innerHTML='<p class="mut">불러오지 못했어요. 인터넷을 확인해 주세요.</p>'}};
- $('#cldList').onclick=e=>{const b=e.target.closest('[data-cbk]');if(!b)return;ask('<h3>이 기록으로 되돌릴까요?</h3><p>지금 기록은 백업에 남겨 두어서 다시 돌아올 수 있어요.</p>','되돌리기',async()=>{if(cm.dirty)await cPush();if(cm.dirty){toast('지금 기록을 먼저 저장하지 못했어요. 조금 뒤에 다시 해 주세요');return}C.busy=true;const g0=C.gen;try{const r=await gs('mqRestore',cm.k,b.dataset.cbk,cm.dev,cDev(),cm.rev);C.busy=false;if(r&&r.conflict){C.stale=1;toast('다른 기기에서 방금 저장했어요. 기록을 새로 불러온 뒤에 다시 해 주세요');cLook();return}if(!r||!r.ok)throw 0;if(C.gen!==g0){cClash(r.d);return}cAdopt(r.d);cHome();toast('되돌렸어요')}catch(x){C.busy=false;toast('되돌리지 못했어요. 인터넷을 확인해 주세요')}})};
+ $('#cldList').onclick=e=>{const b=e.target.closest('[data-cbk]');if(!b)return;ask('<h3>이 기록으로 되돌릴까요?</h3><p>지금 기록은 백업에 남겨 두어서 다시 돌아올 수 있어요.</p>','되돌리기',async()=>{if(cm.dirty)await cPush();if(cm.dirty){toast('지금 기록을 먼저 저장하지 못했어요. 조금 뒤에 다시 해 주세요');return}C.busy=true;const g0=C.gen;try{const r=await gs('mqRestore',cm.k,b.dataset.cbk,cm.dev,cDev(),cm.rev);C.busy=false;if(r&&r.conflict){C.stale=1;toast('다른 기기에서 방금 저장했어요. 기록을 새로 불러온 뒤에 다시 해 주세요');cLook();return}if(!r||!r.ok)throw 0;if(C.gen!==g0||!cGood(r.d.save)){cClash(r.d);return}cAdopt(r.d);cHome();toast('되돌렸어요')}catch(x){C.busy=false;toast('되돌리지 못했어요. 인터넷을 확인해 주세요')}})};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cPush();else cLook()});addEventListener('focus',cLook);addEventListener('online',()=>{C.err=0;if(C.rec)cRec();else cPush()});addEventListener('pagehide',cPush);if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* 한 기기에서 창 두 개를 열면 기록이 서로 덮일 수 있어서, 나중에 연 창에서만 해요 */
 const TK='mathquest31t',TID=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function tabOff(){if(TOFF)return;TOFF=1;C.on=false;C.hold=null;[C.tm,C.lt,C.at].forEach(clearTimeout);if(G){G.done=true;cancelAnimationFrame(G.raf)}try{bgmStop()}catch(e){}
+function tabOff(){if(TOFF)return;TOFF=1;C.on=false;C.hold=null;[C.tm,C.lt,C.at,C.tf].forEach(clearTimeout);if(G){G.done=true;cancelAnimationFrame(G.raf)}try{bgmStop()}catch(e){}
  cGate('<h2>다른 창에서 게임을 열었어요</h2><p>기록이 섞이지 않게<br>창 하나에서만 해요.</p><p class="row"><button class="btn pri" id="tHere">여기서 이어 하기</button></p>',1);$('#tHere').onclick=()=>location.reload()}
 try{localStorage.setItem(TK,TID)}catch(e){}
 addEventListener('storage',e=>{if(e.key===TK&&e.newValue&&e.newValue!==TID)tabOff()});
 addEventListener('pageshow',e=>{if(e.persisted)try{const v=localStorage.getItem(TK);if(v&&v!==TID)tabOff()}catch(x){}});
 if(MQ&&cm.k&&S.name&&(cm.bad||(cm.st&&RAW0&&cm.st!==cHash(RAW0)))){C.rec=1;C.clean=!cm.dirty&&(!cm.st||cm.st===cHash(RAW0||''));cm.bad=1;cMeta()}
 
-window.__selfTest=()=>{const bad=[];{const T=p=>[p.q,p.h,p.h2,p.ex,...(p.c||[]),...(p.opts||[]).map(o=>o.cap),...(p.hs||[]),...(p.h2s||[]),...(p.steps||[]).flatMap(x=>[x.q,...(x.c||[])])].join(' ');
+window.__selfTest=()=>{const bad=[];{for(let wi=0;wi<6;wi++)W[wi].L.forEach((_,li)=>(wi?UT[wi][li]:QT).forEach(k=>{for(let i=0;i<9;i++){const p=JSON.parse(JSON.stringify(uGen(wi,k,1+i%3,li)));if(!rvOk(p))bad.push(`다시 풀 수 없는 문제 ${wi+1}-${li+1} ${k}`);if(pKey(p)!==pKey(JSON.parse(JSON.stringify(p))))bad.push('문제 이름표')}}));
+ const st=(a,b)=>({t:'steps',q:'x',a:0,steps:[{t:'num',q:`가로 ${a} 세로 ${b}`,a:['12'],f:[{}]}]});if(pKey(st(7,5))===pKey(st(9,3)))bad.push('답이 같은 문제를 하나로 봄');if(rvOk({t:'steps',q:'x',steps:[]})||rvOk({t:'ch',q:'x',c:['1','2'],a:'3'})||rvOk({t:'num',q:'x',a:['1'],f:[]}))bad.push('깨진 문제');
+ for(let i=0;i<20;i++){if(!/0보다 크고 10보다 작은/.test(u6Clue(3,3).q))bad.push('소수 단서 범위');if(/마주/.test(u2Draw(1,2).h2))bad.push('직각삼각형 힌트')}
+ {const o=S,z=migrate({...DEF(),name:'가',xp:50});try{S=z;const f=cFp(S),q=cFq(S);daily();nextStep();if(cFp(S)!==f||cFq(S)!==q)bad.push('열기만 해도 기록이 바뀜')}finally{S=o;save()}}}{const T=p=>[p.q,p.h,p.h2,p.ex,...(p.c||[]),...(p.opts||[]).map(o=>o.cap),...(p.hs||[]),...(p.h2s||[]),...(p.steps||[]).flatMap(x=>[x.q,...(x.c||[])])].join(' ');
  W[1].L.forEach((_,li)=>UT[1][li].forEach(k=>{for(let i=0;i<24;i++){const t=T(uGen(1,k,1+i%3,li));[['직각삼각형',2],['직사각형',3],['정사각형',4]].forEach(([w,at])=>{if(li<at&&t.includes(w))bad.push(`${li+1}차시 ${k}에 ${w}`)})}}));
  for(let i=0;i<150;i++){const p=u1Chain(3,['a1','a2'][i%2]),v=p.steps.map(x=>+x.a[0]);if(/자리 숫자만/.test(p.h2s[2])&&String(v[1]).padStart(3,'0').split('').filter((x,j)=>x!==String(v[2]).padStart(3,'0')[j]).length!==1)bad.push('자리 힌트 '+v)}
  const c={n:0},r=cMix({a:{c:false}},{a:{c:true},r:'가'},{a:{c:false,t:true}},c);if(c.n||!r.a.c||!r.a.t||r.r!=='가')bad.push('항목 합치기');const e={n:0};cMix('가','나','다',e);if(!e.n)bad.push('다른 값 알아채기');
